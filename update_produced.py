@@ -35,9 +35,7 @@ ROW_RE = re.compile(
     r'</div></td><td>([0-9,]+)</td><td>([0-9,]*)</td></tr>',
     re.I | re.S,
 )
-ARTIST_META_RE = re.compile(
-    r'<meta[^>]+name="music:musician"[^>]+content="https://open\.spotify\.com/artist/([A-Za-z0-9]{22})"', re.I
-)
+ARTIST_RE = re.compile(r"spotify:artist:([A-Za-z0-9]{22})")
 
 
 def fetch(url, timeout=30):
@@ -105,7 +103,7 @@ def main(now=None):
             break
         looked += 1
         try:
-            ids = list(dict.fromkeys(ARTIST_META_RE.findall(fetch("https://open.spotify.com/track/" + tid))))
+            ids = list(dict.fromkeys(ARTIST_RE.findall(fetch("https://open.spotify.com/embed/track/" + tid))))
             if ids:
                 meta["artists"][tid] = ids
         except Exception as e:
@@ -162,7 +160,7 @@ def main(now=None):
         if changed:
             save_produced(rows)
             bump_cache_version(str(int(now)))
-    if not blocked:
+    if not blocked and ok:
         meta["last"] = now
     META.write_text(json.dumps(meta, separators=(",", ":")), encoding="utf-8")
     print(f"Produced stats: {changed} songs updated")
