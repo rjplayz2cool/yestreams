@@ -1,0 +1,722 @@
+[
+  {
+    "source": "https://imgur.gg/f/7mid46j",
+    "id": "7mid46j",
+    "title": "Awesome V24",
+    "era": "Yeezus 2",
+    "entries": [
+      {
+        "section": "Best Of",
+        "title": "Awesome V24",
+        "era": "Yeezus 2"
+      }
+    ],
+    "status": "ready",
+    "fileName": "7mid46j.mp3",
+    "duration": 261.0522,
+    "bytes": 6271938,
+    "sha256": "db1b37942976ce06f848bf974ed729ff2710433cda2681e707590a3aa6d34153"
+  },
+  {
+    "source": "https://imgur.gg/f/lCarERQ",
+    "id": "lCarERQ",
+    "title": "In God's Country V30",
+    "era": "DONDA [V1]",
+    "entries": [
+      {
+        "section": "Best Of",
+        "title": "In God's Country V30",
+        "era": "DONDA [V1]"
+      }
+    ],
+    "status": "ready",
+    "fileName": "lCarERQ.mp3",
+    "duration": 185.102917,
+    "bytes": 4443785,
+    "sha256": "24e7df509d0a50a0f06d15bf45f77d8d4fb9db72a20b75beef40ff5f72b64991"
+  },
+  {
+    "source": "https://imgur.gg/f/Off0Kl6",
+    "id": "Off0Kl6",
+    "title": "Donda V39",
+    "era": "Donda [V3]",
+    "entries": [
+      {
+        "section": "Best Of",
+        "title": "Donda V39",
+        "era": "Donda [V3]"
+      }
+    ],
+    "status": "ready",
+    "fileName": "Off0Kl6.mp3",
+    "duration": 228.009333,
+    "bytes": 5474051,
+    "sha256": "01fac534e5ca33bc4b2db5ee4d9dfc22cbc05c1a4dd1b74bbe71c25a917f0bb4"
+  },
+  {
+    "source": "https://imgur.gg/f/CMV2qYB",
+    "id": "CMV2qYB",
+    "title": "Life Of The Party V38",
+    "era": "Donda [V3]",
+    "entries": [
+      {
+        "section": "Best Of",
+        "title": "Life Of The Party V38",
+        "era": "Donda [V3]"
+      }
+    ],
+    "status": "ready",
+    "fileName": "CMV2qYB.mp3",
+    "duration": 411.480825,
+    "bytes": 9876836,
+    "sha256": "0a4f33c21eb7eff812d94ad8a7cb7d3dec032e1d36a95ae67b188ab5823f501c"
+  },
+  {
+    "source": "https://imgur.gg/f/gbcuJeL",
+    "id": "gbcuJeL",
+    "title": "Got Money V3",
+    "era": "Graduation",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Got Money V3",
+        "era": "Graduation"
+      }
+    ],
+    "status": "ready",
+    "fileName": "gbcuJeL.mp3",
+    "duration": 245.117813,
+    "bytes": 5897715,
+    "sha256": "220409ec8ace175f827caa968b552f1e75aad61afd3521964be510d8ffb29bb0"
+  },
+  {
+    "source": "https://imgur.gg/f/hPQqNws",
+    "id": "hPQqNws",
+    "title": "Supernova V2",
+    "era": "808s & Heartbreak",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Supernova V2",
+        "era": "808s & Heartbreak"
+      }
+    ],
+    "status": "ready",
+    "fileName": "hPQqNws.mp3",
+    "duration": 273.849184,
+    "bytes": 6574249,
+    "sha256": "7ab20d7d83a6b83120efec3beb6cce7ebc79a126fe4fcc55841cfc87417e118d"
+  },
+  {
+    "source": "https://imgur.gg/f/kBWB099",
+    "id": "kBWB099",
+    "title": "Throw Money Everywhere V8",
+    "era": "Good Ass Job",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Throw Money Everywhere V8",
+        "era": "Good Ass Job"
+      }
+    ],
+    "status": "ready",
+    "fileName": "kBWB099.mp3",
+    "duration": 235.090907,
+    "bytes": 5643872,
+    "sha256": "5d2836ea485e10eaa558ac86073a2e8be7fcf87d915ca2ffe18478ed4eed769d"
+  },
+  {
+    "source": "https://imgur.gg/f/bXGJqdf",
+    "id": "bXGJqdf",
+    "title": "Diddy - Dirty Money - I'm So Appauled V2",
+    "era": "Good Ass Job",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Diddy - Dirty Money - I'm So Appauled V2",
+        "era": "Good Ass Job"
+      }
+    ],
+    "status": "ready",
+    "fileName": "bXGJqdf.mp3",
+    "duration": 110.466667,
+    "bytes": 2652621,
+    "sha256": "45eb5f658e29018b062675905646760ad3815ffa34068e9669cfb1eae953a4e3"
+  },
+  {
+    "source": "https://imgur.gg/f/WtRDjMm",
+    "id": "WtRDjMm",
+    "title": "JAŸ-Z - She's Like That All the Time V5",
+    "era": "Good Ass Job",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "JAŸ-Z - She's Like That All the Time V5",
+        "era": "Good Ass Job"
+      }
+    ],
+    "status": "ready",
+    "fileName": "WtRDjMm.mp3",
+    "duration": 216.359252,
+    "bytes": 5194303,
+    "sha256": "b858de5a86177495c655ac74b4a2ef7eeb1a61f0a417efc6fa59d9e76ea366a3"
+  },
+  {
+    "source": "https://imgur.gg/f/sd754BN",
+    "id": "sd754BN",
+    "title": "Hard Horn Nightmare V8",
+    "era": "Good Ass Job",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Hard Horn Nightmare V8",
+        "era": "Good Ass Job"
+      }
+    ],
+    "status": "ready",
+    "fileName": "sd754BN.mp3",
+    "duration": 328.608707,
+    "bytes": 7888313,
+    "sha256": "94254f2f1d97c8708f6b3085689acb1ebbcfe77ccdca8295be843dcfceb176e5"
+  },
+  {
+    "source": "https://imgur.gg/f/cEKjag5",
+    "id": "cEKjag5",
+    "title": "Live Fast, Die Young V27",
+    "era": "Good Ass Job",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Live Fast, Die Young V27",
+        "era": "Good Ass Job"
+      }
+    ],
+    "status": "ready",
+    "fileName": "cEKjag5.mp3",
+    "duration": 397.404921,
+    "bytes": 9539670,
+    "sha256": "aed95665409d88b53056a3b87c4e4cd4d078eec845a6d591d2c62b41a5615e90"
+  },
+  {
+    "source": "https://imgur.gg/f/Hr42kuA",
+    "id": "Hr42kuA",
+    "title": "Heartbreaker V2",
+    "era": "Good Ass Job",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Heartbreaker V2",
+        "era": "Good Ass Job"
+      }
+    ],
+    "status": "ready",
+    "fileName": "Hr42kuA.mp3",
+    "duration": 331.95102,
+    "bytes": 7968562,
+    "sha256": "fd426d4eeeb88a481cbc73e4172ce5b8df32a417cc43a03b11f27b35a91beb98"
+  },
+  {
+    "source": "https://imgur.gg/f/dolFKLs",
+    "id": "dolFKLs",
+    "title": "POWER V3",
+    "era": "Good Ass Job",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "POWER V3",
+        "era": "Good Ass Job"
+      }
+    ],
+    "status": "ready",
+    "fileName": "dolFKLs.mp3",
+    "duration": 297.662358,
+    "bytes": 7145392,
+    "sha256": "60783cc50803bd4eee380a39a632f2ac1aa2cf6f74d949bfb39df8abc298c595"
+  },
+  {
+    "source": "https://imgur.gg/f/dDjU3UF",
+    "id": "dDjU3UF",
+    "title": "Awesome V7",
+    "era": "Yeezus",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Awesome V7",
+        "era": "Yeezus"
+      }
+    ],
+    "status": "ready",
+    "fileName": "dDjU3UF.mp3",
+    "duration": 97.6457,
+    "bytes": 2345073,
+    "sha256": "6e367047d2b9bc255fcf7387c99ef723eed4251c08317f3366d510bbd36f7b10"
+  },
+  {
+    "source": "https://imgur.gg/f/n1h5JJ9",
+    "id": "n1h5JJ9",
+    "title": "Can't Get Over Me V9",
+    "era": "Yeezus",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Can't Get Over Me V9",
+        "era": "Yeezus"
+      }
+    ],
+    "status": "ready",
+    "fileName": "n1h5JJ9.mp3",
+    "duration": 305.13263,
+    "bytes": 7324696,
+    "sha256": "e2d924613c90e44bd7afa65cd231b06272ed173d6f7d0f0287f0c072f51f46b5"
+  },
+  {
+    "source": "https://imgur.gg/f/SNzKOkQ",
+    "id": "SNzKOkQ",
+    "title": "Hold My Liquor V4",
+    "era": "Yeezus",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Hold My Liquor V4",
+        "era": "Yeezus"
+      }
+    ],
+    "status": "ready",
+    "fileName": "SNzKOkQ.mp3",
+    "duration": 159.252336,
+    "bytes": 3823866,
+    "sha256": "c3bfb1e8e982c7cddfea04dfb0f79e1efbe4ac077cbd6c7264cb87325869471d"
+  },
+  {
+    "source": "https://imgur.gg/f/COgNxMY",
+    "id": "COgNxMY",
+    "title": "Motherfuck The Radio",
+    "era": "Yeezus",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Motherfuck The Radio",
+        "era": "Yeezus"
+      }
+    ],
+    "status": "ready",
+    "fileName": "COgNxMY.mp3",
+    "duration": 214.255781,
+    "bytes": 5149227,
+    "sha256": "17f14fcde63132f01737621b95b7a35136178dceab909253f9b57ac61ad56368"
+  },
+  {
+    "source": "https://imgur.gg/f/f4ZDlZA",
+    "id": "f4ZDlZA",
+    "title": "Padded Walls V6",
+    "era": "Yeezus",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Padded Walls V6",
+        "era": "Yeezus"
+      }
+    ],
+    "status": "ready",
+    "fileName": "f4ZDlZA.mp3",
+    "duration": 286.190068,
+    "bytes": 6870038,
+    "sha256": "d24c46a2daae628860482a8d0846152f651429ab7652d09d160acc70702bafbd"
+  },
+  {
+    "source": "https://imgur.gg/f/oNYLLhG",
+    "id": "oNYLLhG",
+    "title": "Tom Cruise V2",
+    "era": "Yeezus 2",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Tom Cruise V2",
+        "era": "Yeezus 2"
+      }
+    ],
+    "status": "ready",
+    "fileName": "oNYLLhG.mp3",
+    "duration": 144.053311,
+    "bytes": 3458864,
+    "sha256": "970981ff59a42189e22271be2f694fd5e3c1be305189f69ede555f3243bbc88c"
+  },
+  {
+    "source": "https://imgur.gg/f/OMeoIJw",
+    "id": "OMeoIJw",
+    "title": "However You Want It V4",
+    "era": "Yeezus 2",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "However You Want It V4",
+        "era": "Yeezus 2"
+      }
+    ],
+    "status": "ready",
+    "fileName": "OMeoIJw.mp3",
+    "duration": 294.661224,
+    "bytes": 7073166,
+    "sha256": "08bba9bf3facf67790a59d96fa3f221303463875fd4b1590008c0af8fe5daecf"
+  },
+  {
+    "source": "https://imgur.gg/f/txIBXKw",
+    "id": "txIBXKw",
+    "title": "???",
+    "era": "Yeezus 2",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "???",
+        "era": "Yeezus 2"
+      }
+    ],
+    "status": "ready",
+    "fileName": "txIBXKw.mp3",
+    "duration": 209.554275,
+    "bytes": 5030647,
+    "sha256": "fee17ec9868a8e8ac06c5c2f1115e4c7fcfd91307d1e18cd7f7d9a039f70ea17"
+  },
+  {
+    "source": "https://imgur.gg/f/gMjpbtL",
+    "id": "gMjpbtL",
+    "title": "Highlights V7",
+    "era": "SWISH",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Highlights V7",
+        "era": "SWISH"
+      }
+    ],
+    "status": "ready",
+    "fileName": "gMjpbtL.mp3",
+    "duration": 201.6,
+    "bytes": 4840010,
+    "sha256": "2becdc8145c9fefbeb2e2f50c8f9c4f2c084c030daa188f4b7e97049e797cc0d"
+  },
+  {
+    "source": "https://imgur.gg/f/WOJsKY2",
+    "id": "WOJsKY2",
+    "title": "Highlights V10",
+    "era": "SWISH",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Highlights V10",
+        "era": "SWISH"
+      }
+    ],
+    "status": "ready",
+    "fileName": "WOJsKY2.mp3",
+    "duration": 307.255456,
+    "bytes": 7375799,
+    "sha256": "26de6ef8162d6871da4c75138a734bfd27ffc79fa6c59a10442e5f4dd82a05ac"
+  },
+  {
+    "source": "https://imgur.gg/f/wQCeFB6",
+    "id": "wQCeFB6",
+    "title": "Hold Tight V2",
+    "era": "SWISH",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Hold Tight V2",
+        "era": "SWISH"
+      }
+    ],
+    "status": "ready",
+    "fileName": "wQCeFB6.mp3",
+    "duration": 136.777143,
+    "bytes": 3283948,
+    "sha256": "2206ed40615c32d1d33e0816500e43f6f7168b2f466b99c5b3717ad47fdd3953"
+  },
+  {
+    "source": "https://imgur.gg/f/4GEtrTe",
+    "id": "4GEtrTe",
+    "title": "Real Friends V7",
+    "era": "SWISH",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Real Friends V7",
+        "era": "SWISH"
+      }
+    ],
+    "status": "ready",
+    "fileName": "4GEtrTe.mp3",
+    "duration": 240.125563,
+    "bytes": 5764160,
+    "sha256": "e24404b48ee3293c910672bf16ae9176dcc4b2addb985c887425a3186868bb14"
+  },
+  {
+    "source": "https://imgur.gg/f/0qqXN6h",
+    "id": "0qqXN6h",
+    "title": "Revenge V3",
+    "era": "SWISH",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Revenge V3",
+        "era": "SWISH"
+      }
+    ],
+    "status": "ready",
+    "fileName": "0qqXN6h.mp3",
+    "duration": 117.99375,
+    "bytes": 2833179,
+    "sha256": "4295b2c66e0966836a74ba26b33ba58c7d1b31dc022f523d883c4c8530accfab"
+  },
+  {
+    "source": "https://imgur.gg/f/Rc4WWZE",
+    "id": "Rc4WWZE",
+    "title": "Future - In Abundance V2",
+    "era": "SWISH",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Future - In Abundance V2",
+        "era": "SWISH"
+      }
+    ],
+    "status": "ready",
+    "fileName": "Rc4WWZE.mp3",
+    "duration": 359.220317,
+    "bytes": 8623090,
+    "sha256": "70004cef93065dfca713ebf90da23214e4a9e376f0102aa10561847d2b69eb44"
+  },
+  {
+    "source": "https://imgur.gg/f/OYGxVsS",
+    "id": "OYGxVsS",
+    "title": "Tyga - Feel Me V3",
+    "era": "Turbo Grafx 16",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Tyga - Feel Me V3",
+        "era": "Turbo Grafx 16"
+      }
+    ],
+    "status": "ready",
+    "fileName": "OYGxVsS.mp3",
+    "duration": 202.1706,
+    "bytes": 4857619,
+    "sha256": "e3df9959ff3589495369e2f28848c01c305e013eeb6a9edcb5dea0e6648da2a3"
+  },
+  {
+    "source": "https://imgur.gg/f/0kmHLRv",
+    "id": "0kmHLRv",
+    "title": "Good Morning V5",
+    "era": "NASIR",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Good Morning V5",
+        "era": "NASIR"
+      }
+    ],
+    "status": "ready",
+    "fileName": "0kmHLRv.mp3",
+    "duration": 115.774708,
+    "bytes": 2779889,
+    "sha256": "1286719cc498961e9f5696690822d89df0ccda58167175d4aaa10c676b57a514"
+  },
+  {
+    "source": "https://imgur.gg/f/FYHvVPK",
+    "id": "FYHvVPK",
+    "title": "Cold Blooded V5",
+    "era": "K.T.S.E.",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Cold Blooded V5",
+        "era": "K.T.S.E."
+      }
+    ],
+    "status": "ready",
+    "fileName": "FYHvVPK.mp3",
+    "duration": 125.49225,
+    "bytes": 3013737,
+    "sha256": "ee63a582c5e422ca776d03e271c1761a7cbc5457be33a4ae97d0adbfcd892e2e"
+  },
+  {
+    "source": "https://imgur.gg/f/leFNZEf",
+    "id": "leFNZEf",
+    "title": "Pets V7",
+    "era": "Good Ass Job (2018)",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Pets V7",
+        "era": "Good Ass Job (2018)"
+      }
+    ],
+    "status": "ready",
+    "fileName": "leFNZEf.mp3",
+    "duration": 141.485583,
+    "bytes": 3397540,
+    "sha256": "dd835e8c893570b0d6f8266ee06b8599e3e0aa47273657680cda2b37fa8ed329"
+  },
+  {
+    "source": "https://imgur.gg/f/ROanic3",
+    "id": "ROanic3",
+    "title": "Take Me To The Light V7",
+    "era": "Good Ass Job (2018)",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Take Me To The Light V7",
+        "era": "Good Ass Job (2018)"
+      }
+    ],
+    "status": "ready",
+    "fileName": "ROanic3.mp3",
+    "duration": 265.846146,
+    "bytes": 6381768,
+    "sha256": "e6bd661522f27e91c5a557b54f60bd15525724630cd11bb9796a868a9230a098"
+  },
+  {
+    "source": "https://imgur.gg/f/cDGWyjm",
+    "id": "cDGWyjm",
+    "title": "??? V1",
+    "era": "Good Ass Job (2018)",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "??? V1",
+        "era": "Good Ass Job (2018)"
+      }
+    ],
+    "status": "ready",
+    "fileName": "cDGWyjm.mp3",
+    "duration": 51.672018,
+    "bytes": 1242008,
+    "sha256": "46a144933ecc496e78d5615b068e0a20602a4b90e71c96d5840cb97aabdb2abc"
+  },
+  {
+    "source": "https://imgur.gg/f/hZnO9Im",
+    "id": "hZnO9Im",
+    "title": "City In The Sky V8",
+    "era": "Yandhi [V1]",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "City In The Sky V8",
+        "era": "Yandhi [V1]"
+      }
+    ],
+    "status": "ready",
+    "fileName": "hZnO9Im.mp3",
+    "duration": 264.348979,
+    "bytes": 6345917,
+    "sha256": "f1ce5fa80a8161e3243fc3fb64a2e0c3dc8825e2fe165ae21673b0a40bd55181"
+  },
+  {
+    "source": "https://imgur.gg/f/SfFYwkH",
+    "id": "SfFYwkH",
+    "title": "Every Hour V1",
+    "era": "JESUS IS KING",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Every Hour V1",
+        "era": "JESUS IS KING"
+      }
+    ],
+    "status": "ready",
+    "fileName": "SfFYwkH.mp3",
+    "duration": 129.4592,
+    "bytes": 3108510,
+    "sha256": "89789639d9ea7ea98649c1f3d3e69076c031a43d64fc5f971aa7ccf56faa8cdd"
+  },
+  {
+    "source": "https://imgur.gg/f/bvfPmcZ",
+    "id": "bvfPmcZ",
+    "title": "In The Morning V14",
+    "era": "JESUS IS KING",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "In The Morning V14",
+        "era": "JESUS IS KING"
+      }
+    ],
+    "status": "ready",
+    "fileName": "bvfPmcZ.mp3",
+    "duration": 380.7152,
+    "bytes": 9138999,
+    "sha256": "e5ad60bbd5cb5da47fb262080b8e43343c9f1a50e2c30d474ff66855d2253df3"
+  },
+  {
+    "source": "https://imgur.gg/f/sQFbCSj",
+    "id": "sQFbCSj",
+    "title": "Use This Gospel (Remix) V8",
+    "era": "JESUS IS KING: The Dr. Dre Version",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Use This Gospel (Remix) V8",
+        "era": "JESUS IS KING: The Dr. Dre Version"
+      }
+    ],
+    "status": "ready",
+    "fileName": "sQFbCSj.mp3",
+    "duration": 77.128725,
+    "bytes": 1853901,
+    "sha256": "c54d6895162d4ecc1a20f414cca970747f6300e757f4bfe8163edfbb3b73c391"
+  },
+  {
+    "source": "https://imgur.gg/f/q9tQWtb",
+    "id": "q9tQWtb",
+    "title": "Palm Springs V5",
+    "era": "God's Country",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Palm Springs V5",
+        "era": "God's Country"
+      }
+    ],
+    "status": "ready",
+    "fileName": "q9tQWtb.mp3",
+    "duration": 150.504,
+    "bytes": 3614081,
+    "sha256": "aaa90a8d7dbc347782e6034f4a7a1837147c80e3fe92b8602bc0b2159852c961"
+  },
+  {
+    "source": "https://imgur.gg/f/6Nvboqi",
+    "id": "6Nvboqi",
+    "title": "Precious / Stay On Em V12",
+    "era": "DONDA [V1]",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Precious / Stay On Em V12",
+        "era": "DONDA [V1]"
+      }
+    ],
+    "status": "ready",
+    "fileName": "6Nvboqi.mp3",
+    "duration": 190.9712,
+    "bytes": 4584937,
+    "sha256": "75cf896de651919b5da798ab5f1bfb26e400e28033dc0534ff79e2b8b3718a19"
+  },
+  {
+    "source": "https://imgur.gg/f/yaejLix",
+    "id": "yaejLix",
+    "title": "Keep My Spirit Alive V41",
+    "era": "DONDA [V1]",
+    "entries": [
+      {
+        "section": "Special",
+        "title": "Keep My Spirit Alive V41",
+        "era": "DONDA [V1]"
+      }
+    ],
+    "status": "ready",
+    "fileName": "yaejLix.mp3",
+    "duration": 381.7012,
+    "bytes": 9162126,
+    "sha256": "061420947c4efcabf883968723892eacf38e552aecda265c410d725aae2305a4"
+  }
+]
