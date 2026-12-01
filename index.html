@@ -1523,7 +1523,7 @@ function shell(){
   $('aX').onclick=()=>$('rlAuth').classList.remove('open');
   $('aO').onclick=async()=>{await sb.auth.signOut();$('rlAuth').classList.remove('open')};
   $('aS').onclick=async()=>{if(!LIVE){$('aM').textContent='Demo mode has no accounts.';return}
-    const email=$('aE').value.trim(),password=$('aP').value;$('aM').textContent='Working…';
+    const email=$('aE').value.trim(),password=$('aP').value;if(up&&window.__nameOk&&!window.__nameOk($('aN').value.trim())){$('aM').textContent="That username isn't allowed. Please choose another.";return}$('aM').textContent='Working…';
     const r=up?await sb.auth.signUp({email,password,options:{data:{username:$('aN').value.trim()},emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password});
     $('aM').textContent=r.error?r.error.message:(up?'Account created. Check your email if confirmation is enabled.':'Signed in.');
     if(!r.error&&!up)$('rlAuth').classList.remove('open')};
@@ -2497,6 +2497,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 function paintBtn(){if(LIVE){currentUser=me?{id:me.id}:null;try{window.yeArcadeSync&&window.yeArcadeSync.accountChanged&&window.yeArcadeSync.accountChanged()}catch(e){}}btn.innerHTML=me?`${me.avatar?`<img src="${esc(me.avatar)}" alt="">`:`<i class="acctDot">${esc(me.username[0]||'?')}</i>`}<span>${esc(me.username)}</span>`:'<span>Account</span>';
   btn.title=me?'Open your profile':'Sign up or log in'}
 const validName=u=>/^[A-Za-z0-9_]{3,20}$/.test(u);
+const nameOk=u=>{const t=String(u).toLowerCase().replace(/[0134578@$!|]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',8:'b','@':'a','$':'s','!':'i','|':'i'})[c]),l=t.replace(/[^a-z]/g,''),W=['fag','fags','fagz','kike','kikes','spic','spick','spics','coon','coons','dyke','dykes','negro','negros','paki','pakis','gook','gooks','jap','japs','tard','tards','spaz','troon','troons','chinks','chinky'];
+  if(/n+[il]+g{2,}|n+[il]+q{2,}|n+[il]+bb+(a|er)|f+a+g{2,}|r+e+t+a+r+d|chink|wetback|beaner|darkie|tranny|shemale|towelhead|raghead|mongoloid|kike$|^kike|f+a+g+s?$/.test(l))return false;
+  return !(W.includes(l)||t.split('_').some(k=>W.includes(k.replace(/[^a-z]/g,''))))};
+window.__nameOk=nameOk;
+const NAME_BAD="That username isn't allowed. Please choose another.";
 
 /* ---------- sign up / log in ---------- */
 async function fetchProfile(user){
@@ -2506,6 +2511,7 @@ async function fetchProfile(user){
 function setMe(m){me=m;window.currentUser=m?{id:m.id,username:m.username}:null;paintBtn();if(!$('pg-profile').hidden)paintProfile()}
 $('suF').onsubmit=async e=>{e.preventDefault();const m=$('suM'),u=$('suU').value.trim(),em=$('suE').value.trim(),pw=$('suP').value;
   if(!validName(u))return say(m,'Usernames are 3-20 letters, numbers or underscores.');
+  if(!nameOk(u))return say(m,NAME_BAD);
   if(pw.length<6)return say(m,'Password must be at least 6 characters.');
   say(m,'Creating account…',true);
   try{
@@ -2646,6 +2652,7 @@ function paintProfile(){
 async function changeName(){
   const m=$('pfUM'),u=$('pfU').value.trim();if(u===me.username)return say(m,'That is already your username.');
   if(!validName(u))return say(m,'Usernames are 3-20 letters, numbers or underscores.');
+  if(!nameOk(u))return say(m,NAME_BAD);
   const nc=nextChange();if(nc&&nc>new Date())return say(m,'You can change it again on '+when(nc)+'.');
   say(m,'Saving…',true);
   try{
