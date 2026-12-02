@@ -17,3 +17,7 @@
   mo.observe(document.body,{childList:true,subtree:true});
   addEventListener('load',()=>{n=0;scan(document)});
 })();
+/* pointer spotlight on cards */
+(()=>{let raf=0,t=null,px=0,py=0;
+  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;t=e.target.closest&&e.target.closest('.row,.calendarDay');if(!t||raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(px-r.left)+'px');t.style.setProperty('--my',(py-r.top)+'px')})},{passive:true});
+})();
