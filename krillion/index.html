@@ -128,6 +128,25 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .note{margin-top:14px;padding:14px 16px;border-radius:16px;border:1px dashed var(--line);color:#c9c5bd;font-size:14px}.note a{color:var(--fg)}
 .empty{padding:30px 10px;text-align:center;color:var(--mut)}
 .back{align-self:flex-start;background:none;border:0;color:var(--mut);font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:4px 0}.back:hover{color:var(--fg)}
+
+/* full-width desktop layout */
+.app{max-width:none;width:100%;padding-inline:clamp(18px,5vw,110px)}
+@media(min-width:960px){
+ #v-home.on{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,6vw,120px);align-items:center;padding-block:2vh}
+ #v-home h1{font-size:clamp(80px,9.2vw,168px);line-height:1.05}
+ #v-home h1 span{display:inline-block;margin:0 .22em 0 0}
+ #v-home .lead{font-size:20px;max-width:46ch}
+ #v-home .stack{max-width:560px;justify-self:end;width:100%}
+ #v-play.on,#v-res.on{width:100%}
+ #v-play .card{padding:clamp(28px,3.4vw,56px)}
+ #v-play .q{font-size:clamp(30px,3.4vw,54px);max-width:30ch}
+ .packs{grid-template-columns:repeat(4,1fr)}
+ .list{grid-template-columns:repeat(3,1fr)}
+ .lb{grid-template-columns:1fr 1fr;gap:10px}
+ .h2{font-size:clamp(52px,6vw,96px)}
+ #v-arch .lead,#v-board .lead{max-width:60ch}
+}
+@media(min-width:1500px){.list{grid-template-columns:repeat(4,1fr)}.packs{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,.view{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-config.js"></script>
