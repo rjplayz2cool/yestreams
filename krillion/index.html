@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070a">
+<title>Ye Krillion · YE Streams</title>
+<meta name="description" content="A daily Ye trivia game where the deeper the cut, the more it pays.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#07070a;--fg:#f4f1ec;--mut:#8f8b86;--line:rgba(255,255,255,.1);--card:rgba(255,255,255,.05);--red:#e0322f;
+ --t1:#d9d6d0;--t2:#46d39a;--t3:#4aa3ff;--t4:#b36bff;--t5:#ff4a3d;--bad:#3a3a42;
+ --disp:'Fraunces',Georgia,serif;--ui:'Hanken Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 var(--ui);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+.glow{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(30px);transition:background 1s;background:radial-gradient(60vmax 50vmax at 85% -10%,rgba(224,50,47,.38),transparent 62%),radial-gradient(50vmax 40vmax at -10% 110%,rgba(120,60,255,.22),transparent 65%)}
+.grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.app{position:relative;z-index:2;max-width:680px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-block:16px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px}
+.top a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:color .2s,transform .4s var(--spring)}
+.top a:hover{color:var(--fg);transform:translateX(-3px)}
+.logo{font:800 20px var(--disp);letter-spacing:-.02em}.logo i{color:var(--red);font-style:normal}
+.view{display:none;flex:1;flex-direction:column}.view.on{display:flex;animation:in .7s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+.out{animation:outa .3s ease both!important}
+@keyframes outa{to{opacity:0;transform:translateY(-14px);filter:blur(6px)}}
+.eyebrow{font:700 12px var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1{font:800 clamp(46px,13vw,92px)/.92 var(--disp);letter-spacing:-.035em;margin:14px 0 14px;text-wrap:balance}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--fg)}
+.lead{color:var(--mut);max-width:44ch}
+.stack{margin-top:auto;display:grid;gap:12px;padding-top:30px}
+.btn{font:800 15px var(--ui);letter-spacing:.08em;text-transform:uppercase;border:0;border-radius:18px;padding:18px 22px;background:var(--fg);color:#000;cursor:pointer;transition:transform .4s var(--spring),box-shadow .4s,opacity .3s;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(224,50,47,.75)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.btn small{font:600 12px var(--ui);letter-spacing:.02em;text-transform:none;opacity:.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px}
+.stat b{display:block;font:800 28px var(--disp);letter-spacing:-.02em}.stat span{font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{display:inline-flex;align-items:center;gap:7px;font:700 11px var(--ui);letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+/* play */
+.seg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:22px}
+.seg i{height:6px;border-radius:9px;background:#ffffff1c;overflow:hidden;position:relative}
+.seg i::after{content:"";position:absolute;inset:0;background:var(--c,#fff);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.seg i.done::after{transform:none}.seg i.cur{background:#ffffff40}
+.qhead{display:flex;justify-content:space-between;align-items:baseline}
+.qn{font:700 12px var(--ui);letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.score{font:800 22px var(--disp);font-variant-numeric:tabular-nums}
+.q{font:700 clamp(26px,6.4vw,38px)/1.08 var(--disp);letter-spacing:-.025em;margin:12px 0 8px;text-wrap:balance}
+.hint{color:var(--mut);font-size:14px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;overflow:hidden;text-align:left;font:600 17px var(--ui);color:var(--fg);padding:17px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;opacity:0;transform:translateY(16px);animation:oin .6s var(--ease) forwards;transition:transform .45s var(--spring),border-color .3s,background .4s,box-shadow .5s,opacity .5s}
+@keyframes oin{to{opacity:1;transform:none}}
+.opt:hover{transform:translateY(-3px);border-color:#ffffff40;background:rgba(255,255,255,.08)}
+.opt:active{transform:scale(.975)}
+.opt .pts{font:800 13px var(--ui);letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateX(8px);transition:all .5s var(--ease);white-space:nowrap}
+.locked .opt{pointer-events:none}
+.locked .opt.show{opacity:1}
+.opt.valid .pts{opacity:1;transform:none;color:var(--c)}
+.opt.valid{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 11%,transparent)}
+.opt.pick{transform:scale(1.025)!important;box-shadow:0 0 0 2px var(--c,#fff),0 22px 50px -20px var(--c,#fff);border-color:var(--c,#fff)}
+.opt.pick.bad{--c:#ff5a52;animation:shake .5s}
+.opt.bad{background:rgba(255,80,70,.1);border-color:#ff5a5255}.opt.bad .pts{opacity:1;transform:none;color:#ff7b74}
+.opt.dim{opacity:.38}
+@keyframes shake{20%{translate:-8px}40%{translate:7px}60%{translate:-5px}80%{translate:3px}}
+.fly{position:fixed;z-index:30;font:800 44px var(--disp);color:var(--c);pointer-events:none;text-shadow:0 8px 40px var(--c);animation:fly 1.3s var(--ease) forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-14px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-110px) scale(1)}}
+.next{margin-top:18px;opacity:0;transform:translateY(12px);pointer-events:none;transition:all .5s var(--ease)}.next.on{opacity:1;transform:none;pointer-events:auto}
+.why{margin-top:14px;font-size:14px;color:var(--mut);min-height:20px}.why b{color:var(--fg)}
+/* result */
+.big{font:800 clamp(80px,26vw,150px)/.9 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.big small{font:700 15px var(--ui);letter-spacing:.2em;color:var(--mut);margin-left:10px}
+.rank{font:700 13px var(--ui);letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin:26px 0 8px}
+.bar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font:700 11px var(--ui);color:var(--mut)}
+.bar i{display:block;width:100%;border-radius:10px;background:var(--c);height:0;transition:height 1s var(--ease);min-height:4px}
+.rec{display:grid;gap:8px;margin-top:6px}
+.rrow{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.rrow span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow b{color:var(--c);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 30px;opacity:0;background:#fff;color:#000;font-weight:700;padding:12px 18px;border-radius:99px;z-index:40;transition:all .5s var(--spring);pointer-events:none}
+.toast.on{opacity:1;translate:-50% 0}
+canvas#fx{position:fixed;inset:0;z-index:20;pointer-events:none}
+.foot{margin-top:28px;font-size:12px;color:var(--mut);line-height:1.6}.foot a{color:var(--fg)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="grain"></div><canvas id="fx"></canvas>
+<div class="app">
+  <div class="top"><a href="../#games" id="back">← Games</a><div class="logo">YE<i>/</i>KRILLION</div></div>
+
+  <section class="view on" id="v-home">
+    <div class="eyebrow" id="dno">Daily #1</div>
+    <h1>How deep is your <em>Ye?</em></h1>
+    <p class="lead">Seven prompts a day. Every answer has a rarity — the deeper the cut you know, the more it pays. Pick wrong and you get nothing.</p>
+    <div class="legend" id="legend"></div>
+    <div class="stats"><div class="stat"><b id="sStreak">0</b><span>Streak</span></div><div class="stat"><b id="sBest">0</b><span>Best day</span></div><div class="stat"><b id="sPlayed">0</b><span>Played</span></div></div>
+    <div class="stack">
+      <button class="btn" id="playDaily"><span id="dailyLbl">Play today's set</span><small id="dailySub">7 prompts</small></button>
+      <button class="btn ghost" id="playPractice"><span>Practice set</span><small>Random · doesn't count</small></button>
+    </div>
+    <p class="foot">Concept inspired by <a href="https://yetrivia.ai.studio/" target="_blank" rel="noopener">Ye Through the Deep End</a> by landon — used with his permission. Questions here are written fresh for YE Streams.</p>
+  </section>
+
+  <section class="view" id="v-play">
+    <div class="seg" id="seg"></div>
+    <div class="qhead"><div class="qn" id="qn">Prompt 1 of 7</div><div class="score" id="score">0</div></div>
+    <div class="q" id="q"></div><div class="hint" id="hint"></div>
+    <div class="opts" id="opts"></div>
+    <div class="why" id="why"></div>
+    <button class="btn next" id="next"><span id="nextLbl">Next</span><span>→</span></button>
+  </section>
+
+  <section class="view" id="v-res">
+    <div class="eyebrow" id="rno"></div>
+    <div class="big"><span id="rScore">0</span><small id="rMax">/ 700 PTS</small></div>
+    <div class="rank" id="rRank"></div>
+    <div class="bars" id="bars"></div>
+    <div class="rec" id="rec"></div>
+    <div class="stack">
+      <button class="btn" id="share"><span>Copy result</span><span>⧉</span></button>
+      <button class="btn ghost" id="again"><span>Practice set</span><span>↻</span></button>
+      <button class="btn ghost" id="home"><span>Home</span><span>⌂</span></button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== data ===== */
+const TIERS=[null,{n:'Common',p:15,c:'var(--t1)',e:'⬜'},{n:'Uncommon',p:30,c:'var(--t2)',e:'🟩'},{n:'Rare',p:60,c:'var(--t3)',e:'🟦'},{n:'Epic',p:85,c:'var(--t4)',e:'🟪'},{n:'Mythic',p:100,c:'var(--t5)',e:'🟥'}];
+const tierOf=p=>p>=100?5:p>=85?4:p>=60?3:p>=30?2:1;
+/* tracklists: [title, tier 1-4] */
+const ALB={
+ 'The College Dropout':[['Through the Wire',1],['All Falls Down',1],['Jesus Walks',1],['Slow Jamz',2],['Spaceship',2],['Never Let Me Down',2],['We Don\'t Care',2],['Family Business',3],['Two Words',3],['Breathe In Breathe Out',3],['School Spirit',3],['Get Em High',3],['Last Call',3],['The New Workout Plan',3],['Graduation Day',4],['Workout Plan',4],['I\'ll Fly Away',4]],
+ 'Late Registration':[['Gold Digger',1],['Touch the Sky',1],['Heard \'Em Say',2],['Diamonds from Sierra Leone',2],['Hey Mama',2],['Crack Music',3],['Drive Slow',3],['Roses',3],['Addiction',3],['Gone',3],['Late',3],['We Major',3],['Bring Me Down',4],['Celebration',4],['My Way Home',4],['Wake Up Mr. West',4]],
+ 'Graduation':[['Stronger',1],['Flashing Lights',1],['Good Life',1],['Can\'t Tell Me Nothing',1],['I Wonder',2],['Champion',2],['Homecoming',2],['Everything I Am',3],['The Glory',3],['Barry Bonds',3],['Drunk and Hot Girls',3],['Big Brother',3],['Good Morning',3]],
+ '808s & Heartbreak':[['Heartless',1],['Love Lockdown',1],['Paranoid',2],['Amazing',2],['Welcome to Heartbreak',2],['Say You Will',3],['RoboCop',3],['Street Lights',3],['Bad News',3],['See You in My Nightmares',3],['Coldest Winter',3],['Pinocchio Story',4]],
+ 'My Beautiful Dark Twisted Fantasy':[['Power',1],['Runaway',1],['All of the Lights',1],['Monster',1],['Gorgeous',2],['Devil in a New Dress',2],['Lost in the World',2],['Blame Game',3],['So Appalled',3],['Hell of a Life',3],['Dark Fantasy',3],['Who Will Survive in America',3]],
+ 'Watch the Throne':[['Ni**as in Paris',1],['Otis',1],['No Church in the Wild',1],['Lift Off',2],['New Day',2],['Murder to Excellence',2],['Why I Love You',3],['Made in America',3],['Who Gon Stop Me',3],['Gotta Have It',3],['Welcome to the Jungle',3]],
+ 'Yeezus':[['Black Skinhead',1],['Bound 2',1],['New Slaves',1],['I Am a God',2],['Blood on the Leaves',2],['On Sight',2],['Hold My Liquor',3],['I\'m In It',3],['Guilt Trip',3],['Send It Up',3]],
+ 'The Life of Pablo':[['Famous',1],['Fade',1],['Ultralight Beam',1],['Father Stretch My Hands Pt. 1',1],['Real Friends',2],['No More Parties in LA',2],['Waves',2],['Wolves',2],['FML',2],['Highlights',2],['30 Hours',3],['Feedback',3],['Freestyle 4',3],['I Love Kanye',3],['Father Stretch My Hands Pt. 2',3],['Facts (Charlie Heat Version)',3],['Low Lights',4],['Frank\'s Track',4],['Siiiiiiiiilver Surffffeeeeer Intermission',4]],
+ 'ye':[['Ghost Town',1],['I Thought About Killing You',2],['Yikes',2],['All Mine',2],['Wouldn\'t Leave',3],['No Mistakes',3],['Violent Crimes',3]],
+ 'Jesus Is King':[['Follow God',1],['Closed on Sunday',2],['Selah',2],['God Is',2],['Every Hour',3],['On God',3],['Everything We Need',3],['Water',3],['Hands On',3],['Use This Gospel',3],['Jesus Is Lord',4]]
+};
+/* handcrafted prompts: [prompt, hint, [[answer, points]...], note] — points 0 = not correct */
+const HAND=[
+ ['Which song samples Chaka Khan\'s "Through the Fire"?','One answer',[['Through the Wire',30],['Spaceship',0],['Slow Jamz',0],['Jesus Walks',0],['Family Business',0]],'Through the Wire (2003) — Kanye rapped it with his jaw wired shut.'],
+ ['Which song samples King Crimson\'s "21st Century Schizoid Man"?','One answer',[['Power',60],['Monster',0],['Runaway',0],['Gorgeous',0],['Devil in a New Dress',0]]],
+ ['Which song samples Ray Charles\' "I Got a Woman"?','One answer',[['Gold Digger',30],['Touch the Sky',0],['Heard \'Em Say',0],['Roses',0],['Drive Slow',0]]],
+ ['Which song samples Curtis Mayfield\'s "Move On Up"?','One answer',[['Touch the Sky',60],['Gold Digger',0],['Crack Music',0],['Celebration',0],['Addiction',0]]],
+ ['Which song samples Shirley Bassey\'s "Diamonds Are Forever"?','One answer',[['Diamonds from Sierra Leone',60],['Roses',0],['Heard \'Em Say',0],['We Major',0],['Gone',0]]],
+ ['Which song samples Daft Punk\'s "Harder, Better, Faster, Stronger"?','One answer',[['Stronger',15],['Champion',0],['Good Life',0],['Homecoming',0],['Flashing Lights',0]]],
+ ['Which song samples Nina Simone\'s version of "Strange Fruit"?','One answer',[['Blood on the Leaves',60],['New Slaves',0],['Hold My Liquor',0],['Guilt Trip',0],['Black Skinhead',0]]],
+ ['Which song samples Bon Iver\'s "Woods"?','One answer',[['Lost in the World',60],['Runaway',0],['Dark Fantasy',0],['Blame Game',0],['So Appalled',0]]],
+ ['Which song samples Otis Redding\'s "Try a Little Tenderness"?','One answer',[['Otis',30],['Lift Off',0],['New Day',0],['Made in America',0],['Gotta Have It',0]]],
+ ['Which song samples Ponderosa Twins Plus One\'s "Bound"?','One answer',[['Bound 2',85],['On Sight',0],['I\'m In It',0],['Send It Up',0],['I Am a God',0]]],
+ ['Pick an artist featured on "All of the Lights".','Anyone credited counts',[['Rihanna',15],['Kid Cudi',15],['John Legend',30],['Alicia Keys',30],['Fergie',60],['Elton John',60],['The-Dream',60],['Charlie Wilson',85],['Drake',0],['Jay-Z',0],['Nicki Minaj',0],['Frank Ocean',0]]],
+ ['Pick an artist with a feature on "Monster".','Anyone credited counts',[['Jay-Z',15],['Nicki Minaj',15],['Rick Ross',30],['Bon Iver',60],['Kid Cudi',0],['Pusha T',0],['Rihanna',0],['Drake',0]]],
+ ['Pick an artist featured on "Ultralight Beam".','Anyone credited counts',[['Chance the Rapper',15],['Kirk Franklin',60],['Kelly Price',60],['The-Dream',60],['Frank Ocean',0],['Rihanna',0],['Drake',0],['Young Thug',0]]],
+ ['Pick a real Kanye West tour.','Anyone real counts',[['Yeezus Tour',15],['Saint Pablo Tour',15],['Glow in the Dark Tour',60],['Touch the Sky Tour',85],['Flashing Lights Tour',0],['Runaway Tour',0],['Heartless Tour',0],['Graduation Tour',0]]],
+ ['Pick a real Ye collaborative project.','Anyone real counts',[['Watch the Throne',15],['Kids See Ghosts',15],['Cruel Summer',60],['VULTURES',30],['The Throne Room',0],['Dark Twisted Ghosts',0],['Graduation 2',0]]],
+ ['What was the name of Kanye\'s 2009 fashion line?','One answer',[['Pastelle',85],['Yeezy',0],['Donda',0],['Pablo',0]]],
+ ['Which of these was Kanye\'s first single?','One answer',[['Through the Wire',30],['All Falls Down',0],['Jesus Walks',0],['Slow Jamz',0]]],
+ ['Pick an artist featured on "Ghost Town".','Anyone credited counts',[['Kid Cudi',15],['PARTYNEXTDOOR',60],['070 Shake',60],['Pusha T',0],['Ty Dolla $ign',0],['Rihanna',0]]]
+];
+/* ===== utils ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
+function rng(seed){let a=hash(seed)();return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuffle=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const dayNo=k=>Math.floor((Date.parse(k)-Date.parse('2026-11-20'))/864e5)+1;
+const fmt=n=>n.toLocaleString('en-US');
+/* ===== question builders ===== */
+function albumQ(name,r){
+  const T=ALB[name],byT=t=>shuffle(T.filter(x=>x[1]===t),r);
+  const pick=[];
+  const lo=byT(1).concat(byT(2)),mid=byT(3),hi=byT(4).concat(byT(3));
+  if(lo[0])pick.push(lo[0]);if(mid[0])pick.push(mid[0]);
+  const deep=T.filter(x=>x[1]===Math.max(...T.map(y=>y[1])));pick.push(shuffle(deep,r)[0]);
+  const uniq=[...new Map(pick.map(p=>[p[0],p])).values()];
+  const names=new Set(T.map(x=>x[0].toLowerCase()));
+  const pool=[];Object.entries(ALB).forEach(([k,v])=>{if(k!==name)v.forEach(x=>{if(!names.has(x[0].toLowerCase()))pool.push(x[0])})});
+  const decoys=shuffle([...new Set(pool)],r).slice(0,6-uniq.length);
+  const opts=uniq.map(([t,tier])=>[t,TIERS[tier].p]).concat(decoys.map(d=>[d,0]));
+  return{q:`Pick a song from ${name}.`,hint:'The deeper the cut, the more it pays',opts:shuffle(opts,r),all:T.map(([t,tier])=>[t,TIERS[tier].p])};
+}
+function handQ(h,r){let o=h[2];if(o.length>6){const v=shuffle(o.filter(x=>x[1]>0),r),b=shuffle(o.filter(x=>!x[1]),r);const nv=Math.min(v.length,3);o=v.slice(0,nv).concat(b.slice(0,6-nv))}
+  return{q:h[0],hint:h[1],opts:shuffle(o,r),all:h[2].filter(x=>x[1]>0),note:h[3]}}
+function buildSet(seed){
+  const r=rng(seed),albs=shuffle(Object.keys(ALB),r).slice(0,4),hs=shuffle(HAND,r).slice(0,3);
+  const qs=[...albs.map(a=>albumQ(a,r)),...hs.map(h=>handQ(h,r))];return shuffle(qs,r);
+}
+/* ===== store ===== */
+const KEY='ye-krillion-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{days:{},played:0,best:0}}catch(e){return{days:{},played:0,best:0}}};
+const save=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let S=load();
+function streak(){let n=0,d=new Date();const iso=x=>x.toISOString().slice(0,10);if(!S.days[iso(d)])d.setUTCDate(d.getUTCDate()-1);while(S.days[iso(d)]){n++;d.setUTCDate(d.getUTCDate()-1)}return n}
+/* ===== views ===== */
+function show(id){const cur=$('.view.on'),nx=$('#'+id);if(cur===nx)return;cur.classList.add('out');setTimeout(()=>{cur.classList.remove('on','out');nx.classList.add('on');scrollTo({top:0})},230)}
+$('#legend').innerHTML=TIERS.slice(1).map(t=>`<span class="tag" style="--c:${t.c}"><i></i>${t.n} +${t.p}</span>`).join('');
+function home(){const k=todayKey();$('#dno').textContent='Daily #'+dayNo(k)+' · '+k+' UTC';$('#sStreak').textContent=streak();$('#sBest').textContent=S.best;$('#sPlayed').textContent=S.played;
+  const done=S.days[k];$('#dailyLbl').textContent=done?'View today\'s result':'Play today\'s set';$('#dailySub').textContent=done?done.pts+' pts':'7 prompts'}
+/* ===== game ===== */
+let G=null;
+function start(daily){const k=todayKey();
+  if(daily&&S.days[k]){return showResult(S.days[k],true)}
+  const seed=daily?'daily-'+k:'p-'+Math.random();G={daily,k,qs:buildSet(seed),i:0,pts:0,res:[],seed};
+  $('#seg').innerHTML=Array.from({length:7},()=>'<i></i>').join('');$('#score').textContent='0';ask();show('v-play')}
+function ask(){const q=G.qs[G.i];G.locked=false;
+  $$('#seg i').forEach((el,j)=>{el.classList.toggle('cur',j===G.i)});
+  $('#qn').textContent=`Prompt ${G.i+1} of 7`;$('#q').textContent=q.q;$('#hint').textContent=q.hint;$('#why').innerHTML='';
+  $('#next').classList.remove('on');$('#opts').classList.remove('locked');$('#opts').parentElement.classList.remove('locked');
+  $('#opts').innerHTML=q.opts.map((o,j)=>`<button class="opt" data-j="${j}" style="animation-delay:${80+j*60}ms"><span>${o[0]}</span><span class="pts"></span></button>`).join('');
+  $$('.opt').forEach(b=>b.onclick=()=>lock(+b.dataset.j,b));
+  $('#q').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'});
+}
+function lock(j,btn){if(G.locked)return;G.locked=true;const q=G.qs[G.i],[txt,p]=q.opts[j];const tier=p?tierOf(p):0;
+  G.pts+=p;G.res.push({t:txt,p,tier});
+  $('#opts').parentElement.classList.add('locked');
+  $$('.opt').forEach((b,x)=>{const [t,pp]=q.opts[x];b.classList.add('show');
+    if(pp){b.classList.add('valid');b.style.setProperty('--c',TIERS[tierOf(pp)].c);b.querySelector('.pts').textContent=TIERS[tierOf(pp)].n+' +'+pp}
+    else{b.classList.add('bad');b.querySelector('.pts').textContent='✕'}
+    if(x===j){b.classList.add('pick');if(!pp)b.classList.add('bad')}else b.classList.add('dim');});
+  $$('.opt')[j].classList.remove('dim');
+  $$('#seg i')[G.i].style.setProperty('--c',tier?TIERS[tier].c:'#ff5a52');$$('#seg i')[G.i].classList.add('done');
+  countScore(G.pts-p,G.pts);
+  const r=btn.getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;--c:${tier?TIERS[tier].c:'#ff5a52'}`;f.textContent=p?'+'+p:'+0';document.body.appendChild(f);setTimeout(()=>f.remove(),1400);
+  if(tier>=4)burst(r.left+r.width/2,r.top+r.height/2,TIERS[tier].c,tier===5?90:50);
+  if(navigator.vibrate)navigator.vibrate(p?[10]:[30,40,30]);
+  const best=Math.max(...q.all.map(a=>a[1])),better=q.all.filter(a=>a[1]>p).length;
+  $('#why').innerHTML=!p?`Not quite. ${q.note?'<b>'+q.note+'</b>':''}`:(p>=best?`<b>Deepest cut available.</b> ${q.note||''}`:`Nice. There ${better===1?'was a deeper cut':'were deeper cuts'} you could have picked. ${q.note||''}`);
+  $('#nextLbl').textContent=G.i===6?'See result':'Next';setTimeout(()=>$('#next').classList.add('on'),450)}
+function countScore(a,b){const el=$('#score'),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+$('#next').onclick=()=>{if(G.i===6)return finish();G.i++;const v=$('#v-play');v.classList.add('out');setTimeout(()=>{v.classList.remove('out');v.style.animation='none';v.offsetWidth;v.style.animation='';ask()},230)};
+function maxOf(qs){return qs.reduce((s,q)=>s+Math.max(...q.all.map(a=>a[1])),0)}
+function rankFor(pts,max){const r=pts/max;return r>=.9?'Ye Scholar':r>=.75?'Archive Dweller':r>=.55?'Deep Cut Diver':r>=.38?'Yeezy Enthusiast':r>=.2?'Day-One Fan':'Casual Listener'}
+function finish(){const max=maxOf(G.qs),rec={pts:G.pts,max,res:G.res,no:dayNo(G.k),daily:G.daily,qs:G.qs.map(q=>q.q)};
+  if(G.daily){S.days[G.k]=rec;S.played++;S.best=Math.max(S.best,G.pts);save(S)}
+  showResult(rec)}
+function showResult(rec){LAST=rec;
+  $('#rno').textContent=rec.daily?`Daily #${rec.no}`:'Practice set';$('#rMax').textContent='/ '+rec.max+' PTS';$('#rRank').textContent=rankFor(rec.pts,rec.max)+' · '+rec.res.filter(r=>r.p).length+'/7 correct';
+  const peak=100;$('#bars').innerHTML=rec.res.map((r,i)=>`<div class="bar" style="--c:${r.tier?TIERS[r.tier].c:'#3a3a42'}"><i data-h="${Math.max(4,r.p/peak*100)}"></i>Q${i+1}<span>+${r.p}</span></div>`).join('');
+  $('#rec').innerHTML=rec.res.map((r,i)=>`<div class="rrow" style="--c:${r.tier?TIERS[r.tier].c:'#ff7b74'}"><span>Q${i+1} · ${r.t}</span><b>${r.p?TIERS[r.tier].n+' +'+r.p:'✕'}</b></div>`).join('');
+  show('v-res');
+  setTimeout(()=>{const el=$('#rScore'),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,4);el.textContent=Math.round(rec.pts*e);if(k<1)requestAnimationFrame(f)})(t0);
+    $$('#bars i').forEach((i,n)=>setTimeout(()=>i.style.height=i.dataset.h+'%',n*90));
+    if(rec.pts/rec.max>.55)burst(innerWidth/2,innerHeight*.3,'#ff4a3d',70)},320)}
+let LAST=null;
+$('#share').onclick=async()=>{const r=LAST;const t=`Ye Krillion ${r.daily?'#'+r.no:'(practice)'} · ${r.pts}/${r.max}\n${r.res.map(x=>x.tier?TIERS[x.tier].e:'⬛').join('')}\n${rankFor(r.pts,r.max)}\nhttps://yestreams.com/krillion/`;
+  try{await navigator.clipboard.writeText(t);toast('Copied to clipboard')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied to clipboard')}catch(_){toast('Copy not available')}ta.remove()}};
+$('#again').onclick=()=>start(false);$('#home').onclick=()=>{home();show('v-home')};
+$('#playDaily').onclick=()=>start(true);$('#playPractice').onclick=()=>start(false);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+/* ===== particles ===== */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
+function burst(x,y,col,n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=getComputedStyle(document.documentElement).getPropertyValue('--t5');const cols=[col.startsWith('var')?'#b36bff':col,'#fff','#ff4a3d','#ffd166'];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=3+Math.random()*7;P.push({x:x*devicePixelRatio,y:y*devicePixelRatio,vx:Math.cos(a)*s*devicePixelRatio,vy:(Math.sin(a)*s-3)*devicePixelRatio,r:(2+Math.random()*4)*devicePixelRatio,l:1,c:cols[i%cols.length]})}
+  if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.28*devicePixelRatio;p.vx*=.992;p.l-=.014;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+  raf=P.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+home();
+</script>
+</body>
+</html>
