@@ -28,3 +28,7 @@
 /* focus ring that eases in */
 :focus-visible{transition:outline-offset .2s}
 @media(prefers-reduced-motion:reduce){.page.in,.page.in>*,.row.mv,.rlCard.mv,.pfRow.mv,.bcRow.mv,.tcRow.mv{animation:none!important}.row,.marketBtn,.imenu button{transition:none!important}}
+.rlDone{color:#3ddc97;font-weight:800;text-shadow:0 0 14px #3ddc9755}
+.rlAlb .chev{transition:rotate .45s var(--mv-spring)}
+.rlAlbB{overflow:hidden}
+.rlAlb{transition:border-color .3s,background .3s}.rlAlb.open{border-color:#ffffff40}

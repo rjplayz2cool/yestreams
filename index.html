@@ -780,7 +780,7 @@ select:disabled{opacity:.5;cursor:not-allowed}
 }
 @media(prefers-reduced-motion:reduce){.aiOrb,.aiMsg,.aiTyping i,.aiSide{animation:none;transition:none}}
 </style>
-<link rel="stylesheet" href="motion.css?v=1"><script defer src="motion.js?v=1"></script>
+<link rel="stylesheet" href="motion.css?v=2"><script defer src="motion.js?v=2"></script>
 </head>
 <body>
 <div class="scrim" id="scrim"></div>
@@ -1565,7 +1565,7 @@ async function run(m){
     if(LIVE){const fn={free:'daily_roll',paid:'daily_reroll',spin:'use_free_spin'}[m],{data,error}=await sb.rpc(fn);if(error)throw new Error(error.message);rec=Array.isArray(data)?data[0]:data}
     else{rec=demoRec();if(m==='paid')demo.balance-=COST;if(m==='spin')demo.bonus=Math.max(0,demo.bonus-1)}
     await animate({title:rec.title,cover:cover(rec.cover)});
-    shown=rec;
+    shown=rec;try{if(['Legendary','Mythic','Unreleased','EBK'].includes(rec.rarity)&&window.rlConfetti)setTimeout(()=>rlConfetti(rec.rarity),250)}catch(e){}
     if(!LIVE){if(m==='free')demo.has=true;if(m==='paid')demo.paid=true;demo.inv.unshift(rec);plog('Rolled '+rec.title+' ('+rec.rarity+')')}
     msg=m==='free'?"Today's roll is locked in.":m==='paid'?'Extra spin used. You are locked in until tomorrow.':'Free spin added to your collection.';
   }catch(e){msg=e.message||'Something went wrong.';seed()}
@@ -1709,11 +1709,11 @@ async function paintCol(){
   const idOf=x=>String(x.spotify||'').split('/').pop(),owns=x=>{const t=C.albumMatchTitle(x._displayTitle||x.name);return inv.some(r=>String(r.catalog_key||'').split('/').pop()===idOf(x)||C.albumMatchTitle(r.title)===t)};
   const albums=C.DB.albums.filter(a=>{try{return C.songsForAlbum(a).some(x=>!x._missing&&x.spotify)}catch(e){return false}});
   const vault=()=>{const got=SPECIAL.filter(x=>inv.some(r=>r.catalog_key===x.key||r.title===x.title)),pct=got.length/SPECIAL.length*100;
-    return `<div class="rlAlb open"><div class="rlAlbH" onclick="this.parentElement.classList.toggle('open')"><img src="covers/unreleased-ebk-vault.webp" alt=""><div><b>Unreleased + EBK</b><div style="font-size:13px;opacity:.75">${got.length} / ${SPECIAL.length} Unreleased + EBK songs found${got.length===SPECIAL.length?' · Complete!':''}</div><div class="rlBar"><i style="width:${pct}%"></i></div></div><span class="chev"></span></div>
+    return `<div class="rlAlb open"><div class="rlAlbH" onclick="rlToggle(this.parentElement)"><img src="covers/unreleased-ebk-vault.webp" alt=""><div><b>Unreleased + EBK</b><div style="font-size:13px;opacity:.75">${got.length} / ${SPECIAL.length} Unreleased + EBK songs found${got.length===SPECIAL.length?' · <span class="rlDone">Complete!</span>':''}</div><div class="rlBar"><i style="width:${pct}%"></i></div></div><span class="chev"></span></div>
     <div class="rlAlbB"><div class="rlTr">${SPECIAL.map(x=>{const y=got.includes(x);return `<div class="rlT ${y?'own':''}" data-p="${reg({v:1,x,y})}" tabindex="0" role="button">${tc(x.cover)}<span><span class="rlTn">${esc(x.title)}</span><small>${y?'FOUND · '+esc(x.rarity.toUpperCase()):'NOT FOUND'}</small></span></div>`}).join('')}</div></div></div>`};
   collPool=()=>{const seen=new Set(),out=[],add=i=>{if(i&&!seen.has(i.id)){seen.add(i.id);out.push(i)}};SPECIAL.map(vaultItem).forEach(add);albums.forEach(a=>{try{C.songsForAlbum(a).filter(x=>!x._missing&&x.spotify).forEach(x=>add(songItem(x,a.name)))}catch(e){}});return out};
   box.innerHTML=vault()+albums.map(a=>{const key=C.albumKey(a),tr=C.songsForAlbum(a).filter(x=>!x._missing&&x.spotify),own=tr.filter(owns).length,full=tr.length>0&&own===tr.length,done=claims.has(key),img=C.localCover(a);
-    return `<div class="rlAlb"><div class="rlAlbH" onclick="this.parentElement.classList.toggle('open')">${img?`<img src="${esc(img)}" alt="" onerror="this.outerHTML='<div class=rlArt>${esc((a.name||'?')[0])}</div>'">`:`<div class="rlArt">${esc((a.name||'?')[0])}</div>`}<div><b>${esc(a.name)}</b><div style="font-size:13px;opacity:.75">${own} / ${tr.length} songs collected${full?' · Complete!':''}</div><div class="rlBar"><i style="width:${tr.length?own/tr.length*100:0}%"></i></div></div><span class="chev"></span></div>
+    return `<div class="rlAlb"><div class="rlAlbH" onclick="rlToggle(this.parentElement)">${img?`<img src="${esc(img)}" alt="" onerror="this.outerHTML='<div class=rlArt>${esc((a.name||'?')[0])}</div>'">`:`<div class="rlArt">${esc((a.name||'?')[0])}</div>`}<div><b>${esc(a.name)}</b><div style="font-size:13px;opacity:.75">${own} / ${tr.length} songs collected${full?' · <span class="rlDone">Complete!</span>':''}</div><div class="rlBar"><i style="width:${tr.length?own/tr.length*100:0}%"></i></div></div><span class="chev"></span></div>
     <div class="rlAlbB"><div class="rlTr">${tr.map(x=>{const y=owns(x);return `<div class="rlT ${y?'own':''}" data-p="${reg({x,q:tr,al:a.name})}" tabindex="0" role="button">${tc((()=>{try{return window.coverFor?coverFor(x):C.localCover(x)}catch(e){return ''}})())}<span><span class="rlTn">${esc(x._displayTitle||x.name)}</span><small>${y?'OWNED':'NOT COLLECTED'}</small></span></div>`}).join('')}</div>
     <div class="rlRew"><b>Collection reward · ${num(REWARD)} YZYMNY</b>${done?'<span>REDEEMED ✓</span>':`<button class="chip" data-claim="${esc(key)}" ${full?'':'disabled'}>${full?'REDEEM '+num(REWARD):'COLLECTION INCOMPLETE'}</button>`}</div></div></div>`}).join('')||'<p class="rlEmpty">No albums found.</p>';
   const openP=e=>{const t=e.target.closest('[data-p]');if(!t)return false;const o=pickList[+t.dataset.p];if(!o)return false;if(o.v)openVault(o.x,o.y);else if(window.Detail){Detail.open(o.x,'song');addSongPlay(o.x,o.q,o.al);try{const b=document.getElementById('dBody');if(b&&!b.querySelector('.ytBtn')){const w=document.createElement('div');w.style.cssText='margin-top:14px';w.innerHTML='<button class="chip ytBtn" type="button">View On Ye Tracker</button>';w.firstChild.onclick=()=>viewOnTracker(o.x.name||o.x.title);b.appendChild(w)}}catch(_){}}return true};
