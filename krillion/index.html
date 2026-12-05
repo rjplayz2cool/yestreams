@@ -34,8 +34,8 @@ body{background:transparent;color:var(--fg);font:16px/1.45 var(--ui);min-height:
 .tag{font:700 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .tag b{color:var(--red)}
 .hero{margin-top:clamp(30px,9vh,90px)}
-h1{font:700 clamp(52px,15vw,96px)/1 var(--disp);letter-spacing:-.015em;word-spacing:.14em;margin:16px 0 18px}
-h1 span{display:block;overflow:hidden;padding:.08em .1em .22em 0;margin-bottom:-.1em}h1 span i{display:block;font-style:normal;animation:rise 1s var(--ease) both}h1 span:nth-child(2) i{animation-delay:.12s}h1 span:nth-child(3) i{animation-delay:.24s;color:transparent;-webkit-text-stroke:2px var(--fg);padding-right:.2em}
+h1{font:700 clamp(52px,17vw,110px)/1 var(--disp);letter-spacing:-.015em;word-spacing:.14em;margin:16px 0 18px}
+h1 span{display:block;overflow:hidden;padding:.08em .1em .22em 0;margin-bottom:-.1em}h1 span i{display:block;font-style:normal;animation:rise 1s var(--ease) both}h1 span:nth-child(2) i{animation-delay:.12s}h1 span:nth-child(2) i{color:transparent;-webkit-text-stroke:2px var(--fg);padding-right:.2em}
 @keyframes rise{from{transform:translateY(105%)}}
 .lead{color:#bdb9b2;max-width:42ch;font-size:17px}
 .tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:26px}
@@ -141,7 +141,7 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
   <section class="view on" id="v-home">
     <div class="hero">
       <div class="tag"><b>●</b> <span id="dno">Daily</span></div>
-      <h1><span><i>How deep</i></span><span><i>is your</i></span><span><i>Ye?</i></span></h1>
+      <h1><span><i>Ye</i></span><span><i>Krillion</i></span></h1>
       <p class="lead">Seven prompts. Type your answer from memory — no choices to lean on. The more obscure the song you name, the more it pays.</p>
       <div class="tiers" id="tiers"></div>
       <div class="stats"><div class="stat"><b id="sStreak">0</b><span>Streak</span></div><div class="stat"><b id="sBest">0</b><span>Best</span></div><div class="stat"><b id="sPlayed">0</b><span>Played</span></div></div>
