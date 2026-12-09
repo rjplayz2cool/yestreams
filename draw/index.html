@@ -43,6 +43,16 @@ h1 em{font-style:normal}
 .row{display:flex;justify-content:space-between;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:12px 16px;font-weight:700}
 .big{animation:pop .8s var(--ease) both}@keyframes pop{from{transform:scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:520px;margin:0 auto;width:100%}
+.tl{border:1px solid #ffffff1c;background:linear-gradient(160deg,#1a1a22,#0e0e13);color:var(--fg);border-radius:12px;padding:8px 0 6px;font-size:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .25s var(--ease)}
+.tl small{font:700 10px var(--ui);color:var(--mut)}.tl:hover{transform:translateY(-2px)}.tl.on{background:linear-gradient(150deg,#8b5cf6,#b6ff39);color:#000}.tl.on small{color:#000}
+.pal{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:520px;margin:0 auto}
+.pal .sw{width:30px;height:30px}
+.hexrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font:700 14px var(--ui);color:var(--mut)}
+.hexrow input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.hexrow label{display:flex;align-items:center;gap:6px}.hexrow #hx{width:84px;font:700 15px var(--ui);padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--fg);text-transform:uppercase;outline:none}
+.hexrow .th input{width:120px;accent-color:#b6ff39}.hexrow .th b{color:var(--fg);min-width:22px}
+#pad.pick{cursor:copy}#pad{cursor:crosshair}
 </style>
 </head>
 <body>
@@ -67,8 +77,18 @@ h1 em{font-style:normal}
 <div class="meta"><span>Round <b id="dr">1</b>/5</span><span>Draw it</span><b id="dt">45</b></div>
 <div class="bar"><i id="dbar"></i></div>
 <div class="stage" id="pad"><canvas id="cv" width="512" height="512"></canvas></div>
-<div class="tools" id="tools"></div>
-<div class="tools"><button class="btn ghost" id="fill">Fill</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="clear">Clear</button><button class="btn" id="done">Done</button></div>
+<div class="tb" id="tb">
+<button class="tl on" data-t="brush" title="Brush">✏️<small>Brush</small></button>
+<button class="tl" data-t="erase" title="Eraser">🧽<small>Eraser</small></button>
+<button class="tl" data-t="fill" title="Fill bucket">🪣<small>Fill</small></button>
+<button class="tl" data-t="pick" title="Eyedropper">💧<small>Pick</small></button>
+<button class="tl" data-t="line" title="Line">╱<small>Line</small></button>
+<button class="tl" data-t="rect" title="Rectangle">▭<small>Rect</small></button>
+<button class="tl" data-t="oval" title="Oval">◯<small>Oval</small></button>
+</div>
+<div class="pal" id="tools"></div>
+<div class="hexrow"><input type="color" id="cp" value="#111111" aria-label="Color picker"><label>#<input id="hx" maxlength="6" value="111111" spellcheck="false" aria-label="Hex color"></label><label class="th">Size <input type="range" id="sz" min="2" max="90" value="26"><b id="szv">26</b></label></div>
+<div class="tools"><button class="btn ghost" id="undo">↶ Undo</button><button class="btn ghost" id="redo">↷ Redo</button><button class="btn ghost" id="clear">Clear</button><button class="btn" id="done">Done</button></div>
 </section>
 
 <section class="view" id="v-res">
@@ -111,21 +131,49 @@ async function round(){const c=state.list[state.i];$('lr').textContent=state.i+1
  const b=$('lbar');b.style.transition='none';b.style.transform='scaleX(1)';void b.offsetWidth;b.style.transition='transform '+ms+'ms linear';b.style.transform='scaleX(0)';
  setTimeout(()=>{startDraw()},ms)}
 let tmr=0,t0=0;
-function startDraw(){$('dr').textContent=state.i+1;strokes=[];redraw();show('v-draw');t0=performance.now();clearInterval(tmr);
+function startDraw(){$('dr').textContent=state.i+1;strokes=[];redoS=[];setTool('brush');redraw();show('v-draw');t0=performance.now();clearInterval(tmr);
  tmr=setInterval(()=>{const e=(performance.now()-t0)/1000,l=Math.max(0,DRAW-e);$('dt').textContent=Math.ceil(l);$('dbar').style.transform='scaleX('+(l/DRAW)+')';if(l<=0)finish()},100)}
-function redraw(){const c=$('cv'),x=c.getContext('2d');rect=null;x.fillStyle='#fff';x.fillRect(0,0,512,512);x.lineCap='round';x.lineJoin='round';
- for(const s of strokes){if(s.fill){x.fillStyle=s.fill;x.fillRect(0,0,512,512);continue}x.strokeStyle=s.c;x.lineWidth=s.w;x.beginPath();s.p.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke()}}
-let rect=null,ctx=$('cv').getContext('2d');
-function pos(e){const r=rect||(rect=$('cv').getBoundingClientRect());return[(e.clientX-r.left)/r.width*512,(e.clientY-r.top)/r.height*512]}
+let rect=null,tool='brush',size=26,redoS=[],shape=null;const ctx=$('cv').getContext('2d');
 const pad=$('pad');
-function seg(s,a,b){ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
-pad.addEventListener('pointerdown',e=>{e.preventDefault();rect=$('cv').getBoundingClientRect();drawing=true;pad.setPointerCapture(e.pointerId);const p=pos(e),s={c:color,w:color==='#ffffff'?44:26,p:[p]};strokes.push(s);seg(s,[p[0],p[1]],[p[0]+.01,p[1]])});
-pad.addEventListener('pointermove',e=>{if(!drawing)return;const s=strokes[strokes.length-1];const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const c of (ev.length?ev:[e])){const p=pos(c),l=s.p[s.p.length-1];s.p.push(p);seg(s,l,p)}});
-['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,()=>{drawing=false}));
+function pos(e){const r=rect||(rect=$('cv').getBoundingClientRect());return[(e.clientX-r.left)/r.width*512,(e.clientY-r.top)/r.height*512]}
+function setColor(c){color=c;$('cp').value=c;$('hx').value=c.slice(1);document.querySelectorAll('#tools .sw').forEach(z=>z.classList.toggle('on',z.dataset.c.toLowerCase()===c.toLowerCase()))}
+function seg(s,a,b){ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+function drawShape(s){ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';const[a,b]=s.p;ctx.beginPath();
+ if(s.t==='line'){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}else if(s.t==='rect')ctx.rect(a[0],a[1],b[0]-a[0],b[1]-a[1]);else ctx.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);ctx.stroke()}
+function hex2(c){const n=parseInt(c.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
+function flood(x0,y0,col){x0=Math.floor(x0);y0=Math.floor(y0);if(x0<0||y0<0||x0>511||y0>511)return;const im=ctx.getImageData(0,0,512,512),d=im.data,[r,g,b]=hex2(col);
+ const i0=(y0*512+x0)*4,tr=d[i0],tg=d[i0+1],tb=d[i0+2];if(Math.abs(tr-r)+Math.abs(tg-g)+Math.abs(tb-b)<6)return;
+ const T=60,ok=i=>Math.abs(d[i]-tr)+Math.abs(d[i+1]-tg)+Math.abs(d[i+2]-tb)<T,st=[x0,y0],seen=new Uint8Array(512*512);
+ while(st.length){const y=st.pop(),x=st.pop();let xl=x;while(xl>=0&&!seen[y*512+xl]&&ok((y*512+xl)*4))xl--;xl++;let up=0,dn=0;
+  for(let xx=xl;xx<512&&!seen[y*512+xx]&&ok((y*512+xx)*4);xx++){const k=(y*512+xx);seen[k]=1;d[k*4]=r;d[k*4+1]=g;d[k*4+2]=b;d[k*4+3]=255;
+   if(y>0){const o=ok(((y-1)*512+xx)*4)&&!seen[(y-1)*512+xx];if(o&&!up){st.push(xx,y-1);up=1}else if(!o)up=0}
+   if(y<511){const o=ok(((y+1)*512+xx)*4)&&!seen[(y+1)*512+xx];if(o&&!dn){st.push(xx,y+1);dn=1}else if(!o)dn=0}}}
+ ctx.putImageData(im,0,0)}
+function redraw(){rect=null;ctx.fillStyle='#fff';ctx.fillRect(0,0,512,512);
+ for(const s of strokes){if(s.t==='fill')flood(s.p[0][0],s.p[0][1],s.c);else if(s.t==='brush'||s.t==='erase'){if(s.p.length===1)seg(s,s.p[0],[s.p[0][0]+.01,s.p[0][1]]);else for(let i=1;i<s.p.length;i++)seg(s,s.p[i-1],s.p[i])}else drawShape(s)}}
+function setTool(t){tool=t;pad.classList.toggle('pick',t==='pick');document.querySelectorAll('.tl').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+document.querySelectorAll('.tl').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
+pad.addEventListener('pointerdown',e=>{e.preventDefault();rect=$('cv').getBoundingClientRect();const p=pos(e);
+ if(tool==='pick'){const px=ctx.getImageData(Math.max(0,Math.min(511,p[0]|0)),Math.max(0,Math.min(511,p[1]|0)),1,1).data;setColor('#'+[px[0],px[1],px[2]].map(v=>v.toString(16).padStart(2,'0')).join(''));setTool('brush');return}
+ if(tool==='fill'){const s={t:'fill',c:color,p:[p]};strokes.push(s);redoS=[];flood(p[0],p[1],color);return}
+ drawing=true;pad.setPointerCapture(e.pointerId);redoS=[];
+ const s={t:tool,c:tool==='erase'?'#ffffff':color,w:tool==='erase'?size*1.6:size,p:[p]};
+ if(tool==='brush'||tool==='erase'){strokes.push(s);seg(s,p,[p[0]+.01,p[1]])}else{s.p=[p,p];shape=s}});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;
+ if(shape){shape.p[1]=pos(e);redraw();drawShape(shape);return}
+ const s=strokes[strokes.length-1],ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const c of(ev.length?ev:[e])){const p=pos(c),l=s.p[s.p.length-1];s.p.push(p);seg(s,l,p)}});
+function up(){if(!drawing)return;drawing=false;if(shape){strokes.push(shape);shape=null;redraw()}}
+['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,up));
 window.addEventListener('resize',()=>{rect=null});
-$('tools').innerHTML=COLORS.map((c,i)=>`<div class="sw${i?'':' on'}" data-c="${c}" style="background:${c}"></div>`).join('');
-$('tools').querySelectorAll('.sw').forEach(s=>s.onclick=()=>{color=s.dataset.c;$('tools').querySelectorAll('.sw').forEach(z=>z.classList.toggle('on',z===s))});
-$('fill').onclick=()=>{strokes.push({fill:color});redraw()};$('undo').onclick=()=>{strokes.pop();redraw()};$('clear').onclick=()=>{strokes=[];redraw()};$('done').onclick=finish;
+$('tools').innerHTML=COLORS.map(c=>`<div class="sw" data-c="${c}" style="background:${c}"></div>`).join('');
+$('tools').querySelectorAll('.sw').forEach(z=>z.onclick=()=>{setColor(z.dataset.c);if(tool==='erase'||tool==='pick')setTool('brush')});
+$('cp').oninput=e=>setColor(e.target.value);
+$('hx').oninput=e=>{const v=e.target.value.replace(/[^0-9a-f]/gi,'');e.target.value=v;if(v.length===6)setColor('#'+v.toLowerCase())};
+$('sz').oninput=e=>{size=+e.target.value;$('szv').textContent=size};
+$('undo').onclick=()=>{const s=strokes.pop();if(s)redoS.push(s);redraw()};
+$('redo').onclick=()=>{const s=redoS.pop();if(s){strokes.push(s);redraw()}};
+$('clear').onclick=()=>{strokes=[];redoS=[];redraw()};$('done').onclick=finish;
+setColor(COLORS[0]);
 /* ---- grading ---- */
 const G=24;
 function grid(src){const c=document.createElement('canvas');c.width=c.height=G;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,G,G);
