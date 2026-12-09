@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060608">
+<title>Ye Snippet · YE Streams</title>
+<meta name="description" content="Name that Ye song from a split-second snippet. The less you hear, the more you score.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#060608;--fg:#f3f0ea;--mut:#8b8780;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--red:#ff3b30;--ok:#3ddc97;
+--disp:'Fraunces',Georgia,serif;--ui:'Hanken Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(80vmax 60vmax at 50% 0,#1d1d24,#060608 70%) fixed;color:var(--fg);font:16px/1.45 var(--ui);min-height:100svh;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));-webkit-font-smoothing:antialiased}
+.app{max-width:760px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding-block:14px 28px}
+.top{display:flex;justify-content:space-between;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding-bottom:12px}
+.top a{color:var(--mut);text-decoration:none}.top a:hover{color:var(--fg)}
+.view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex;animation:vin .7s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+h1{font:800 clamp(48px,14vw,96px)/1 var(--disp);letter-spacing:-.015em;margin-top:clamp(20px,6vh,60px)}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--fg)}
+.lead{color:#bdb9b2;max-width:46ch}
+.tag{font:700 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.diffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.diff{border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:16px;cursor:pointer;color:inherit;text-align:left;font:inherit;transition:transform .4s var(--ease),border-color .3s}
+.diff:hover{transform:translateY(-4px);border-color:var(--fg)}
+.diff b{display:block;font:800 22px var(--disp)}.diff span{font:700 11px var(--mono);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.diff i{display:block;margin-top:8px;font:700 12px var(--mono);font-style:normal;color:var(--ok)}
+.stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;touch-action:none}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage img{object-fit:cover}
+.bar{height:6px;border-radius:9px;background:#ffffff1c;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+.meta{display:flex;justify-content:space-between;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.meta b{color:var(--fg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;transition:transform .3s var(--ease)}.sw.on{border-color:var(--fg);transform:scale(1.18)}
+.btn{font:800 13px var(--ui);letter-spacing:.1em;text-transform:uppercase;border:0;border-radius:16px;padding:16px 22px;background:var(--fg);color:#000;cursor:pointer;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--line)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.cmp .stage{width:100%}
+.score{font:800 clamp(56px,18vw,110px)/1 var(--disp);text-align:center}
+.cap{text-align:center;color:var(--mut);font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.rows{display:grid;gap:8px;max-width:520px;margin:0 auto;width:100%}
+.row{display:flex;justify-content:space-between;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:12px 16px;font-weight:700}
+.big{animation:pop .8s var(--ease) both}@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.snip{display:flex;gap:8px;justify-content:center}.snip i{flex:1;max-width:70px;text-align:center;border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:10px 0;font:700 12px var(--mono);font-style:normal;color:var(--mut);transition:all .3s var(--ease)}
+.snip i.on{background:var(--fg);color:#000;transform:translateY(-3px)}.snip i.used{color:var(--red);border-color:var(--red)}
+input.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--fg);outline:none}input.g:focus{border-color:var(--fg)}
+.eq{display:flex;gap:5px;height:70px;align-items:flex-end;justify-content:center}.eq b{width:8px;background:var(--fg);border-radius:4px;height:10%;transition:height .1s}.eq.p b{animation:eq .5s ease-in-out infinite alternate}.eq b:nth-child(2n){animation-delay:.12s}.eq b:nth-child(3n){animation-delay:.25s}@keyframes eq{to{height:100%}}
+.msg{text-align:center;min-height:22px;font-weight:700}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><a href="../">← YE Streams</a><span id="day"></span></div>
+<section class="view on" id="v-home">
+<div class="tag">Daily · 5 songs · 5 snippets each</div>
+<h1>Ye<br><em>Snippet</em></h1>
+<p class="lead">You hear 0.1 seconds. Then 0.5, 1, 3 and 5. Name the song before it runs out. Every extra listen costs points.</p>
+<div class="diffs" id="diffs"></div>
+<p class="cap" id="homeNote"></p>
+</section>
+<section class="view" id="v-play">
+<div class="meta"><span>Song <b id="sn">1</b>/5</span><span id="sm"></span><b id="sp">100</b></div>
+<div class="eq" id="eq"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="snip" id="snip"></div>
+<input class="g" id="gi" list="dl" placeholder="Type the song name" autocomplete="off" autocapitalize="off"><datalist id="dl"></datalist>
+<div class="msg" id="msg"></div>
+<div class="tools"><button class="btn ghost" id="rep">Replay</button><button class="btn ghost" id="more">Hear more</button><button class="btn" id="go">Guess</button></div>
+<div class="tools"><button class="btn ghost" id="skip">Give up</button></div>
+</section>
+<section class="view" id="v-end">
+<div class="tag" id="ediff"></div>
+<div class="score big" id="etot">0</div>
+<div class="cap">Total out of 500</div>
+<div class="rows" id="erows"></div>
+<div class="tools"><button class="btn" id="again">Back to modes</button></div>
+</section>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const MODES=[{id:'released',n:'Released',d:'Heard on the platforms'},{id:'unreleased',n:'Unreleased',d:'Leaks and vault cuts'}];
+const LEN=[.1,.5,1,3,5],PTS=[100,80,60,40,20],N=5;
+let pool={u:[],r:[]},st=null,aud=null,stop=0;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function rng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const norm=s=>s.toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const store={get(){try{return JSON.parse(localStorage.getItem('ye-snip-v1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('ye-snip-v1',JSON.stringify(o))}catch(e){}}};
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
+function home(){const s=store.get(),t=today();$('day').textContent=t;
+ $('diffs').innerHTML=MODES.map(m=>{const r=s[t+m.id];return `<button class="diff" data-d="${m.id}"><span>${m.d}</span><b>${m.n}</b><i>${r?('Done · '+r.total+'/500'):'Play today'}</i></button>`}).join('');
+ $('diffs').querySelectorAll('.diff').forEach(b=>b.onclick=()=>start(b.dataset.d));$('homeNote').textContent='Same songs for everyone, new set every day.';show('v-home')}
+function order(mode){const r=rng(today()+mode),a=(mode==='unreleased'?pool.u.map(x=>x[0]):pool.r).slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+async function itunes(name){try{const r=await fetch('https://itunes.apple.com/search?entity=song&limit=8&term='+encodeURIComponent('Kanye West '+name));const j=await r.json();
+ const n=norm(name);const hit=j.results.find(x=>/kanye|\bye\b/i.test(x.artistName)&&norm(x.trackName)===n&&x.previewUrl)||j.results.find(x=>/kanye|\bye\b/i.test(x.artistName)&&norm(x.trackName).startsWith(n)&&x.previewUrl);return hit?hit.previewUrl:null}catch(e){return null}}
+async function start(mode){const m=MODES.find(x=>x.id===mode);$('homeNote').textContent='Loading snippets…';
+ const names=order(mode),songs=[];
+ if(mode==='unreleased'){for(const n of names.slice(0,N)){const u=pool.u.find(x=>x[0]===n);songs.push({name:u[0],src:'../'+u[1],off:u[2]})}}
+ else{for(const n of names){if(songs.length>=N)break;const u=await itunes(n);if(u)songs.push({name:n,src:u,off:6})}
+  if(songs.length<N){$('homeNote').textContent='Could not reach the preview service. Try the Unreleased mode or check your connection.';return}}
+ st={m,songs,i:0,scores:[]};$('dl').innerHTML=(mode==='unreleased'?pool.u.map(x=>x[0]):pool.r).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');play()}
+function play(){const s=st.songs[st.i];st.lvl=0;st.done=false;$('sn').textContent=st.i+1;$('sm').textContent=st.m.n;$('gi').value='';$('msg').textContent='';$('msg').className='msg';
+ $('snip').innerHTML=LEN.map(l=>`<i>${l}s</i>`).join('');aud=new Audio(s.src);aud.preload='auto';show('v-play');upd();setTimeout(()=>snippet(),400)}
+function upd(){$('sp').textContent=PTS[st.lvl];[...$('snip').children].forEach((e,i)=>{e.classList.toggle('on',i===st.lvl);e.classList.toggle('used',i<st.lvl)});$('more').disabled=st.lvl>=LEN.length-1}
+function snippet(){const s=st.songs[st.i];clearTimeout(stop);try{aud.pause();aud.currentTime=s.off}catch(e){}
+ const go=()=>{aud.play().then(()=>{$('eq').classList.add('p');stop=setTimeout(()=>{aud.pause();$('eq').classList.remove('p')},LEN[st.lvl]*1000)}).catch(()=>{$('msg').textContent='Tap Replay to play audio'})};
+ if(aud.readyState>=2)go();else aud.addEventListener('canplay',go,{once:true})}
+function result(ok){const s=st.songs[st.i],p=ok?PTS[st.lvl]:0;st.scores.push(p);st.done=true;clearTimeout(stop);try{aud.pause()}catch(e){}$('eq').classList.remove('p');
+ $('msg').className='msg '+(ok?'good':'bad');$('msg').textContent=(ok?'Yes! +'+p:'It was')+' · '+s.name;
+ setTimeout(()=>{st.i++;if(st.i>=N)end();else play()},1800)}
+function guess(){if(st.done)return;const v=norm($('gi').value);if(!v)return;const s=st.songs[st.i];
+ if(v===norm(s.name))return result(true);
+ if(st.lvl>=LEN.length-1)return result(false);
+ st.lvl++;upd();$('msg').className='msg bad';$('msg').textContent='Nope. Listen again.';snippet()}
+$('go').onclick=guess;$('gi').addEventListener('keydown',e=>{if(e.key==='Enter')guess()});
+$('rep').onclick=()=>{if(!st.done)snippet()};
+$('more').onclick=()=>{if(st.done||st.lvl>=LEN.length-1)return;st.lvl++;upd();snippet()};
+$('skip').onclick=()=>{if(!st.done)result(false)};
+function end(){const t=st.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()+st.m.id]={total:t,scores:st.scores};store.set(s);
+ $('ediff').textContent=st.m.n+' · '+today();$('etot').textContent=t;
+ $('erows').innerHTML=st.songs.map((x,i)=>`<div class="row"><span>${i+1}. ${x.name}</span><span>${st.scores[i]}</span></div>`).join('');show('v-end')}
+$('again').onclick=home;
+fetch('pool.json').then(r=>r.json()).then(j=>{pool=j;home()});
+})();
+</script>
+</body>
+</html>
