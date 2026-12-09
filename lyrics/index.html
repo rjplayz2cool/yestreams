@@ -80,7 +80,7 @@ textarea.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;bo
 <div class="tag">Ye Arcade · Daily</div>
 <h1>Ye Lyrics</h1>
 <p class="lead">The lyrics hit the screen while the song plays. Then the music cuts out. Type what comes next. Points drop for every word you miss.</p>
-<div class="diffs"><button class="diff" id="play"><span>5 songs</span><b>Play today</b><i id="pst"></i></button></div>
+<input class="g" id="pw" type="password" placeholder="🔒 Password" autocomplete="off" style="max-width:360px"><div class="diffs"><button class="diff" id="play"><span>5 songs</span><b>Play today</b><i id="pst"></i></button></div>
 <p class="cap" id="homeNote"></p>
 </section>
 <section class="view" id="v-play">
@@ -106,6 +106,7 @@ const $=id=>document.getElementById(id);
 const CFG=window.YE_SUPABASE||{};const sb=(window.supabase&&CFG.url)?window.supabase.createClient(CFG.url,CFG.anonKey):null;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const store={get(){try{return JSON.parse(localStorage.getItem('ye-lyr-v1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('ye-lyr-v1',JSON.stringify(o))}catch(e){}}};
+let PW='';try{PW=sessionStorage.getItem('ye-lyr-pw')||''}catch(e){}
 let yp=null,ypReady=false,ypQ=null,st=null,aud=null,vol=.8,fxp=[],raf=0;
 try{const v=parseFloat(localStorage.getItem('ye-lyr-vol'));if(v>=0&&v<=1)vol=v}catch(e){}
 function setVol(v){vol=v;if(aud)aud.volume=v;if(yp&&ypReady)try{yp.setVolume(Math.round(v*100))}catch(e){}$('vol').value=Math.round(v*100);$('vp').textContent=Math.round(v*100)+'%';$('vi').textContent=v===0?'🔇':v<.4?'🔈':'🔊';try{localStorage.setItem('ye-lyr-vol',v)}catch(e){}}
@@ -123,10 +124,11 @@ function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.togg
 const norm=s=>s.toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 async function preview(name){try{const r=await fetch('https://itunes.apple.com/search?entity=song&limit=8&term='+encodeURIComponent('Kanye West '+name));const j=await r.json();const n=norm(name);
  const h=j.results.find(x=>/kanye|\bye\b/i.test(x.artistName)&&norm(x.trackName)===n&&x.previewUrl)||j.results.find(x=>/kanye|\bye\b/i.test(x.artistName)&&norm(x.trackName).startsWith(n)&&x.previewUrl);return h?h.previewUrl:null}catch(e){return null}}
-function home(){const s=store.get(),t=today();$('day').textContent=t;$('pst').textContent=s[t]?('Done · '+s[t].total+'/500'):'';$('homeNote').textContent='';show('v-home')}
-$('play').onclick=async()=>{ytInit();$('homeNote').textContent='Loading…';
+function home(){if(PW)$('pw').value=PW;const s=store.get(),t=today();$('day').textContent=t;$('pst').textContent=s[t]?('Done · '+s[t].total+'/500'):'';$('homeNote').textContent='';show('v-home')}
+$('play').onclick=async()=>{ytInit();PW=$('pw').value;$('homeNote').textContent='Loading…';
  if(!sb){$('homeNote').textContent='Game offline right now.';return}
- const {data,error}=await sb.rpc('lyric_daily',{p_day:today()});
+ const {data,error}=await sb.rpc('lyric_daily',{p_day:today(),p_pw:PW});
+ if(error&&/bad password/.test(error.message)){$('homeNote').textContent='Wrong password.';return}try{sessionStorage.setItem('ye-lyr-pw',PW)}catch(e){}
  if(error||!data||!data.length){$('homeNote').textContent='No lyrics have been added yet. Check back soon.';return}
  st={q:data,i:0,scores:[]};round()};
 function fade(){let v=vol;const f=setInterval(()=>{v-=.08;if(v<=0){clearInterval(f);stopAudio()}else{if(aud)aud.volume=v;if(yp&&ypReady)try{yp.setVolume(Math.round(v*100))}catch(e){}}},40)}
@@ -140,7 +142,7 @@ function round(){const c=st.q[st.i];$('sn').textContent=st.i+1;$('sname').textCo
  lines.forEach((t,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='ln'+(i%2?'':' glow');d.textContent=t;$('lines').appendChild(d)},500+i*1700));
  setTimeout(()=>{fade();$('q').classList.add('on');$('gi').focus()},500+lines.length*1700+1200)}
 async function submit(skip){const c=st.q[st.i];$('go').disabled=true;const g=skip?'':$('gi').value;
- const {data}=await sb.rpc('lyric_check',{p_id:c.id,p_guess:g});const r=data&&data[0]||{score:0,answer:''};$('go').disabled=false;
+ const {data}=await sb.rpc('lyric_check',{p_id:c.id,p_guess:g,p_pw:PW});const r=data&&data[0]||{score:0,answer:''};$('go').disabled=false;
  st.scores.push(r.score);$('q').classList.remove('on');$('ans').hidden=false;$('ans').innerHTML='<small>It was</small>'+String(r.answer).replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<div style="margin-top:8px;color:'+(r.score>=70?'var(--ok)':'var(--mut)')+'">+'+r.score+'</div>';
  if(r.score>=70)confetti();$('spts').textContent=st.scores.reduce((a,b)=>a+b,0);
  stopAudio();
