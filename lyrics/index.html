@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060608">
+<title>Ye Lyrics · YE Streams</title>
+<meta name="description" content="Lyrics hit the screen while the song plays. Then it cuts out. Finish the line.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Hanken+Grotesk:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#060608;--fg:#f3f0ea;--mut:#8b8780;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--red:#b51217;--ok:#3ddc97;
+--disp:'Big Shoulders Display',Impact,sans-serif;--ui:'Hanken Grotesk',system-ui,sans-serif;--mono:'Hanken Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(60vmax 50vmax at 85% -10%,rgba(181,18,23,.55),transparent 70%),radial-gradient(50vmax 45vmax at -10% 60%,rgba(181,18,23,.3),transparent 70%),#0a0a0a;color:var(--fg);font:16px/1.45 var(--ui);min-height:100svh;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));-webkit-font-smoothing:antialiased}
+.app{max-width:760px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding-block:14px 28px}
+.top{display:flex;justify-content:space-between;font:700 14px var(--mono);padding-bottom:12px}
+.top a{color:var(--mut);text-decoration:none}.top a:hover{color:var(--fg)}
+.view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex;animation:vin .7s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+h1{font:900 clamp(48px,11vw,96px)/.95 var(--ui);letter-spacing:-.055em;margin-top:6px;background:linear-gradient(180deg,#fff 30%,#ffffff8a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+h1 em{font-style:normal}
+.lead{color:#bdb9b2;max-width:46ch}
+.tag{display:inline-flex;align-items:center;gap:10px;font:800 12px var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#b6ff39;margin-top:clamp(16px,5vh,48px)}.tag:before{content:"";width:28px;height:2px;background:linear-gradient(90deg,#8b5cf6,#b6ff39)}
+.diffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.diff{border:1px solid #ffffff1c;background:linear-gradient(160deg,#1a1a22,#0e0e13);box-shadow:0 10px 26px #0005;border-radius:18px;padding:16px;cursor:pointer;color:inherit;text-align:left;font:inherit;transition:transform .4s var(--ease),border-color .3s}
+.diff:hover{transform:translateY(-4px);border-color:var(--fg)}
+.diff b{display:block;font:800 22px var(--ui)}.diff span{font:600 14px var(--mono);color:var(--mut)}
+.diff i{display:block;margin-top:8px;font:700 14px var(--mono);font-style:normal;color:var(--ok)}
+.stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;touch-action:none}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage img{object-fit:cover}
+.bar{height:6px;border-radius:9px;background:#ffffff1c;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+.meta{display:flex;justify-content:space-between;font:700 15px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--mut)}.meta b{color:var(--fg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;transition:transform .3s var(--ease)}.sw.on{border-color:var(--fg);transform:scale(1.18)}
+.btn{font:800 13px var(--ui);letter-spacing:.04em;text-transform:none;border:0;border-radius:16px;padding:16px 22px;background:linear-gradient(150deg,#8b5cf6,#b6ff39);color:#000;cursor:pointer;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.ghost{background:linear-gradient(160deg,#1a1a22,#0e0e13);color:var(--fg);border:1px solid var(--line)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.cmp .stage{width:100%}
+.score{font:900 clamp(56px,18vw,110px)/1 var(--ui);letter-spacing:-.055em;text-align:center}
+.cap{text-align:center;color:var(--mut);font:600 15px var(--mono);letter-spacing:.04em;text-transform:none}
+.rows{display:grid;gap:8px;max-width:520px;margin:0 auto;width:100%}
+.row{display:flex;justify-content:space-between;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:12px 16px;font-weight:700}
+.big{animation:pop .8s var(--ease) both}@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.snip{display:flex;gap:8px;justify-content:center}.snip i{flex:1;max-width:70px;text-align:center;border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:10px 0;font:700 12px var(--mono);font-style:normal;color:var(--mut);transition:all .3s var(--ease)}
+.snip i.on{background:var(--fg);color:#000;transform:translateY(-3px)}.snip i.used{color:var(--red);border-color:var(--red)}
+input.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--fg);outline:none}input.g:focus{border-color:var(--fg)}
+.eq{display:flex;gap:5px;height:70px;align-items:flex-end;justify-content:center}.eq b{width:8px;background:var(--fg);border-radius:4px;height:10%;transition:height .1s}.eq.p b{animation:eq .5s ease-in-out infinite alternate}.eq b:nth-child(2n){animation-delay:.12s}.eq b:nth-child(3n){animation-delay:.25s}@keyframes eq{to{height:100%}}
+.msg{text-align:center;min-height:22px;font-weight:700}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+
+.disc{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:4px auto;border-radius:50%;background:conic-gradient(from 0deg,#111,#2a2a33,#111,#2a2a33,#111);box-shadow:0 20px 50px #000a;display:grid;place-items:center}
+.disc:before{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid #ffffff14;box-shadow:0 0 0 14px #ffffff08,0 0 0 28px #ffffff06}
+.disc.p{animation:spin 2.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.disc .q{position:relative;width:34%;aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,#8b5cf6,#b6ff39);display:grid;place-items:center;font:900 28px var(--ui);color:#000}
+.reveal{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:4px auto;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px #000c,0 0 0 1px #ffffff22;display:none}
+.reveal.on{display:block;animation:rv .9s cubic-bezier(.34,1.56,.64,1) both}@keyframes rv{from{transform:scale(.2) rotate(-14deg);opacity:0}}
+#revbody{width:100%;height:100%}.reveal img{width:100%;height:100%;object-fit:cover;display:block}
+.reveal .nm{position:absolute;inset:auto 0 0 0;padding:34px 14px 14px;background:linear-gradient(transparent,#000d);font:900 22px/1.1 var(--ui);letter-spacing:-.03em;text-align:center}
+.reveal .ph{width:100%;height:100%;display:grid;place-items:center;font-size:80px;background:linear-gradient(150deg,#241a3a,#1a2a10)}
+.reveal.miss{box-shadow:0 24px 60px #000c,0 0 0 2px var(--red)}
+.vol{display:flex;align-items:center;gap:10px;justify-content:center;font:700 14px var(--ui);color:var(--mut)}
+.vol input{width:min(60vw,240px);accent-color:#b6ff39}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lines{min-height:200px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:10px 0}
+.ln{font:900 clamp(24px,6.5vw,40px)/1.1 var(--ui);letter-spacing:-.04em;opacity:0;transform:translateY(24px) scale(.92);filter:blur(12px);animation:lin .8s var(--ease) forwards;background:linear-gradient(90deg,#fff,#b6ff39,#8b5cf6,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ln.glow{animation:lin .8s var(--ease) forwards,shine 2.4s linear infinite}
+@keyframes lin{to{opacity:1;transform:none;filter:none}}@keyframes shine{to{background-position:300% 0}}
+.q{display:none;text-align:center}.q.on{display:block;animation:vin .6s var(--ease) both}
+textarea.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--fg);outline:none;resize:none;min-height:90px}
+.ans{border:1px solid #ffffff22;border-radius:16px;padding:14px;background:#ffffff08;text-align:center;font-weight:700}.ans small{display:block;color:var(--mut);font:600 13px var(--ui);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><a href="../">← YE Streams</a><span id="day"></span></div>
+<section class="view on" id="v-home">
+<div class="tag">Ye Arcade · Daily</div>
+<h1>Ye Lyrics</h1>
+<p class="lead">The lyrics hit the screen while the song plays. Then the music cuts out. Type what comes next. Points drop for every word you miss.</p>
+<div class="diffs"><button class="diff" id="play"><span>5 songs</span><b>Play today</b><i id="pst"></i></button></div>
+<p class="cap" id="homeNote"></p>
+</section>
+<section class="view" id="v-play">
+<div class="meta"><span>Song <b id="sn">1</b>/5</span><span id="sname"></span><b id="spts">0</b></div>
+<div class="lines" id="lines"></div>
+<div class="q" id="q"><div class="cap" style="margin-bottom:8px">What comes next?</div><textarea class="g" id="gi" placeholder="Type the next line(s)" autocomplete="off"></textarea>
+<div class="tools" style="margin-top:12px"><button class="btn" id="go">Lock it in</button><button class="btn ghost" id="skip">Skip</button></div></div>
+<div class="ans" id="ans" hidden></div>
+<div class="vol"><span id="vi">🔊</span><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume"><b id="vp">80%</b></div>
+<canvas id="fx"></canvas>
+</section>
+<section class="view" id="v-end">
+<div class="tag" id="ediff">Ye Lyrics</div>
+<div class="score big" id="etot">0</div><div class="cap">Total out of 500</div>
+<div class="rows" id="erows"></div>
+<div class="tools"><button class="btn" id="again">Back</button></div>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-config.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const CFG=window.YE_SUPABASE||{};const sb=(window.supabase&&CFG.url)?window.supabase.createClient(CFG.url,CFG.anonKey):null;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const store={get(){try{return JSON.parse(localStorage.getItem('ye-lyr-v1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('ye-lyr-v1',JSON.stringify(o))}catch(e){}}};
+let st=null,aud=null,vol=.8,fxp=[],raf=0;
+try{const v=parseFloat(localStorage.getItem('ye-lyr-vol'));if(v>=0&&v<=1)vol=v}catch(e){}
+function setVol(v){vol=v;if(aud)aud.volume=v;$('vol').value=Math.round(v*100);$('vp').textContent=Math.round(v*100)+'%';$('vi').textContent=v===0?'🔇':v<.4?'🔈':'🔊';try{localStorage.setItem('ye-lyr-vol',v)}catch(e){}}
+$('vol').addEventListener('input',e=>setVol(e.target.value/100));setVol(vol);
+const fx=$('fx'),fc=fx.getContext('2d');
+function confetti(){fx.width=innerWidth;fx.height=innerHeight;const cols=['#8b5cf6','#b6ff39','#ff3b30','#ffd60a','#0a84ff','#fff'];
+ for(let k=0;k<2;k++)for(let i=0;i<70;i++)fxp.push({x:k?innerWidth:0,y:innerHeight*.75,vx:(k?-1:1)*(4+Math.random()*11),vy:-(8+Math.random()*13),r:Math.random()*6,vr:(Math.random()-.5)*.4,w:5+Math.random()*7,h:3+Math.random()*5,c:cols[i%6],l:1});
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){fc.clearRect(0,0,fx.width,fx.height);fxp=fxp.filter(p=>p.l>0&&p.y<fx.height+40);for(const p of fxp){p.vy+=.35;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.0035;fc.save();fc.globalAlpha=Math.min(1,p.l*2);fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillStyle=p.c;fc.fillRect(-p.w/2,-p.h/2,p.w,p.h);fc.restore()}raf=fxp.length?requestAnimationFrame(tick):0;if(!raf)fc.clearRect(0,0,fx.width,fx.height)}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
+const norm=s=>s.toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+async function preview(name){try{const r=await fetch('https://itunes.apple.com/search?entity=song&limit=8&term='+encodeURIComponent('Kanye West '+name));const j=await r.json();const n=norm(name);
+ const h=j.results.find(x=>/kanye|\bye\b/i.test(x.artistName)&&norm(x.trackName)===n&&x.previewUrl)||j.results.find(x=>/kanye|\bye\b/i.test(x.artistName)&&norm(x.trackName).startsWith(n)&&x.previewUrl);return h?h.previewUrl:null}catch(e){return null}}
+function home(){const s=store.get(),t=today();$('day').textContent=t;$('pst').textContent=s[t]?('Done · '+s[t].total+'/500'):'';$('homeNote').textContent='';show('v-home')}
+$('play').onclick=async()=>{$('homeNote').textContent='Loading…';
+ if(!sb){$('homeNote').textContent='Game offline right now.';return}
+ const {data,error}=await sb.rpc('lyric_daily',{p_day:today()});
+ if(error||!data||!data.length){$('homeNote').textContent='No lyrics have been added yet. Check back soon.';return}
+ st={q:data,i:0,scores:[]};round()};
+function round(){const c=st.q[st.i];$('sn').textContent=st.i+1;$('sname').textContent=c.song;$('spts').textContent=st.scores.reduce((a,b)=>a+b,0);$('ans').hidden=true;$('q').classList.remove('on');$('gi').value='';$('lines').innerHTML='';show('v-play');
+ const lines=c.prompt.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ preview(c.song).then(u=>{if(u){aud=new Audio(u);aud.volume=vol;aud.currentTime=0;aud.play().catch(()=>{})}else aud=null});
+ lines.forEach((t,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='ln'+(i%2?'':' glow');d.textContent=t;$('lines').appendChild(d)},500+i*1700));
+ setTimeout(()=>{if(aud){let v=aud.volume;const f=setInterval(()=>{v-=.08;if(v<=0){clearInterval(f);aud.pause();aud.volume=vol}else aud.volume=v},40)}$('q').classList.add('on');$('gi').focus()},500+lines.length*1700+1200)}
+async function submit(skip){const c=st.q[st.i];$('go').disabled=true;const g=skip?'':$('gi').value;
+ const {data}=await sb.rpc('lyric_check',{p_id:c.id,p_guess:g});const r=data&&data[0]||{score:0,answer:''};$('go').disabled=false;
+ st.scores.push(r.score);$('q').classList.remove('on');$('ans').hidden=false;$('ans').innerHTML='<small>It was</small>'+String(r.answer).replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<div style="margin-top:8px;color:'+(r.score>=70?'var(--ok)':'var(--mut)')+'">+'+r.score+'</div>';
+ if(r.score>=70)confetti();$('spts').textContent=st.scores.reduce((a,b)=>a+b,0);
+ if(aud){try{aud.pause()}catch(e){}}
+ setTimeout(()=>{st.i++;if(st.i>=st.q.length)end();else round()},3200)}
+$('go').onclick=()=>submit(false);$('skip').onclick=()=>submit(true);
+function end(){const t=st.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()]={total:t,scores:st.scores};store.set(s);
+ $('etot').textContent=t;$('erows').innerHTML=st.q.map((c,i)=>`<div class="row"><span>${i+1}. ${c.song.replace(/</g,'&lt;')}</span><span>${st.scores[i]}</span></div>`).join('');show('v-end')}
+$('again').onclick=home;home();
+})();
+</script>
+</body>
+</html>

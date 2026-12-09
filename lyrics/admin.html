@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060608">
+<title>Lyrics Admin · YE Streams</title>
+<meta name="description" content="Name that Ye song from a split-second snippet. The less you hear, the more you score.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Hanken+Grotesk:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#060608;--fg:#f3f0ea;--mut:#8b8780;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--red:#b51217;--ok:#3ddc97;
+--disp:'Big Shoulders Display',Impact,sans-serif;--ui:'Hanken Grotesk',system-ui,sans-serif;--mono:'Hanken Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(60vmax 50vmax at 85% -10%,rgba(181,18,23,.55),transparent 70%),radial-gradient(50vmax 45vmax at -10% 60%,rgba(181,18,23,.3),transparent 70%),#0a0a0a;color:var(--fg);font:16px/1.45 var(--ui);min-height:100svh;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));-webkit-font-smoothing:antialiased}
+.app{max-width:760px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding-block:14px 28px}
+.top{display:flex;justify-content:space-between;font:700 14px var(--mono);padding-bottom:12px}
+.top a{color:var(--mut);text-decoration:none}.top a:hover{color:var(--fg)}
+.view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex;animation:vin .7s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+h1{font:900 clamp(48px,11vw,96px)/.95 var(--ui);letter-spacing:-.055em;margin-top:6px;background:linear-gradient(180deg,#fff 30%,#ffffff8a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+h1 em{font-style:normal}
+.lead{color:#bdb9b2;max-width:46ch}
+.tag{display:inline-flex;align-items:center;gap:10px;font:800 12px var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#b6ff39;margin-top:clamp(16px,5vh,48px)}.tag:before{content:"";width:28px;height:2px;background:linear-gradient(90deg,#8b5cf6,#b6ff39)}
+.diffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.diff{border:1px solid #ffffff1c;background:linear-gradient(160deg,#1a1a22,#0e0e13);box-shadow:0 10px 26px #0005;border-radius:18px;padding:16px;cursor:pointer;color:inherit;text-align:left;font:inherit;transition:transform .4s var(--ease),border-color .3s}
+.diff:hover{transform:translateY(-4px);border-color:var(--fg)}
+.diff b{display:block;font:800 22px var(--ui)}.diff span{font:600 14px var(--mono);color:var(--mut)}
+.diff i{display:block;margin-top:8px;font:700 14px var(--mono);font-style:normal;color:var(--ok)}
+.stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;touch-action:none}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage img{object-fit:cover}
+.bar{height:6px;border-radius:9px;background:#ffffff1c;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+.meta{display:flex;justify-content:space-between;font:700 15px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--mut)}.meta b{color:var(--fg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;transition:transform .3s var(--ease)}.sw.on{border-color:var(--fg);transform:scale(1.18)}
+.btn{font:800 13px var(--ui);letter-spacing:.04em;text-transform:none;border:0;border-radius:16px;padding:16px 22px;background:linear-gradient(150deg,#8b5cf6,#b6ff39);color:#000;cursor:pointer;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.ghost{background:linear-gradient(160deg,#1a1a22,#0e0e13);color:var(--fg);border:1px solid var(--line)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.cmp .stage{width:100%}
+.score{font:900 clamp(56px,18vw,110px)/1 var(--ui);letter-spacing:-.055em;text-align:center}
+.cap{text-align:center;color:var(--mut);font:600 15px var(--mono);letter-spacing:.04em;text-transform:none}
+.rows{display:grid;gap:8px;max-width:520px;margin:0 auto;width:100%}
+.row{display:flex;justify-content:space-between;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:12px 16px;font-weight:700}
+.big{animation:pop .8s var(--ease) both}@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.snip{display:flex;gap:8px;justify-content:center}.snip i{flex:1;max-width:70px;text-align:center;border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:10px 0;font:700 12px var(--mono);font-style:normal;color:var(--mut);transition:all .3s var(--ease)}
+.snip i.on{background:var(--fg);color:#000;transform:translateY(-3px)}.snip i.used{color:var(--red);border-color:var(--red)}
+input.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--fg);outline:none}input.g:focus{border-color:var(--fg)}
+.eq{display:flex;gap:5px;height:70px;align-items:flex-end;justify-content:center}.eq b{width:8px;background:var(--fg);border-radius:4px;height:10%;transition:height .1s}.eq.p b{animation:eq .5s ease-in-out infinite alternate}.eq b:nth-child(2n){animation-delay:.12s}.eq b:nth-child(3n){animation-delay:.25s}@keyframes eq{to{height:100%}}
+.msg{text-align:center;min-height:22px;font-weight:700}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+
+.disc{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:4px auto;border-radius:50%;background:conic-gradient(from 0deg,#111,#2a2a33,#111,#2a2a33,#111);box-shadow:0 20px 50px #000a;display:grid;place-items:center}
+.disc:before{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid #ffffff14;box-shadow:0 0 0 14px #ffffff08,0 0 0 28px #ffffff06}
+.disc.p{animation:spin 2.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.disc .q{position:relative;width:34%;aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,#8b5cf6,#b6ff39);display:grid;place-items:center;font:900 28px var(--ui);color:#000}
+.reveal{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:4px auto;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px #000c,0 0 0 1px #ffffff22;display:none}
+.reveal.on{display:block;animation:rv .9s cubic-bezier(.34,1.56,.64,1) both}@keyframes rv{from{transform:scale(.2) rotate(-14deg);opacity:0}}
+#revbody{width:100%;height:100%}.reveal img{width:100%;height:100%;object-fit:cover;display:block}
+.reveal .nm{position:absolute;inset:auto 0 0 0;padding:34px 14px 14px;background:linear-gradient(transparent,#000d);font:900 22px/1.1 var(--ui);letter-spacing:-.03em;text-align:center}
+.reveal .ph{width:100%;height:100%;display:grid;place-items:center;font-size:80px;background:linear-gradient(150deg,#241a3a,#1a2a10)}
+.reveal.miss{box-shadow:0 24px 60px #000c,0 0 0 2px var(--red)}
+.vol{display:flex;align-items:center;gap:10px;justify-content:center;font:700 14px var(--ui);color:var(--mut)}
+.vol input{width:min(60vw,240px);accent-color:#b6ff39}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.f{display:grid;gap:10px;max-width:640px;width:100%}.f input,.f textarea{font:600 16px var(--ui);padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--fg);outline:none;width:100%}.f textarea{min-height:90px;resize:vertical}
+.it{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--glass);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.it small{color:var(--mut);white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="app"><div class="top"><a href="../">← YE Streams</a><span>Admin</span></div>
+<div class="tag">Ye Lyrics · Admin</div><h1 style="font-size:clamp(36px,9vw,64px)">Add lyrics</h1>
+<p class="lead" id="st">Checking sign-in…</p>
+<form class="f" id="f" hidden><input id="song" placeholder="Song title" required><textarea id="pr" placeholder="Lines shown to the player (one per line)" required></textarea><textarea id="an" placeholder="The lines they must finish (answer)" required></textarea><button class="btn" type="submit">Add</button></form>
+<div class="rows" id="list" style="max-width:640px;margin:20px 0 0"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-config.js"></script>
+<script>
+(async function(){
+const $=id=>document.getElementById(id),C=window.YE_SUPABASE,sb=window.supabase.createClient(C.url,C.anonKey);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function load(){const {data,error}=await sb.rpc('lyric_admin_list');
+ if(error){$('st').textContent=/admin only/.test(error.message)?'This page is for the site admin. Sign in on yestreams.com with the admin account, then reload.':'Error: '+error.message;$('f').hidden=true;$('list').innerHTML='';return}
+ $('st').textContent=data.length+' chunks saved. Only you can see them. Players get one question at a time.';$('f').hidden=false;
+ $('list').innerHTML=data.map(r=>`<div class="it"><div><b>${esc(r.song)}</b><br><small>${esc(r.prompt)}\n→ ${esc(r.answer)}</small></div><button class="btn ghost" data-id="${r.id}">Delete</button></div>`).join('');
+ $('list').querySelectorAll('button').forEach(b=>b.onclick=async()=>{await sb.rpc('lyric_admin_delete',{p_id:b.dataset.id});load()})}
+$('f').onsubmit=async e=>{e.preventDefault();const {error}=await sb.rpc('lyric_admin_add',{p_song:$('song').value,p_prompt:$('pr').value,p_answer:$('an').value});
+ if(error){$('st').textContent='Error: '+error.message;return}$('pr').value='';$('an').value='';load()};
+load();
+})();
+</script></body></html>
