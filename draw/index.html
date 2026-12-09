@@ -15,7 +15,7 @@ body{background:radial-gradient(60vmax 50vmax at 85% -10%,rgba(181,18,23,.55),tr
 .app{max-width:760px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding-block:14px 28px}
 .top{display:flex;justify-content:space-between;font:700 14px var(--mono);padding-bottom:12px}
 .top a{color:var(--mut);text-decoration:none}.top a:hover{color:var(--fg)}
-.view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex;animation:vin .7s var(--ease) both}
+.view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex}
 @keyframes vin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
 h1{font:900 clamp(48px,11vw,96px)/.95 var(--ui);letter-spacing:-.055em;margin-top:6px;background:linear-gradient(180deg,#fff 30%,#ffffff8a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 h1 em{font-style:normal}
@@ -36,7 +36,7 @@ h1 em{font-style:normal}
 .btn{font:800 13px var(--ui);letter-spacing:.04em;text-transform:none;border:0;border-radius:16px;padding:16px 22px;background:linear-gradient(150deg,#8b5cf6,#b6ff39);color:#000;cursor:pointer;transition:transform .35s var(--ease)}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.ghost{background:linear-gradient(160deg,#1a1a22,#0e0e13);color:var(--fg);border:1px solid var(--line)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;width:100%}
-.cmp .stage{width:100%}
+.cmp .stage{width:100%;animation:rise .8s var(--ease) both}.cmp .stage:first-child{animation-name:slL}.cmp .stage:last-child{animation-name:slR;animation-delay:.12s}@keyframes slL{from{opacity:0;transform:translateX(-40px) rotate(-3deg)}}@keyframes slR{from{opacity:0;transform:translateX(40px) rotate(3deg)}}
 .score{font:900 clamp(56px,18vw,110px)/1 var(--ui);letter-spacing:-.055em;text-align:center}
 .cap{text-align:center;color:var(--mut);font:600 15px var(--mono);letter-spacing:.04em;text-transform:none}
 .rows{display:grid;gap:8px;max-width:520px;margin:0 auto;width:100%}
@@ -54,7 +54,7 @@ h1 em{font-style:normal}
 .hexrow .th input{width:120px;accent-color:#b6ff39}.hexrow .th b{color:var(--fg);min-width:22px}
 #pad.pick{cursor:copy}#pad{cursor:crosshair}
 </style>
-</head>
+<link rel="stylesheet" href="../arcade.css"></head>
 <body>
 <div class="app">
 <div class="top"><a href="../">← YE Streams</a><span id="day"></span></div>
@@ -69,14 +69,14 @@ h1 em{font-style:normal}
 
 <section class="view" id="v-look">
 <div class="meta"><span>Round <b id="lr">1</b>/5</span><span>Memorize it</span><b id="lt"></b></div>
-<div class="stage"><img id="cov" alt="Cover to memorize"></div>
+<div class="stage live"><img id="cov" alt="Cover to memorize"><div class="cd"><svg viewBox="0 0 62 62"><circle class="t" cx="31" cy="31" r="27"/><circle class="f" id="cdf" cx="31" cy="31" r="27" stroke-dasharray="170" stroke-dashoffset="0"/></svg><b id="cdn">10</b></div></div>
 <div class="bar"><i id="lbar"></i></div>
 </section>
 
 <section class="view" id="v-draw">
 <div class="meta"><span>Round <b id="dr">1</b>/5</span><span>Draw it</span><b id="dt">45</b></div>
 <div class="bar"><i id="dbar"></i></div>
-<div class="stage" id="pad"><canvas id="cv" width="512" height="512"></canvas></div>
+<div class="stage live" id="pad"><canvas id="cv" width="512" height="512"></canvas></div>
 <div class="tb" id="tb">
 <button class="tl on" data-t="brush" title="Brush">✏️<small>Brush</small></button>
 <button class="tl" data-t="erase" title="Eraser">🧽<small>Eraser</small></button>
@@ -94,7 +94,7 @@ h1 em{font-style:normal}
 <section class="view" id="v-res">
 <div class="meta"><span>Round <b id="rr">1</b>/5</span><span id="rname"></span><span></span></div>
 <div class="cmp"><div class="stage"><canvas id="rc1" width="512" height="512"></canvas></div><div class="stage"><img id="rimg" alt="Original"></div></div>
-<div class="score big" id="rs">0</div>
+<div class="ring" id="rring"><b id="rs">0</b></div>
 <div class="cap" id="rcap">Accuracy</div>
 <div class="tools"><button class="btn" id="next">Next round</button></div>
 </section>
@@ -127,12 +127,12 @@ function load(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);
 async function start(id){const d=DIFFS.find(x=>x.id===id);state={d,list:pick(id),i:0,scores:[]};state.imgs=await Promise.all(state.list.map(c=>load(c[1])));round()}
 async function round(){const c=state.list[state.i];$('lr').textContent=state.i+1;
  state.img=state.imgs[state.i];$('cov').src='../'+c[1];show('v-look');
- const ms=state.d.s*1000;$('lt').textContent=state.d.s+'s';
+ const ms=state.d.s*1000;$('lt').textContent=state.d.s+'s';const cs=performance.now();(function tk(){const k=Math.min(1,(performance.now()-cs)/ms);$('cdf').style.strokeDashoffset=170*k;$('cdn').textContent=Math.max(0,Math.ceil(state.d.s*(1-k)*(state.d.s<3?10:1))/(state.d.s<3?10:1));if(k<1&&$('v-look').classList.contains('on'))requestAnimationFrame(tk)})();
  const b=$('lbar');b.style.transition='none';b.style.transform='scaleX(1)';void b.offsetWidth;b.style.transition='transform '+ms+'ms linear';b.style.transform='scaleX(0)';
- setTimeout(()=>{startDraw()},ms)}
+ setTimeout(()=>{arcadeWipe(startDraw)},ms-300)}
 let tmr=0,t0=0;
 function startDraw(){$('dr').textContent=state.i+1;strokes=[];redoS=[];setTool('brush');redraw();show('v-draw');t0=performance.now();clearInterval(tmr);
- tmr=setInterval(()=>{const e=(performance.now()-t0)/1000,l=Math.max(0,DRAW-e);$('dt').textContent=Math.ceil(l);$('dbar').style.transform='scaleX('+(l/DRAW)+')';if(l<=0)finish()},100)}
+ tmr=setInterval(()=>{const e=(performance.now()-t0)/1000,l=Math.max(0,DRAW-e);$('dt').textContent=Math.ceil(l);$('dbar').style.transform='scaleX('+(l/DRAW)+')';$('dbar').parentNode.classList.toggle('low',l<10);if(l<=0)finish()},100)}
 let rect=null,tool='brush',size=26,redoS=[],shape=null;const ctx=$('cv').getContext('2d');
 const pad=$('pad');
 function pos(e){const r=rect||(rect=$('cv').getBoundingClientRect());return[(e.clientX-r.left)/r.width*512,(e.clientY-r.top)/r.height*512]}
@@ -191,10 +191,10 @@ function grade(img,cv){const A=grid(img),B=grid(cv),blank=grid(Object.assign(doc
 function finish(){if(!state||!$('v-draw').classList.contains('on'))return;clearInterval(tmr);
  const sc=grade(state.img,$('cv')),c=state.list[state.i];state.scores.push(sc);
  const o=$('rc1').getContext('2d');o.drawImage($('cv'),0,0);$('rimg').src='../'+c[1];$('rr').textContent=state.i+1;$('rname').textContent=c[0];
- $('rs').textContent='0';show('v-res');const t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/900);$('rs').textContent=Math.round(sc*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})();
+ show('v-res');const t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/1100),e=1-Math.pow(1-k,3);$('rs').textContent=Math.round(sc*e);$('rring').style.setProperty('--p',sc*e);if(k<1)requestAnimationFrame(f)})();
  $('rcap').textContent=sc>=85?'Basically a print':sc>=65?'Solid memory':sc>=40?'Rough, but there':'Back to the studio';
  $('next').textContent=state.i+1>=N?'Final score':'Next round'}
-$('next').onclick=()=>{state.i++;if(state.i>=N)end();else round()};
+$('next').onclick=()=>{state.i++;arcadeWipe(()=>{if(state.i>=N)end();else round()})};
 function end(){const tot=state.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()+state.d.id]={total:tot,scores:state.scores};store.set(s);
  $('ediff').textContent=state.d.n+' · '+today();$('etot').textContent=tot;
  $('erows').innerHTML=state.list.map((c,i)=>`<div class="row"><span>${i+1}. ${c[0]}</span><span>${state.scores[i]}</span></div>`).join('');show('v-end')}
@@ -202,5 +202,5 @@ $('again').onclick=home;
 fetch('covers.json').then(r=>r.json()).then(j=>{covers=j;home()});
 })();
 </script>
-</body>
+<script src="../arcade.js"></script></body>
 </html>

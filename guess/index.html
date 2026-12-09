@@ -15,7 +15,7 @@ body{background:radial-gradient(60vmax 50vmax at 85% -10%,rgba(181,18,23,.55),tr
 .app{max-width:760px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding-block:14px 28px}
 .top{display:flex;justify-content:space-between;font:700 14px var(--mono);padding-bottom:12px}
 .top a{color:var(--mut);text-decoration:none}.top a:hover{color:var(--fg)}
-.view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex;animation:vin .7s var(--ease) both}
+.view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex}
 @keyframes vin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
 h1{font:900 clamp(48px,11vw,96px)/.95 var(--ui);letter-spacing:-.055em;margin-top:6px;background:linear-gradient(180deg,#fff 30%,#ffffff8a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 h1 em{font-style:normal}
@@ -64,8 +64,12 @@ input.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;borde
 .vol input{width:min(60vw,240px);accent-color:#b6ff39}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
 .shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.snip i{position:relative;overflow:hidden}.snip i.on:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:#000;transform-origin:left;transform:scaleX(0);animation:pf var(--d,1s) linear forwards}@keyframes pf{to{transform:scaleX(1)}}
+.disc.p{box-shadow:0 20px 60px #8b5cf655,0 0 0 2px #b6ff3944}.disc .q{animation:qp 1.2s ease-in-out infinite alternate}@keyframes qp{to{transform:scale(1.12)}}
+input.g.bad{border-color:var(--red);animation:shk .45s}input.g:focus{box-shadow:0 0 0 3px #b6ff3933}
+.eq b{background:linear-gradient(180deg,#b6ff39,#8b5cf6)}
 </style>
-</head>
+<link rel="stylesheet" href="../arcade.css"></head>
 <body>
 <div class="app">
 <div class="top"><a href="../">← YE Streams</a><span id="day"></span></div>
@@ -133,16 +137,16 @@ async function start(mode){const m=MODES.find(x=>x.id===mode);$('homeNote').text
 function play(){const s=st.songs[st.i];st.lvl=0;st.done=false;$('sn').textContent=st.i+1;$('sm').textContent=st.m.n;$('gi').value='';$('msg').textContent='';$('msg').className='msg';
  $('snip').innerHTML=LEN.map(l=>`<i>${l}s</i>`).join('');aud=new Audio(s.src);aud.preload='auto';aud.volume=vol;$('rev').classList.remove('on','miss');$('disc').style.display='';show('v-play');upd();setTimeout(()=>snippet(),400)}
 function upd(){$('sp').textContent=PTS[st.lvl];[...$('snip').children].forEach((e,i)=>{e.classList.toggle('on',i===st.lvl);e.classList.toggle('used',i<st.lvl)});$('more').disabled=st.lvl>=LEN.length-1}
-function snippet(){const s=st.songs[st.i];clearTimeout(stop);try{aud.pause();aud.currentTime=s.off}catch(e){}
+function snippet(){const s=st.songs[st.i];const on=$('snip').children[st.lvl];if(on){on.style.setProperty('--d',LEN[st.lvl]+'s');on.classList.remove('on');void on.offsetWidth;on.classList.add('on')}clearTimeout(stop);try{aud.pause();aud.currentTime=s.off}catch(e){}
  const go=()=>{aud.play().then(()=>{$('eq').classList.add('p');$('disc').classList.add('p');stop=setTimeout(()=>{aud.pause();$('eq').classList.remove('p')},LEN[st.lvl]*1000)}).catch(()=>{$('msg').textContent='Tap Replay to play audio'})};
  if(aud.readyState>=2)go();else aud.addEventListener('canplay',go,{once:true})}
 function result(ok){const s=st.songs[st.i],p=ok?PTS[st.lvl]:0;st.scores.push(p);st.done=true;clearTimeout(stop);try{aud.pause()}catch(e){}$('eq').classList.remove('p');$('disc').classList.remove('p');
- $('msg').className='msg '+(ok?'good':'bad');showReveal(s,ok);if(ok)confetti(st.lvl<2);else{$('rev').classList.add('shake')}$('msg').textContent=(ok?'Yes! +'+p:'It was')+' · '+s.name;
+ $('msg').className='msg '+(ok?'good':'bad');showReveal(s,ok);if(ok){confetti(st.lvl<2);const r=$('rev').getBoundingClientRect();arcadeFloat('+'+p,r.left+r.width/2,r.top+30)}else{$('rev').classList.add('shake')}$('msg').textContent=(ok?'Yes! +'+p:'It was')+' · '+s.name;
  setTimeout(()=>{st.i++;if(st.i>=N)end();else play()},ok?3200:2600)}
 function guess(){if(st.done)return;const v=norm($('gi').value);if(!v)return;const s=st.songs[st.i];
  if(v===norm(s.name))return result(true);
  if(st.lvl>=LEN.length-1)return result(false);
- st.lvl++;upd();$('msg').className='msg bad';$('msg').textContent='Nope. Listen again.';snippet()}
+ st.lvl++;upd();$('msg').className='msg bad';$('msg').textContent='Nope. Listen again.';$('gi').classList.remove('bad');void $('gi').offsetWidth;$('gi').classList.add('bad');snippet()}
 $('go').onclick=guess;$('gi').addEventListener('keydown',e=>{if(e.key==='Enter')guess()});
 $('rep').onclick=()=>{if(!st.done)snippet()};
 $('more').onclick=()=>{if(st.done||st.lvl>=LEN.length-1)return;st.lvl++;upd();snippet()};
@@ -154,5 +158,5 @@ $('again').onclick=home;
 window.__ye=()=>st;fetch('pool.json').then(r=>r.json()).then(j=>{pool=j;home()});
 })();
 </script>
-</body>
+<script src="../arcade.js"></script></body>
 </html>

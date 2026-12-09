@@ -1,0 +1,79 @@
+/* Shared motion/skin layer for the Ye Arcade pages (draw, guess, lyrics) */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+body::before{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,#8b5cf6aa,transparent 65%);animation:aur1 22s ease-in-out infinite alternate}
+body::after{width:60vmax;height:60vmax;right:-20vmax;bottom:-25vmax;background:radial-gradient(circle,#b6ff3955,transparent 65%);animation:aur2 26s ease-in-out infinite alternate}
+@keyframes aur1{to{transform:translate3d(18vmax,12vmax,0) scale(1.15)}}
+@keyframes aur2{to{transform:translate3d(-16vmax,-10vmax,0) scale(1.2)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* entrances: each view's children rise in one after another */
+.view.on{animation:none}
+.view.on>*{animation:rise .8s var(--ease) both}
+.view.on>*:nth-child(2){animation-delay:.06s}.view.on>*:nth-child(3){animation-delay:.12s}
+.view.on>*:nth-child(4){animation-delay:.18s}.view.on>*:nth-child(5){animation-delay:.24s}
+.view.on>*:nth-child(6){animation-delay:.3s}.view.on>*:nth-child(n+7){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,26px,0) scale(.97);filter:blur(10px)}}
+.diffs>*{animation:rise .8s var(--ease) both}.diffs>*:nth-child(1){animation-delay:.18s}.diffs>*:nth-child(2){animation-delay:.26s}.diffs>*:nth-child(3){animation-delay:.34s}.diffs>*:nth-child(4){animation-delay:.42s}
+.rows .row{animation:rise .6s var(--ease) both}.rows .row:nth-child(2){animation-delay:.08s}.rows .row:nth-child(3){animation-delay:.16s}.rows .row:nth-child(4){animation-delay:.24s}.rows .row:nth-child(5){animation-delay:.32s}
+
+/* title shimmer */
+h1{background-size:200% 100%;animation:titleshine 6s ease-in-out infinite alternate}
+@keyframes titleshine{to{background-position:100% 0}}
+
+/* spotlight cards */
+.diff,.tl,.row,.ans{position:relative;overflow:hidden;transition:transform .5s var(--spring),border-color .3s,box-shadow .4s}
+.diff:before,.tl:before{content:"";position:absolute;inset:0;background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),#ffffff1f,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.diff:hover:before,.tl:hover:before{opacity:1}
+.diff:hover{transform:translateY(-6px) scale(1.02);border-color:#ffffff55;box-shadow:0 22px 44px #0008,0 0 0 1px #ffffff22}
+.diff:active{transform:scale(.97)}
+.diff i{position:relative}
+
+/* buttons: press spring + sheen + ripple */
+.btn{position:relative;overflow:hidden;transition:transform .45s var(--spring),box-shadow .3s,filter .3s;box-shadow:0 8px 22px #0006}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0008}.btn:active{transform:scale(.94)}
+.btn:not(.ghost):after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff66 50%,transparent 70%);transform:translateX(-120%)}
+.btn:not(.ghost):hover:after{transform:translateX(120%);transition:transform .8s var(--ease)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.rip{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:rip .7s var(--ease) forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* bars */
+.bar{height:8px;box-shadow:inset 0 0 0 1px #ffffff12}
+.bar i{background:linear-gradient(90deg,#8b5cf6,#b6ff39);box-shadow:0 0 14px #b6ff3977;border-radius:9px}
+.bar.low i{background:linear-gradient(90deg,#ff3b30,#ff9f0a);animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{filter:brightness(1.5)}}
+
+/* score pop */
+.score.big{animation:scorepop 1s var(--spring) both;background:linear-gradient(180deg,#fff,#b6ff39 140%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 24px #b6ff3955)}
+@keyframes scorepop{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+
+/* score ring */
+.ring{--p:0;width:min(46vw,190px);aspect-ratio:1;margin:0 auto;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#b6ff39 calc(var(--p)*1%),#ffffff14 0)}
+.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#0b0b10}
+.ring b{position:relative;font:900 clamp(44px,13vw,64px)/1 var(--ui);letter-spacing:-.05em}
+
+/* floating +points */
+.fl{position:fixed;z-index:70;pointer-events:none;font:900 34px var(--ui);color:#b6ff39;text-shadow:0 0 20px #b6ff39aa;animation:fl 1.3s var(--ease) forwards}
+@keyframes fl{from{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1}to{opacity:0;transform:translate(-50%,-90px) scale(1.2)}}
+
+/* shake */
+.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+/* stage frames */
+.stage{box-shadow:0 30px 70px #000a,0 0 0 1px #ffffff1c;transition:box-shadow .4s}
+.stage.live{box-shadow:0 30px 70px #000a,0 0 0 2px #b6ff39,0 0 40px #b6ff3944}
+
+/* countdown ring on cover */
+.cd{position:absolute;right:12px;top:12px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#000a;backdrop-filter:blur(8px);font:900 24px var(--ui);z-index:3}
+.cd svg{position:absolute;inset:0;transform:rotate(-90deg)}.cd circle{fill:none;stroke-width:4}
+.cd .t{stroke:#ffffff22}.cd .f{stroke:#b6ff39;stroke-linecap:round}
+
+/* transitions between rounds */
+.wipe{position:fixed;inset:0;z-index:80;background:linear-gradient(120deg,#8b5cf6,#b6ff39);transform:translateX(-101%);pointer-events:none}
+.wipe.go{animation:wp .9s var(--ease)}
+@keyframes wp{0%{transform:translateX(-101%)}45%,55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
