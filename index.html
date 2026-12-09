@@ -2048,7 +2048,7 @@ async function loadInv(){
     const {error}=await sb.rpc('admin_delete_inventory',{p_inventory_id:b.dataset.del});if(error)return alert(error.message);loadInv()}}
 
 /* ---------- Advent calendar + packs ---------- */
-const DOORS=[['💰','500 YZYMNY'],['🎟️','1 extra roll'],['💰','1,000 YZYMNY'],['🎟️','1 extra roll'],['💰','2,000 YZYMNY'],['🎟️','1 extra roll'],['💰','3,000 YZYMNY'],['🎁','5,000 YZYMNY + 2 rolls + a Fantasy Pack']];
+const DOORS=[['💰','500 YZYMNY'],['🎟️','1 extra roll'],['💰','1,000 YZYMNY'],['🎟️','1 extra roll'],['💰','2,000 YZYMNY'],['🎟️','1 extra roll'],['💰','3,000 YZYMNY'],['🎁','1 Fantasy Pack']];
 const PKR=[['Common',1500],['Uncommon',2500],['Rare',5000],['Epic',9000],['Legendary',20000],['Mythic',45000]];
 const TIER={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4,Mythic:5,Unreleased:6,EBK:7,'Surface Ball':1};
 const rcol=r=>RC[r]||'#ffffff';
