@@ -11,7 +11,7 @@
 :root{--bg:#060608;--fg:#f3f0ea;--mut:#8b8780;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--red:#b51217;--ok:#3ddc97;
 --disp:'Big Shoulders Display',Impact,sans-serif;--ui:'Hanken Grotesk',system-ui,sans-serif;--mono:'Hanken Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(60vmax 50vmax at 85% -10%,rgba(181,18,23,.55),transparent 70%),radial-gradient(50vmax 45vmax at -10% 60%,rgba(181,18,23,.3),transparent 70%),#0a0a0a;background-attachment:fixed;color:var(--fg);font:16px/1.45 var(--ui);min-height:100svh;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(60vmax 50vmax at 85% -10%,rgba(181,18,23,.55),transparent 70%),radial-gradient(50vmax 45vmax at -10% 60%,rgba(181,18,23,.3),transparent 70%),#0a0a0a;color:var(--fg);font:16px/1.45 var(--ui);min-height:100svh;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));-webkit-font-smoothing:antialiased}
 .app{max-width:760px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding-block:14px 28px}
 .top{display:flex;justify-content:space-between;font:700 14px var(--mono);padding-bottom:12px}
 .top a{color:var(--mut);text-decoration:none}.top a:hover{color:var(--fg)}
@@ -68,7 +68,7 @@ h1 em{font-style:normal}
 <div class="bar"><i id="dbar"></i></div>
 <div class="stage" id="pad"><canvas id="cv" width="512" height="512"></canvas></div>
 <div class="tools" id="tools"></div>
-<div class="tools"><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="clear">Clear</button><button class="btn" id="done">Done</button></div>
+<div class="tools"><button class="btn ghost" id="fill">Fill</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="clear">Clear</button><button class="btn" id="done">Done</button></div>
 </section>
 
 <section class="view" id="v-res">
@@ -104,25 +104,28 @@ function home(){const s=store.get(),t=today();$('day').textContent=t;
  $('diffs').querySelectorAll('.diff').forEach(b=>b.onclick=()=>start(b.dataset.d));
  $('homeNote').textContent='New covers every day. Each difficulty has its own five.';show('v-home')}
 function load(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='../'+src})}
-async function start(id){const d=DIFFS.find(x=>x.id===id);state={d,list:pick(id),i:0,scores:[]};round()}
+async function start(id){const d=DIFFS.find(x=>x.id===id);state={d,list:pick(id),i:0,scores:[]};state.imgs=await Promise.all(state.list.map(c=>load(c[1])));round()}
 async function round(){const c=state.list[state.i];$('lr').textContent=state.i+1;
- const img=await load(c[1]);state.img=img;$('cov').src='../'+c[1];show('v-look');
+ state.img=state.imgs[state.i];$('cov').src='../'+c[1];show('v-look');
  const ms=state.d.s*1000;$('lt').textContent=state.d.s+'s';
  const b=$('lbar');b.style.transition='none';b.style.transform='scaleX(1)';void b.offsetWidth;b.style.transition='transform '+ms+'ms linear';b.style.transform='scaleX(0)';
  setTimeout(()=>{startDraw()},ms)}
 let tmr=0,t0=0;
 function startDraw(){$('dr').textContent=state.i+1;strokes=[];redraw();show('v-draw');t0=performance.now();clearInterval(tmr);
  tmr=setInterval(()=>{const e=(performance.now()-t0)/1000,l=Math.max(0,DRAW-e);$('dt').textContent=Math.ceil(l);$('dbar').style.transform='scaleX('+(l/DRAW)+')';if(l<=0)finish()},100)}
-function redraw(){const c=$('cv'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,512,512);x.lineCap='round';x.lineJoin='round';
- for(const s of strokes){x.strokeStyle=s.c;x.lineWidth=s.w;x.beginPath();s.p.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke()}}
-function pos(e){const r=$('cv').getBoundingClientRect();return[(e.clientX-r.left)/r.width*512,(e.clientY-r.top)/r.height*512]}
+function redraw(){const c=$('cv'),x=c.getContext('2d');rect=null;x.fillStyle='#fff';x.fillRect(0,0,512,512);x.lineCap='round';x.lineJoin='round';
+ for(const s of strokes){if(s.fill){x.fillStyle=s.fill;x.fillRect(0,0,512,512);continue}x.strokeStyle=s.c;x.lineWidth=s.w;x.beginPath();s.p.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke()}}
+let rect=null,ctx=$('cv').getContext('2d');
+function pos(e){const r=rect||(rect=$('cv').getBoundingClientRect());return[(e.clientX-r.left)/r.width*512,(e.clientY-r.top)/r.height*512]}
 const pad=$('pad');
-pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);strokes.push({c:color,w:color==='#ffffff'?40:26,p:[pos(e)]});redraw()});
-pad.addEventListener('pointermove',e=>{if(!drawing)return;strokes[strokes.length-1].p.push(pos(e));redraw()});
+function seg(s,a,b){ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+pad.addEventListener('pointerdown',e=>{e.preventDefault();rect=$('cv').getBoundingClientRect();drawing=true;pad.setPointerCapture(e.pointerId);const p=pos(e),s={c:color,w:color==='#ffffff'?44:26,p:[p]};strokes.push(s);seg(s,[p[0],p[1]],[p[0]+.01,p[1]])});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const s=strokes[strokes.length-1];const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const c of (ev.length?ev:[e])){const p=pos(c),l=s.p[s.p.length-1];s.p.push(p);seg(s,l,p)}});
 ['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,()=>{drawing=false}));
+window.addEventListener('resize',()=>{rect=null});
 $('tools').innerHTML=COLORS.map((c,i)=>`<div class="sw${i?'':' on'}" data-c="${c}" style="background:${c}"></div>`).join('');
 $('tools').querySelectorAll('.sw').forEach(s=>s.onclick=()=>{color=s.dataset.c;$('tools').querySelectorAll('.sw').forEach(z=>z.classList.toggle('on',z===s))});
-$('undo').onclick=()=>{strokes.pop();redraw()};$('clear').onclick=()=>{strokes=[];redraw()};$('done').onclick=finish;
+$('fill').onclick=()=>{strokes.push({fill:color});redraw()};$('undo').onclick=()=>{strokes.pop();redraw()};$('clear').onclick=()=>{strokes=[];redraw()};$('done').onclick=finish;
 /* ---- grading ---- */
 const G=24;
 function grid(src){const c=document.createElement('canvas');c.width=c.height=G;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,G,G);
