@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060608">
+<title>Ye Redraw · YE Streams</title>
+<meta name="description" content="Memorize the cover. Redraw it from memory in 45 seconds. Five rounds, every day.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#060608;--fg:#f3f0ea;--mut:#8b8780;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--red:#ff3b30;--ok:#3ddc97;
+--disp:'Fraunces',Georgia,serif;--ui:'Hanken Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(80vmax 60vmax at 50% 0,#1d1d24,#060608 70%) fixed;color:var(--fg);font:16px/1.45 var(--ui);min-height:100svh;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));-webkit-font-smoothing:antialiased}
+.app{max-width:760px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding-block:14px 28px}
+.top{display:flex;justify-content:space-between;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding-bottom:12px}
+.top a{color:var(--mut);text-decoration:none}.top a:hover{color:var(--fg)}
+.view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex;animation:vin .7s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+h1{font:800 clamp(48px,14vw,96px)/1 var(--disp);letter-spacing:-.015em;margin-top:clamp(20px,6vh,60px)}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--fg)}
+.lead{color:#bdb9b2;max-width:46ch}
+.tag{font:700 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.diffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.diff{border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:16px;cursor:pointer;color:inherit;text-align:left;font:inherit;transition:transform .4s var(--ease),border-color .3s}
+.diff:hover{transform:translateY(-4px);border-color:var(--fg)}
+.diff b{display:block;font:800 22px var(--disp)}.diff span{font:700 11px var(--mono);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.diff i{display:block;margin-top:8px;font:700 12px var(--mono);font-style:normal;color:var(--ok)}
+.stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;touch-action:none}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage img{object-fit:cover}
+.bar{height:6px;border-radius:9px;background:#ffffff1c;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+.meta{display:flex;justify-content:space-between;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.meta b{color:var(--fg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;transition:transform .3s var(--ease)}.sw.on{border-color:var(--fg);transform:scale(1.18)}
+.btn{font:800 13px var(--ui);letter-spacing:.1em;text-transform:uppercase;border:0;border-radius:16px;padding:16px 22px;background:var(--fg);color:#000;cursor:pointer;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--line)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.cmp .stage{width:100%}
+.score{font:800 clamp(56px,18vw,110px)/1 var(--disp);text-align:center}
+.cap{text-align:center;color:var(--mut);font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.rows{display:grid;gap:8px;max-width:520px;margin:0 auto;width:100%}
+.row{display:flex;justify-content:space-between;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:12px 16px;font-weight:700}
+.big{animation:pop .8s var(--ease) both}@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><a href="../">← YE Streams</a><span id="day"></span></div>
+
+<section class="view on" id="v-home">
+<div class="tag">Daily · 5 rounds · 45 seconds each</div>
+<h1>Ye<br><em>Redraw</em></h1>
+<p class="lead">A cover flashes. It disappears. Redraw it from memory before the clock runs out. The site grades how close you got. Pick a difficulty: the harder it is, the less time you get to look.</p>
+<div class="diffs" id="diffs"></div>
+<p class="cap" id="homeNote"></p>
+</section>
+
+<section class="view" id="v-look">
+<div class="meta"><span>Round <b id="lr">1</b>/5</span><span>Memorize it</span><b id="lt"></b></div>
+<div class="stage"><img id="cov" alt="Cover to memorize"></div>
+<div class="bar"><i id="lbar"></i></div>
+</section>
+
+<section class="view" id="v-draw">
+<div class="meta"><span>Round <b id="dr">1</b>/5</span><span>Draw it</span><b id="dt">45</b></div>
+<div class="bar"><i id="dbar"></i></div>
+<div class="stage" id="pad"><canvas id="cv" width="512" height="512"></canvas></div>
+<div class="tools" id="tools"></div>
+<div class="tools"><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="clear">Clear</button><button class="btn" id="done">Done</button></div>
+</section>
+
+<section class="view" id="v-res">
+<div class="meta"><span>Round <b id="rr">1</b>/5</span><span id="rname"></span><span></span></div>
+<div class="cmp"><div class="stage"><canvas id="rc1" width="512" height="512"></canvas></div><div class="stage"><img id="rimg" alt="Original"></div></div>
+<div class="score big" id="rs">0</div>
+<div class="cap" id="rcap">Accuracy</div>
+<div class="tools"><button class="btn" id="next">Next round</button></div>
+</section>
+
+<section class="view" id="v-end">
+<div class="tag" id="ediff"></div>
+<div class="score big" id="etot">0</div>
+<div class="cap">Total out of 500</div>
+<div class="rows" id="erows"></div>
+<div class="tools"><button class="btn" id="again">Back to modes</button></div>
+</section>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const DIFFS=[{id:'easy',n:'Easy',s:10},{id:'med',n:'Medium',s:5},{id:'hard',n:'Hard',s:3},{id:'insane',n:'Insane',s:1.5}];
+const DRAW=45, N=5, COLORS=['#111111','#ffffff','#ff3b30','#ff9f0a','#ffd60a','#34c759','#0a84ff','#bf5af2','#8e6a4b','#8e8e93'];
+let covers=[],state=null,cur=0,color=COLORS[0],strokes=[],drawing=false;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function rng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+ return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function pick(diff){const r=rng(today()+diff),a=covers.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,N)}
+const store={get(){try{return JSON.parse(localStorage.getItem('ye-redraw-v1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('ye-redraw-v1',JSON.stringify(o))}catch(e){}}};
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
+function home(){const s=store.get(),t=today();$('day').textContent=t;
+ $('diffs').innerHTML=DIFFS.map(d=>{const r=s[t+d.id];return `<button class="diff" data-d="${d.id}"><span>${d.s}s to look</span><b>${d.n}</b><i>${r?('Done · '+r.total+'/500'):'Play today'}</i></button>`}).join('');
+ $('diffs').querySelectorAll('.diff').forEach(b=>b.onclick=()=>start(b.dataset.d));
+ $('homeNote').textContent='New covers every day. Each difficulty has its own five.';show('v-home')}
+function load(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='../'+src})}
+async function start(id){const d=DIFFS.find(x=>x.id===id);state={d,list:pick(id),i:0,scores:[]};round()}
+async function round(){const c=state.list[state.i];$('lr').textContent=state.i+1;
+ const img=await load(c[1]);state.img=img;$('cov').src='../'+c[1];show('v-look');
+ const ms=state.d.s*1000;$('lt').textContent=state.d.s+'s';
+ const b=$('lbar');b.style.transition='none';b.style.transform='scaleX(1)';void b.offsetWidth;b.style.transition='transform '+ms+'ms linear';b.style.transform='scaleX(0)';
+ setTimeout(()=>{startDraw()},ms)}
+let tmr=0,t0=0;
+function startDraw(){$('dr').textContent=state.i+1;strokes=[];redraw();show('v-draw');t0=performance.now();clearInterval(tmr);
+ tmr=setInterval(()=>{const e=(performance.now()-t0)/1000,l=Math.max(0,DRAW-e);$('dt').textContent=Math.ceil(l);$('dbar').style.transform='scaleX('+(l/DRAW)+')';if(l<=0)finish()},100)}
+function redraw(){const c=$('cv'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,512,512);x.lineCap='round';x.lineJoin='round';
+ for(const s of strokes){x.strokeStyle=s.c;x.lineWidth=s.w;x.beginPath();s.p.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke()}}
+function pos(e){const r=$('cv').getBoundingClientRect();return[(e.clientX-r.left)/r.width*512,(e.clientY-r.top)/r.height*512]}
+const pad=$('pad');
+pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);strokes.push({c:color,w:color==='#ffffff'?40:26,p:[pos(e)]});redraw()});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;strokes[strokes.length-1].p.push(pos(e));redraw()});
+['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,()=>{drawing=false}));
+$('tools').innerHTML=COLORS.map((c,i)=>`<div class="sw${i?'':' on'}" data-c="${c}" style="background:${c}"></div>`).join('');
+$('tools').querySelectorAll('.sw').forEach(s=>s.onclick=()=>{color=s.dataset.c;$('tools').querySelectorAll('.sw').forEach(z=>z.classList.toggle('on',z===s))});
+$('undo').onclick=()=>{strokes.pop();redraw()};$('clear').onclick=()=>{strokes=[];redraw()};$('done').onclick=finish;
+/* ---- grading ---- */
+const G=24;
+function grid(src){const c=document.createElement('canvas');c.width=c.height=G;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,G,G);
+ if(src instanceof HTMLImageElement){const s=Math.max(src.width,src.height),w=src.width,h=src.height,m=Math.min(w,h);x.drawImage(src,(w-m)/2,(h-m)/2,m,m,0,0,G,G)}else x.drawImage(src,0,0,G,G);
+ const d=x.getImageData(0,0,G,G).data,o=[];for(let i=0;i<d.length;i+=4)o.push([d[i],d[i+1],d[i+2]]);return o}
+const lum=p=>.2126*p[0]+.7152*p[1]+.0722*p[2];
+function dist(a,b){let s=0;for(let i=0;i<a.length;i++){const dr=a[i][0]-b[i][0],dg=a[i][1]-b[i][1],db=a[i][2]-b[i][2];s+=Math.sqrt(dr*dr*.3+dg*dg*.59+db*db*.11)}return s/a.length/255}
+function corr(a,b){const x=a.map(lum),y=b.map(lum),n=x.length,mx=x.reduce((s,v)=>s+v)/n,my=y.reduce((s,v)=>s+v)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sx+=(x[i]-mx)**2;sy+=(y[i]-my)**2}return sx&&sy?sxy/Math.sqrt(sx*sy):0}
+function grade(img,cv){const A=grid(img),B=grid(cv),blank=grid(Object.assign(document.createElement('canvas'),{width:G,height:G}));
+ /* blank canvas is transparent->white after fillRect */
+ const dB=dist(A,blank)||.05,d=dist(A,B);const colorScore=Math.max(0,1-d/dB);
+ const layout=Math.max(0,corr(A,B));
+ let s=.55*colorScore+.45*layout;if(B.every(p=>p[0]>245&&p[1]>245&&p[2]>245))s=0;
+ return Math.round(Math.min(100,Math.pow(s,.85)*115))}
+function finish(){if(!state||!$('v-draw').classList.contains('on'))return;clearInterval(tmr);
+ const sc=grade(state.img,$('cv')),c=state.list[state.i];state.scores.push(sc);
+ const o=$('rc1').getContext('2d');o.drawImage($('cv'),0,0);$('rimg').src='../'+c[1];$('rr').textContent=state.i+1;$('rname').textContent=c[0];
+ $('rs').textContent='0';show('v-res');const t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/900);$('rs').textContent=Math.round(sc*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})();
+ $('rcap').textContent=sc>=85?'Basically a print':sc>=65?'Solid memory':sc>=40?'Rough, but there':'Back to the studio';
+ $('next').textContent=state.i+1>=N?'Final score':'Next round'}
+$('next').onclick=()=>{state.i++;if(state.i>=N)end();else round()};
+function end(){const tot=state.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()+state.d.id]={total:tot,scores:state.scores};store.set(s);
+ $('ediff').textContent=state.d.n+' · '+today();$('etot').textContent=tot;
+ $('erows').innerHTML=state.list.map((c,i)=>`<div class="row"><span>${i+1}. ${c[0]}</span><span>${state.scores[i]}</span></div>`).join('');show('v-end')}
+$('again').onclick=home;
+fetch('covers.json').then(r=>r.json()).then(j=>{covers=j;home()});
+})();
+</script>
+</body>
+</html>
