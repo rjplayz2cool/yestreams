@@ -17,14 +17,14 @@ body{background:radial-gradient(60vmax 50vmax at 85% -10%,rgba(181,18,23,.55),tr
 .top a{color:var(--mut);text-decoration:none}.top a:hover{color:var(--fg)}
 .view{display:none;flex:1;flex-direction:column;gap:16px}.view.on{display:flex;animation:vin .7s var(--ease) both}
 @keyframes vin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
-h1{font:900 clamp(64px,16vw,140px)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin-top:clamp(20px,6vh,60px)}
-h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--fg)}
+h1{font:900 clamp(48px,11vw,96px)/.95 var(--ui);letter-spacing:-.055em;margin-top:6px;background:linear-gradient(180deg,#fff 30%,#ffffff8a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+h1 em{font-style:normal}
 .lead{color:#bdb9b2;max-width:46ch}
-.tag{font:700 13px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--mut)}
+.tag{display:inline-flex;align-items:center;gap:10px;font:800 12px var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#b6ff39;margin-top:clamp(16px,5vh,48px)}.tag:before{content:"";width:28px;height:2px;background:linear-gradient(90deg,#8b5cf6,#b6ff39)}
 .diffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.diff{border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:16px;cursor:pointer;color:inherit;text-align:left;font:inherit;transition:transform .4s var(--ease),border-color .3s}
+.diff{border:1px solid #ffffff1c;background:linear-gradient(160deg,#1a1a22,#0e0e13);box-shadow:0 10px 26px #0005;border-radius:18px;padding:16px;cursor:pointer;color:inherit;text-align:left;font:inherit;transition:transform .4s var(--ease),border-color .3s}
 .diff:hover{transform:translateY(-4px);border-color:var(--fg)}
-.diff b{display:block;font:800 22px var(--disp)}.diff span{font:600 14px var(--mono);color:var(--mut)}
+.diff b{display:block;font:800 22px var(--ui)}.diff span{font:600 14px var(--mono);color:var(--mut)}
 .diff i{display:block;margin-top:8px;font:700 14px var(--mono);font-style:normal;color:var(--ok)}
 .stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;touch-action:none}
 .stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -33,11 +33,11 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--fg)}
 .meta{display:flex;justify-content:space-between;font:700 15px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--mut)}.meta b{color:var(--fg)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;transition:transform .3s var(--ease)}.sw.on{border-color:var(--fg);transform:scale(1.18)}
-.btn{font:800 13px var(--ui);letter-spacing:.04em;text-transform:none;border:0;border-radius:16px;padding:16px 22px;background:var(--fg);color:#000;cursor:pointer;transition:transform .35s var(--ease)}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--line)}
+.btn{font:800 13px var(--ui);letter-spacing:.04em;text-transform:none;border:0;border-radius:16px;padding:16px 22px;background:linear-gradient(150deg,#8b5cf6,#b6ff39);color:#000;cursor:pointer;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.ghost{background:linear-gradient(160deg,#1a1a22,#0e0e13);color:var(--fg);border:1px solid var(--line)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;width:100%}
 .cmp .stage{width:100%}
-.score{font:800 clamp(56px,18vw,110px)/1 var(--disp);text-align:center}
+.score{font:900 clamp(56px,18vw,110px)/1 var(--ui);letter-spacing:-.055em;text-align:center}
 .cap{text-align:center;color:var(--mut);font:600 15px var(--mono);letter-spacing:.04em;text-transform:none}
 .rows{display:grid;gap:8px;max-width:520px;margin:0 auto;width:100%}
 .row{display:flex;justify-content:space-between;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:12px 16px;font-weight:700}
@@ -55,8 +55,8 @@ input.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;borde
 <div class="app">
 <div class="top"><a href="../">← YE Streams</a><span id="day"></span></div>
 <section class="view on" id="v-home">
-<div class="tag">Daily · 5 songs · 5 snippets each</div>
-<h1>Ye<br><em>Snippet</em></h1>
+<div class="tag">Ye Arcade · Daily</div>
+<h1>Ye Snippet</h1>
 <p class="lead">You hear 0.1 seconds. Then 0.5, 1, 3 and 5. Name the song before it runs out. Every extra listen costs points.</p>
 <div class="diffs" id="diffs"></div>
 <p class="cap" id="homeNote"></p>
