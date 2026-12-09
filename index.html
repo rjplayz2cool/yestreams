@@ -1564,6 +1564,12 @@ function css(){if($('rlCss'))return;const s=document.createElement('style');s.id
 .fanRow .rvC.no{opacity:.35;filter:grayscale(.8);transform:scale(.92)}
 .pkBtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .pkMsg{color:#cfcad8;font-weight:700;min-height:22px;text-align:center}
+.advOv{position:fixed;inset:0;z-index:9998;background:#000b;display:grid;place-items:center;animation:ovIn .3s both;transition:background .75s}.advOv.out{background:#0000;pointer-events:none}
+.advCard{width:min(78vw,300px);padding:34px 22px;border-radius:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#3a2a48,#120e18);border:2px solid #ffd86b;box-shadow:0 0 60px #ffd86b66,0 30px 70px #000c;animation:advIn .8s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes advIn{from{opacity:0;transform:scale(.3) rotate(-10deg) translateY(40px)}}
+.advCard i{display:block;font-style:normal;font-size:76px;animation:advBob 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 10px 20px #0008)}@keyframes advBob{to{transform:translateY(-10px) scale(1.08)}}
+.advCard small{display:block;margin-top:8px;color:#cfc8d8;font:800 13px 'Hanken Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.advCard b{display:block;margin-top:6px;font:900 clamp(24px,6vw,32px)/1.1 'Hanken Grotesk',sans-serif;letter-spacing:-.04em;color:#ffd86b;text-shadow:0 0 24px #ffd86b88}
 .buyF{animation:bf .6s}@keyframes bf{40%{transform:scale(1.12)}}
 `;document.head.appendChild(s)}
 
@@ -2068,10 +2074,21 @@ async function paintAdv(){
   <div class="advH"><h2>Your Packs</h2><span>${mine.length?mine.length+' unopened':'None yet'}</span></div>
   <div class="pkO">${mine.map(x=>{const r=x.kind==='fantasy'?'Fantasy':x.rarity;return `<div class="pkC" style="--pc:${rcol(r==='Fantasy'?'Mythic':r)}">${pkArt(r)}<h4>${r} Pack</h4><button class="chip" data-open="${x.id}" data-k="${x.kind}" data-r="${esc(r)}">Open</button></div>`}).join('')||'<p class="rlEmpty" style="margin:0">Buy a pack above or open a door to get one.</p>'}</div>`;
   box.onclick=async e=>{
-    const d=e.target.closest('.door.ready');if(d){d.classList.add('busy');const {data,error}=await sb.rpc('claim_advent_door',{p_door:+d.dataset.d});d.classList.remove('busy');if(error){alert(error.message);return paintAdv()}
-      d.classList.remove('ready');d.classList.add('open');if(window.rlConfetti&&data.door===8)setTimeout(()=>rlConfetti('Mythic'),500);await load();setTimeout(()=>{if(tab==='adv')paintAdv()},data.door===8?2200:1400);return}
+    const d=e.target.closest('.door.ready');if(d){if(d.dataset.b)return;d.dataset.b='1';d.classList.remove('ready');d.classList.add('busy');
+      const n=+d.dataset.d,{data,error}=await sb.rpc('claim_advent_door',{p_door:n});d.classList.remove('busy');
+      if(error){alert(error.message);d.dataset.b='';d.classList.add('ready');return}
+      await advPop(d,n,data);load();return}
     const b=e.target.closest('[data-buy]');if(b){b.disabled=true;const r=b.dataset.buy,{error}=await sb.rpc('buy_pack',r==='Fantasy'?{p_kind:'fantasy'}:{p_kind:'rarity',p_rarity:r});if(error){alert(error.message);b.disabled=false;return}await load();return paintAdv()}
     const o=e.target.closest('[data-open]');if(o){o.disabled=true;await openPackFx(o.dataset.open,o.dataset.k,o.dataset.r);await load();if(tab==='adv')paintAdv()}}}
+function advPop(door,n,data){return new Promise(res=>{
+  const ic=DOORS[n-1][0],txt=DOORS[n-1][1],r=door.getBoundingClientRect();
+  const ov=document.createElement('div');ov.className='advOv';ov.innerHTML='<div class="advCard"><i>'+ic+'</i><small>Door '+n+'</small><b>'+esc(txt)+'</b></div>';document.body.appendChild(ov);
+  const c=ov.querySelector('.advCard');
+  if(window.rlConfetti&&n===8)setTimeout(()=>rlConfetti('Mythic'),300);else if(window.rlConfetti)setTimeout(()=>rlConfetti('Legendary'),300);
+  setTimeout(()=>{ /* fly back into the door */
+    const cr=c.getBoundingClientRect(),dx=(r.left+r.width/2)-(cr.left+cr.width/2),dy=(r.top+r.height/2)-(cr.top+cr.height/2),sc=Math.min(r.width/cr.width,r.height/cr.height);
+    ov.classList.add('out');c.style.transition='transform .75s cubic-bezier(.6,0,.3,1),opacity .75s ease-in';c.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';c.style.opacity='.1';
+    setTimeout(()=>{ov.remove();door.classList.add('open');setTimeout(()=>{if(tab==='adv')paintAdv();res()},900)},760)},2200)})}
 function packFx(col,tier){
   const ov=document.querySelector('.pkOv')||document.getElementById('rollApp')||document.body;ov.style.setProperty('--pc',col);
   const f=document.createElement('div');f.className='flash go';f.style.setProperty('--pc',col);document.body.appendChild(f);setTimeout(()=>f.remove(),900);
