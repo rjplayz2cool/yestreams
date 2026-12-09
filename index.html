@@ -1570,6 +1570,32 @@ function css(){if($('rlCss'))return;const s=document.createElement('style');s.id
 .advCard i{display:block;font-style:normal;font-size:76px;animation:advBob 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 10px 20px #0008)}@keyframes advBob{to{transform:translateY(-10px) scale(1.08)}}
 .advCard small{display:block;margin-top:8px;color:#cfc8d8;font:800 13px 'Hanken Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .advCard b{display:block;margin-top:6px;font:900 clamp(24px,6vw,32px)/1.1 'Hanken Grotesk',sans-serif;letter-spacing:-.04em;color:#ffd86b;text-shadow:0 0 24px #ffd86b88}
+/* v2 overrides */
+.advG{grid-template-columns:repeat(5,1fr);gap:9px}
+@media(max-width:760px){.advG{grid-template-columns:repeat(4,1fr);gap:7px}}
+@media(max-width:480px){.advG{grid-template-columns:repeat(3,1fr)}}
+.door{aspect-ratio:1/1.1}
+.door .dIn{padding:6px;border-radius:12px}.door .dFr{border-radius:12px}
+.door .dIn i{font-size:clamp(22px,3.6vw,32px)}.door .dIn b{font-size:clamp(14px,2vw,18px)}.door .dIn small{font-size:clamp(9px,1.2vw,11px);margin-top:3px}
+.door .dFr b{font-size:clamp(24px,4.2vw,38px)}.door .dFr:after{right:9px;width:7px;height:7px}
+.door.locked{cursor:not-allowed}.door.locked .dFr{background:linear-gradient(155deg,#2d2b35,#17161b);box-shadow:inset 0 0 0 2px #ffffff18}
+.door.locked .dFr b{opacity:.35}.door.locked .dFr:after{background:#777;box-shadow:none}
+.door.locked .dFr em{position:absolute;inset:auto 0 8px 0;font-style:normal;font-size:clamp(14px,2.2vw,20px);text-align:center;line-height:1.1}.door.locked .dFr em small{display:block;font:800 clamp(8px,1.1vw,10px) 'Hanken Grotesk',sans-serif;color:#bdb8c6;letter-spacing:.08em;text-transform:uppercase}
+.door.locked:hover .dFr{transform:none}.door.nope{animation:shk .45s}
+.advH span{max-width:62ch}
+.pkC{text-align:center}.pkC h4,.pkC small{width:100%;text-align:center}.pkC small{min-height:2.6em}
+.pk b{width:100%;text-align:center;text-indent:.14em;display:block}
+.pk.opp{background:conic-gradient(from 200deg,#ff3b30,#ff9f0a,#ffd60a,#ff3b30)}
+.pk.flea{background:conic-gradient(from 40deg,#0a84ff,#bf5af2,#32ade6,#0a84ff)}
+.advCard em{display:block;margin-top:10px;font:700 13px 'Hanken Grotesk',sans-serif;font-style:normal;color:#cfc8d8}
+.advCard .pkBig{display:flex;justify-content:center;margin-bottom:10px}.advCard .pkBig .pk{width:120px}
+.advCard .pkBtns{display:flex;justify-content:center}
+.advOv.buy{z-index:9997}
+.fleaCard{display:flex;justify-content:center}.fleaCard .rvC{width:min(56vw,230px)}
+.flickOut .rvC{animation:flick .65s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes flick{to{transform:translate(-130%,-30%) rotate(-40deg) scale(.7);opacity:0}}
+.fleaDots{display:flex;gap:8px;justify-content:center}.fleaDots i{width:10px;height:10px;border-radius:50%;background:#ffffff2a}.fleaDots i.on{background:#0a84ff;box-shadow:0 0 12px #0a84ff}.fleaDots i.done{background:#b6ff39}
+.pk b{font-size:11px;letter-spacing:.07em;text-indent:.07em;padding:0 2px}.bigPk .pk b{font-size:18px;letter-spacing:.08em}.advCard .pkBig .pk b{font-size:13px}.pkC .chip{white-space:nowrap;font-size:12px;padding:8px 12px}
 .buyF{animation:bf .6s}@keyframes bf{40%{transform:scale(1.12)}}
 `;document.head.appendChild(s)}
 
@@ -1930,7 +1956,7 @@ const rwHTML=(s0)=>{const s=s0||rwState(),done=s.claimed?((s.streak-1)%RW_LEN)+1
   return `<div class="rwBox"><div class="rwHead"><div><b>Daily Reward</b><div class="rwSub">${s.claimed?'Claimed today. Come back tomorrow to keep your streak.':'Claim before midnight to keep your streak going.'}</div></div><div class="rwSide"><span class="rwCd" id="rwCd">${s.claimed?'Next reward in ':'Ends in '}${rwLeft()}</span><button class="chip" id="rwGo" ${s.claimed?'disabled':''}>${s.claimed?'CLAIMED ✓':'CLAIM '+num(RW_BASE)+(s.day===RW_LEN?' + FREE ROLL':'')}</button></div></div><div class="rwPips">${pips}</div>${LIVE?'':'<div class="rwDemo">Preview tools: <button class="chip" id="rwN">Next day</button> <button class="chip" id="rwS">Skip 2 days (miss)</button> <button class="chip" id="rwR">Reset</button></div>'}</div>`};
 setInterval(()=>{const e=$('rwCd');if(!e||!e.offsetParent)return;const s=rwStateX();e.textContent=(s.claimed?'Next reward in ':'Ends in ')+rwLeft();if(rwLeft()==='00:00:00'||rwLeft()==='23:59:59')paintShop()},1000);
 function paintShop(){
-  const box=$('rl-shop');if(LIVE)return liveShop(box);
+  const r0=$('rl-shop');if(!r0.querySelector('#shopMain'))r0.innerHTML='<div id="shopMain"></div><div id="shopPacks"></div>';const box=$('shopMain');paintPacks();if(LIVE)return liveShop(box);
   if(!dx.shop)dx.shop=shop8();
   const end=new Date();end.setHours(24,0,0,0);const ms=Math.max(0,end-Date.now()),hh=String(Math.floor(ms/36e5)).padStart(2,'0'),mm=String(Math.floor(ms%36e5/6e4)).padStart(2,'0');
   box.innerHTML=rwHTML()+`<div class="rlBar2"><b>Daily Shop</b><span>Refreshes in ${hh}:${mm}</span><span class="sp"></span><span>Balance: ${num(demo.balance)} YZYMNY</span><button class="chip" id="shR">Refresh (demo)</button></div><div class="rlG">${dx.shop.map((o,i)=>{const p=PRICE[o.rec.rarity]||500;return sc({...o.rec,_own:ownsD(o.rec)},o.sold?'<small>SOLD</small>':`<button class="chip" data-buy="${i}" ${demo.balance<p?'disabled':''}>Buy · ${num(p)}</button>`,o.sold?'sold':'')}).join('')}</div>`;
@@ -2054,41 +2080,69 @@ async function loadInv(){
     const {error}=await sb.rpc('admin_delete_inventory',{p_inventory_id:b.dataset.del});if(error)return alert(error.message);loadInv()}}
 
 /* ---------- Advent calendar + packs ---------- */
-const DOORS=[['💰','500 YZYMNY'],['🎟️','1 extra roll'],['💰','1,000 YZYMNY'],['🎟️','1 extra roll'],['💰','2,000 YZYMNY'],['🎟️','1 extra roll'],['💰','3,000 YZYMNY'],['🎁','1 Fantasy Pack']];
-const PKR=[['Common',1500],['Uncommon',2500],['Rare',5000],['Epic',9000],['Legendary',20000],['Mythic',45000]];
+const DOORS=[['💰','500 YZYMNY'],['🎟️','1 extra roll'],['💰','1,000 YZYMNY'],['🎟️','1 extra roll'],['💰','2,000 YZYMNY'],['🎟️','1 extra roll'],['💰','3,000 YZYMNY'],['🎁','Fantasy Pack'],
+ ['💰','2,500 YZYMNY'],['🎟️','1 extra roll'],['💰','3,000 YZYMNY'],['🎟️','1 extra roll'],['🎁','Epic Pack'],['🎟️','1 extra roll'],['💰','4,000 YZYMNY'],['🎟️','1 extra roll'],
+ ['🎁','Opportunity Pack'],['🎟️','1 extra roll'],['💰','5,000 YZYMNY'],['🎟️','1 extra roll'],['🎁','Flea Flicker Pack'],['🎟️','1 extra roll'],['💰','7,500 YZYMNY'],['🎟️','1 extra roll'],['🎁','Mythic Pack']];
+const nyNow=()=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return p};
+const doorLocked=n=>{const t=nyNow();return t.year<2026||(t.year===2026&&(t.month<12||(t.month===12&&t.day<n)))};
+const PACKS=[
+ {id:'Common',kind:'rarity',rarity:'Common',price:1500,name:'Common Pack',desc:'1 guaranteed Common song',col:RC.Common},
+ {id:'Uncommon',kind:'rarity',rarity:'Uncommon',price:2500,name:'Uncommon Pack',desc:'1 guaranteed Uncommon song',col:RC.Uncommon},
+ {id:'Rare',kind:'rarity',rarity:'Rare',price:5000,name:'Rare Pack',desc:'1 guaranteed Rare song',col:RC.Rare},
+ {id:'Epic',kind:'rarity',rarity:'Epic',price:9000,name:'Epic Pack',desc:'1 guaranteed Epic song',col:RC.Epic},
+ {id:'Legendary',kind:'rarity',rarity:'Legendary',price:20000,name:'Legendary Pack',desc:'1 guaranteed Legendary song',col:RC.Legendary},
+ {id:'Mythic',kind:'rarity',rarity:'Mythic',price:45000,name:'Mythic Pack',desc:'1 guaranteed Mythic song',col:RC.Mythic},
+ {id:'Fantasy',kind:'fantasy',price:12000,name:'Fantasy Pack',desc:'5 random songs. You pick 2.',col:'#ffd86b',cls:'fan',art:'Fantasy<br>Pack'},
+ {id:'Opportunity',kind:'opportunity',price:25000,name:'Opportunity Pack',desc:'3 Epic songs. Any can upgrade to Legendary, Mythic, Unreleased or EBK.',col:'#ff9f0a',cls:'opp',art:'Opportunity<br>Pack'},
+ {id:'Flea',kind:'flea',price:15000,name:'Flea Flicker Pack',desc:'3 rounds. Keep the song you get or flick it for another.',col:'#0a84ff',cls:'flea',art:'Flea<br>Flicker'}];
+const packOf=(kind,rarity)=>PACKS.find(p=>p.kind===kind&&(kind!=='rarity'||p.rarity===rarity))||PACKS[0];
 const TIER={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4,Mythic:5,Unreleased:6,EBK:7,'Surface Ball':1};
 const rcol=r=>RC[r]||'#ffffff';
-const pkArt=(r,big)=>`<div class="pk${r==='Fantasy'?' fan':''}" style="--pc:${rcol(r)}"><b>${r==='Fantasy'?'Fantasy<br>Pack':esc(r)+'<br>Pack'}</b></div>`;
+const pkArt=p=>`<div class="pk ${p.cls||''}" style="--pc:${p.col}"><b>${p.art||esc(p.rarity)+'<br>Pack'}</b></div>`;
+
 async function paintAdv(){
   const box=$('rl-adv'),k=tok('adv');
-  if(!LIVE||!user){box.innerHTML='<p class="rlEmpty">Sign in to open the Advent Calendar and buy packs.</p>';return}
-  box.innerHTML='<p class="rlEmpty">Loading…</p>';
-  const [a,p]=await Promise.all([sb.rpc('advent_status'),sb.rpc('my_packs')]);if(k!==lTok.adv)return;
+  if(!LIVE||!user){box.innerHTML='<p class="rlEmpty">Sign in to open the Advent Calendar.</p>';return}
+  const a=await sb.rpc('advent_status');if(k!==lTok.adv)return;
   if(a.error)return lerr(box,a.error);
-  const got=new Set((a.data&&a.data.claimed)||[]),mine=p.data||[];
-  box.innerHTML=`<div class="advH"><h2>Advent Calendar</h2><span>Open all 8 doors. Late? They're all still open.</span></div>
-  <div class="advG">${DOORS.map((d,i)=>{const n=i+1,o=got.has(n);return `<button class="door${o?' open':' ready'}" data-d="${n}" type="button" aria-label="Door ${n}"><div class="dIn"><div><i>${d[0]}</i><b>Door ${n}</b><small>${esc(d[1])}</small></div></div><div class="dFr"><b>${n}</b></div></button>`}).join('')}</div>
-  <div class="advH" style="margin-top:28px"><h2>Pack Store</h2><span>Balance: ${num(balance())} YZYMNY</span></div>
-  <div class="packG">${PKR.map(([r,c])=>`<div class="pkC" style="--pc:${rcol(r)}">${pkArt(r)}<h4>${r} Pack</h4><small>Guaranteed ${r} song</small><button class="chip" data-buy="${r}" ${balance()<c?'disabled':''}>${num(c)} YZYMNY</button></div>`).join('')}
-   <div class="pkC" style="--pc:#ffd86b">${pkArt('Fantasy')}<h4>Fantasy Pack</h4><small>5 random songs. You pick 2.</small><button class="chip" data-buy="Fantasy" ${balance()<12000?'disabled':''}>12,000 YZYMNY</button></div></div>
-  <div class="advH"><h2>Your Packs</h2><span>${mine.length?mine.length+' unopened':'None yet'}</span></div>
-  <div class="pkO">${mine.map(x=>{const r=x.kind==='fantasy'?'Fantasy':x.rarity;return `<div class="pkC" style="--pc:${rcol(r==='Fantasy'?'Mythic':r)}">${pkArt(r)}<h4>${r} Pack</h4><button class="chip" data-open="${x.id}" data-k="${x.kind}" data-r="${esc(r)}">Open</button></div>`}).join('')||'<p class="rlEmpty" style="margin:0">Buy a pack above or open a door to get one.</p>'}</div>`;
+  const got=new Set((a.data&&a.data.claimed)||[]);
+  box.innerHTML=`<div class="advH"><h2>Advent Calendar</h2><span>25 days until Christmas. Missed a day? Doors stay open once they unlock. Packs you win go to <b>Shop → Your Packs</b>.</span></div>
+  <div class="advG">${DOORS.map((d,i)=>{const n=i+1,o=got.has(n),lk=!o&&doorLocked(n);
+   return `<button class="door${o?' open':lk?' locked':' ready'}" data-d="${n}" type="button" aria-label="Door ${n}${lk?' (locked)':''}"><div class="dIn"><div><i>${d[0]}</i><b>${n}</b><small>${esc(d[1])}</small></div></div><div class="dFr"><b>${n}</b>${lk?'<em>🔒<small>Dec '+n+'</small></em>':''}</div></button>`}).join('')}</div>`;
   box.onclick=async e=>{
-    const d=e.target.closest('.door.ready');if(d){if(d.dataset.b)return;d.dataset.b='1';d.classList.remove('ready');d.classList.add('busy');
-      const n=+d.dataset.d,{data,error}=await sb.rpc('claim_advent_door',{p_door:n});d.classList.remove('busy');
-      if(error){alert(error.message);d.dataset.b='';d.classList.add('ready');return}
-      await advPop(d,n,data);load();return}
-    const b=e.target.closest('[data-buy]');if(b){b.disabled=true;const r=b.dataset.buy,{error}=await sb.rpc('buy_pack',r==='Fantasy'?{p_kind:'fantasy'}:{p_kind:'rarity',p_rarity:r});if(error){alert(error.message);b.disabled=false;return}await load();return paintAdv()}
-    const o=e.target.closest('[data-open]');if(o){o.disabled=true;await openPackFx(o.dataset.open,o.dataset.k,o.dataset.r);await load();if(tab==='adv')paintAdv()}}}
+    const d=e.target.closest('.door.ready');
+    if(!d){const l=e.target.closest('.door.locked');if(l){l.classList.remove('nope');void l.offsetWidth;l.classList.add('nope')}return}
+    if(d.dataset.b)return;d.dataset.b='1';d.classList.remove('ready');d.classList.add('busy');
+    const n=+d.dataset.d,{data,error}=await sb.rpc('claim_advent_door',{p_door:n});d.classList.remove('busy');
+    if(error){alert(error.message);d.dataset.b='';d.classList.add('ready');return}
+    await advPop(d,n,data);load()}}
 function advPop(door,n,data){return new Promise(res=>{
-  const ic=DOORS[n-1][0],txt=DOORS[n-1][1],r=door.getBoundingClientRect();
-  const ov=document.createElement('div');ov.className='advOv';ov.innerHTML='<div class="advCard"><i>'+ic+'</i><small>Door '+n+'</small><b>'+esc(txt)+'</b></div>';document.body.appendChild(ov);
+  const ic=DOORS[n-1][0],txt=DOORS[n-1][1],r=door.getBoundingClientRect(),isPk=ic==='🎁';
+  const ov=document.createElement('div');ov.className='advOv';ov.innerHTML='<div class="advCard"><i>'+ic+'</i><small>Door '+n+'</small><b>'+esc(txt)+'</b>'+(isPk?'<em>Added to Shop → Your Packs</em>':'')+'</div>';document.body.appendChild(ov);
   const c=ov.querySelector('.advCard');
-  if(window.rlConfetti&&n===8)setTimeout(()=>rlConfetti('Mythic'),300);else if(window.rlConfetti)setTimeout(()=>rlConfetti('Legendary'),300);
-  setTimeout(()=>{ /* fly back into the door */
-    const cr=c.getBoundingClientRect(),dx=(r.left+r.width/2)-(cr.left+cr.width/2),dy=(r.top+r.height/2)-(cr.top+cr.height/2),sc=Math.min(r.width/cr.width,r.height/cr.height);
+  if(window.rlConfetti)setTimeout(()=>rlConfetti(isPk?'Mythic':'Legendary'),300);
+  setTimeout(()=>{const cr=c.getBoundingClientRect(),dx=(r.left+r.width/2)-(cr.left+cr.width/2),dy=(r.top+r.height/2)-(cr.top+cr.height/2),sc=Math.min(r.width/cr.width,r.height/cr.height);
     ov.classList.add('out');c.style.transition='transform .75s cubic-bezier(.6,0,.3,1),opacity .75s ease-in';c.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';c.style.opacity='.1';
-    setTimeout(()=>{ov.remove();door.classList.add('open');setTimeout(()=>{if(tab==='adv')paintAdv();res()},900)},760)},2200)})}
+    setTimeout(()=>{ov.remove();door.classList.add('open');setTimeout(()=>{if(tab==='adv')paintAdv();res()},900)},760)},2300)})}
+
+/* ---------- packs (live in the Shop tab) ---------- */
+async function paintPacks(){
+  const box=$('shopPacks');if(!box)return;const k=tok('packs');
+  if(!LIVE||!user){box.innerHTML='<div class="advH" style="margin-top:28px"><h2>Pack Store</h2></div><p class="rlEmpty">Sign in to buy packs.</p>';return}
+  const p=await sb.rpc('my_packs');if(k!==lTok.packs)return;const mine=p.data||[];
+  box.innerHTML=`<div class="advH" style="margin-top:30px"><h2>Pack Store</h2><span>Balance: ${num(balance())} YZYMNY</span></div>
+  <div class="packG">${PACKS.map(x=>`<div class="pkC" style="--pc:${x.col}">${pkArt(x)}<h4>${x.name}</h4><small>${esc(x.desc)}</small><button class="chip" data-buy="${x.id}" ${balance()<x.price?'disabled':''}>${num(x.price)} YZYMNY</button></div>`).join('')}</div>
+  <div class="advH"><h2>Your Packs</h2><span>${mine.length?mine.length+' unopened':'None yet'}</span></div>
+  <div class="pkO">${mine.map(x=>{const q=packOf(x.kind,x.rarity);return `<div class="pkC" style="--pc:${q.col}">${pkArt(q)}<h4>${q.name}</h4><button class="chip" data-open="${x.id}" data-pk="${q.id}">Open</button></div>`}).join('')||'<p class="rlEmpty" style="margin:0">Buy a pack above or win one from the Advent Calendar.</p>'}</div>`;
+  box.onclick=async e=>{
+    const b=e.target.closest('[data-buy]');if(b){b.disabled=true;const q=PACKS.find(z=>z.id===b.dataset.buy),{data,error}=await sb.rpc('buy_pack',q.kind==='rarity'?{p_kind:'rarity',p_rarity:q.rarity}:{p_kind:q.kind});
+      if(error){alert(error.message);b.disabled=false;return}await load();paintPacks();const go=await buyPop(q);if(go){await openPackFx(data.pack,q);await load()}paintPacks();return}
+    const o=e.target.closest('[data-open]');if(o){o.disabled=true;await openPackFx(o.dataset.open,PACKS.find(z=>z.id===o.dataset.pk));await load();paintPacks()}}}
+function buyPop(q){return new Promise(res=>{
+  const ov=document.createElement('div');ov.className='advOv buy';ov.innerHTML=`<div class="advCard" style="border-color:${q.col};box-shadow:0 0 60px ${q.col}66,0 30px 70px #000c"><div class="pkBig" style="--pc:${q.col}">${pkArt(q)}</div><small>Purchased</small><b style="color:${q.col};text-shadow:0 0 24px ${q.col}88">${q.name}</b><div class="pkBtns" style="margin-top:16px"><button class="chip" data-a="now">Open now</button><button class="chip" data-a="later">Later</button></div></div>`;
+  document.body.appendChild(ov);const done=v=>{ov.style.transition='opacity .3s';ov.style.opacity=0;setTimeout(()=>{ov.remove();res(v)},300)};
+  ov.onclick=e=>{const a=e.target.closest('[data-a]');if(a)done(a.dataset.a==='now')}})}
+
 function packFx(col,tier){
   const ov=document.querySelector('.pkOv')||document.getElementById('rollApp')||document.body;ov.style.setProperty('--pc',col);
   const f=document.createElement('div');f.className='flash go';f.style.setProperty('--pc',col);document.body.appendChild(f);setTimeout(()=>f.remove(),900);
@@ -2097,29 +2151,51 @@ function packFx(col,tier){
   if(tier>=3){ov.classList.remove('shk');void ov.offsetWidth;ov.classList.add('shk')}
   if(tier>=4&&window.rlConfetti)setTimeout(()=>rlConfetti(tier>=5?'Mythic':'Legendary'),350)}
 const songCard=(s,hi)=>`<div class="rvC${hi?' hi':''}" style="--pc:${rcol(s.rarity)}"><div class="in"><div class="bk">?</div><div class="fr">${s.cover?`<img src="${esc(cover(s.cover))}" alt="" onerror="this.remove()">`:''}<div class="t">${esc(s.title)}</div><div class="r">${esc(s.rarity)}</div></div></div></div>`;
-function openPackFx(id,kind,label){return new Promise(async res=>{
-  const ov=document.createElement('div');ov.className='pkOv';document.body.appendChild(ov);
-  const col=rcol(kind==='fantasy'?'Mythic':label);ov.style.setProperty('--pc',col);
-  ov.innerHTML=`<div class="pkStage"><div class="bigPk" style="--pc:${col}">${pkArt(label)}</div><div class="pkMsg">Tap the pack to open it</div></div>`;
+const hiT=s=>(TIER[s.rarity]||0)>=3;
+function openPackFx(id,q){return new Promise(async res=>{
+  const kind=q.kind,ov=document.createElement('div');ov.className='pkOv';document.body.appendChild(ov);
+  const col=q.col;ov.style.setProperty('--pc',col);
+  ov.innerHTML=`<div class="pkStage"><div class="bigPk" style="--pc:${col}">${pkArt(q)}</div><div class="pkMsg">Tap the pack to open it</div></div>`;
   const st=ov.querySelector('.pkStage'),bp=ov.querySelector('.bigPk'),msg=ov.querySelector('.pkMsg');
   const close=()=>{ov.style.transition='opacity .35s';ov.style.opacity=0;setTimeout(()=>{ov.remove();res()},350)};
   await new Promise(r=>bp.onclick=r);bp.onclick=null;msg.textContent='';bp.classList.add('charge');
   const [data]=await Promise.all([sb.rpc('open_pack',{p_pack_id:id}),new Promise(r=>setTimeout(r,1500))]);
   if(data.error){alert(data.error.message);return close()}
-  const d=data.data;packFx(col,kind==='fantasy'?4:TIER[d.song.rarity]||0);
+  const d=data.data;
   if(kind==='rarity'){const s=d.song,t=TIER[s.rarity]||0;packFx(rcol(s.rarity),t);
     st.innerHTML=`${t>=3?`<div class="banner" style="--pc:${rcol(s.rarity)}">${esc(s.rarity)} pull!</div>`:''}${songCard(s,t>=3)}<div class="pkBtns"><button class="chip" id="pkDone">Add to collection</button></div>`;
     const c=st.querySelector('.rvC');setTimeout(()=>c.classList.add('flip'),700);if(t>=3)setTimeout(()=>packFx(rcol(s.rarity),t),1300);
     st.querySelector('#pkDone').onclick=close;return}
+  if(kind==='opportunity'){packFx(col,3);const songs=d.songs,best=Math.max(...songs.map(s=>TIER[s.rarity]||0));
+    st.innerHTML=`<div class="banner" style="--pc:${col};font-size:clamp(24px,5vw,44px)">Opportunity Pack</div><div class="pkMsg" id="omsg">Flipping…</div><div class="fanRow">${songs.map(s=>songCard(s,hiT(s))).join('')}</div><div class="pkBtns"><button class="chip" id="pkDone" disabled>Add to collection</button></div>`;
+    const cards=[...st.querySelectorAll('.rvC')];cards.forEach((c,i)=>{c.style.setProperty('--d',i*.12+'s');setTimeout(()=>{c.classList.add('flip');const t=TIER[songs[i].rarity]||0;if(t>=3)packFx(rcol(songs[i].rarity),t);
+      if(i===songs.length-1)setTimeout(()=>{st.querySelector('#omsg').innerHTML=best>=6?'<b style="color:'+rcol(songs[0].rarity)+'">INSANE LUCK!</b>':best>=4?'Lucky upgrade!':'Three Epics.';st.querySelector('#pkDone').disabled=false},900)},900+i*800)});
+    st.querySelector('#pkDone').onclick=close;return}
+  if(kind==='flea'){
+    let round=d.round,song=d.song;
+    const show=(first)=>{const t=TIER[song.rarity]||0;
+      st.innerHTML=`<div class="banner" style="--pc:${col};font-size:clamp(22px,5vw,38px)">Round ${round} of 3</div><div class="pkMsg" id="fmsg">${round<3?'Keep it, or flick it for a new one.':'Last round. You keep this one.'}</div><div class="fleaCard" id="fc">${songCard(song,t>=3)}</div><div class="pkBtns"><button class="chip" id="fKeep">${round<3?'Keep it':'Keep (final)'}</button>${round<3?'<button class="chip" id="fFlick">Flick it → Round '+(round+1)+'</button>':''}</div><div class="fleaDots">${[1,2,3].map(n=>'<i class="'+(n<round?'done':n===round?'on':'')+'"></i>').join('')}</div>`;
+      const c=st.querySelector('.rvC');setTimeout(()=>{c.classList.add('flip');packFx(rcol(song.rarity),t)},first?300:150);
+      st.querySelector('#fKeep').onclick=async()=>{const b=st.querySelector('#fKeep');b.disabled=true;const fl=st.querySelector('#fFlick');if(fl)fl.disabled=true;
+        const r=await sb.rpc('flea_keep',{p_pack_id:id});if(r.error){alert(r.error.message);b.disabled=false;return}
+        const s=r.data.song,tt=TIER[s.rarity]||0;packFx(rcol(s.rarity),Math.max(tt,2));
+        st.innerHTML=`<div class="banner" style="--pc:${rcol(s.rarity)};font-size:clamp(24px,6vw,44px)">${tt>=4?esc(s.rarity)+' pull!':'Kept!'}</div>${songCard(s,tt>=3)}<div class="pkBtns"><button class="chip" id="pkDone">Add to collection</button></div>`;
+        const c2=st.querySelector('.rvC');setTimeout(()=>c2.classList.add('flip'),400);st.querySelector('#pkDone').onclick=close};
+      const fl=st.querySelector('#fFlick');if(fl)fl.onclick=async()=>{fl.disabled=true;st.querySelector('#fKeep').disabled=true;const box=st.querySelector('#fc');box.classList.add('flickOut');
+        const [r]=await Promise.all([sb.rpc('flea_pass',{p_pack_id:id}),new Promise(z=>setTimeout(z,650))]);
+        if(r.error){alert(r.error.message);box.classList.remove('flickOut');fl.disabled=false;st.querySelector('#fKeep').disabled=false;return}
+        round=r.data.round;song=r.data.song;show(false)}};
+    show(true);return}
   /* fantasy: five face-down cards, flip in turn, pick N */
+  packFx(col,4);
   const opts=d.options,need=d.picks,sel=new Set();
-  st.innerHTML=`<div class="banner" style="--pc:#ffd86b;font-size:clamp(24px,5vw,44px)">Fantasy Pack</div><div class="pkMsg" id="fmsg">Flipping…</div><div class="fanRow">${opts.map((s,i)=>songCard(s,(TIER[s.rarity]||0)>=3)).join('')}</div><div class="pkBtns"><button class="chip" id="fOk" disabled>Pick ${need}</button></div>`;
-  const cards=[...st.querySelectorAll('.rvC')];cards.forEach((c,i)=>{const s=opts[i];c.dataset.i=i;c.style.setProperty('--d',i*.12+'s');setTimeout(()=>{c.classList.add('flip');const t=TIER[s.rarity]||0;if(t>=3){const r=c.getBoundingClientRect();packFx(rcol(s.rarity),Math.min(t,4))}if(i===opts.length-1)st.querySelector('#fmsg').textContent='Pick '+need+' songs to keep'},900+i*650)});
+  st.innerHTML=`<div class="banner" style="--pc:#ffd86b;font-size:clamp(24px,5vw,44px)">Fantasy Pack</div><div class="pkMsg" id="fmsg">Flipping…</div><div class="fanRow">${opts.map(s=>songCard(s,hiT(s))).join('')}</div><div class="pkBtns"><button class="chip" id="fOk" disabled>Pick ${need}</button></div>`;
+  const cards=[...st.querySelectorAll('.rvC')];cards.forEach((c,i)=>{const s=opts[i];c.dataset.i=i;c.style.setProperty('--d',i*.12+'s');setTimeout(()=>{c.classList.add('flip');const t=TIER[s.rarity]||0;if(t>=3)packFx(rcol(s.rarity),Math.min(t,4));if(i===opts.length-1)st.querySelector('#fmsg').textContent='Pick '+need+' songs to keep'},900+i*650)});
   const upd=()=>{const b=st.querySelector('#fOk');b.disabled=sel.size!==need;b.textContent=sel.size===need?'Keep these '+need:'Pick '+need+' ('+sel.size+'/'+need+')';cards.forEach((c,i)=>{c.classList.toggle('sel',sel.has(i));c.classList.toggle('no',sel.size===need&&!sel.has(i))})};
   st.querySelector('.fanRow').onclick=e=>{const c=e.target.closest('.rvC');if(!c||!c.classList.contains('flip'))return;const i=+c.dataset.i;if(sel.has(i))sel.delete(i);else if(sel.size<need)sel.add(i);upd()};
   st.querySelector('#fOk').onclick=async()=>{const b=st.querySelector('#fOk');b.disabled=true;const keys=[...sel].map(i=>opts[i].key);const r=await sb.rpc('fantasy_pick',{p_pack_id:id,p_keys:keys});if(r.error){alert(r.error.message);b.disabled=false;return}
     const best=Math.max(...[...sel].map(i=>TIER[opts[i].rarity]||0));packFx(best>=4?'#ffd86b':'#b6ff39',best);
-    st.innerHTML=`<div class="banner" style="--pc:#b6ff39;font-size:clamp(26px,6vw,48px)">Added to your collection</div><div class="fanRow">${r.data.songs.map(s=>songCard(s,(TIER[s.rarity]||0)>=3)).join('')}</div><div class="pkBtns"><button class="chip" id="pkDone">Nice</button></div>`;
+    st.innerHTML=`<div class="banner" style="--pc:#b6ff39;font-size:clamp(26px,6vw,48px)">Added to your collection</div><div class="fanRow">${r.data.songs.map(s=>songCard(s,hiT(s))).join('')}</div><div class="pkBtns"><button class="chip" id="pkDone">Nice</button></div>`;
     st.querySelectorAll('.rvC').forEach((c,i)=>setTimeout(()=>c.classList.add('flip'),500+i*500));st.querySelector('#pkDone').onclick=close}})}
 async function load(){
   if(!LIVE){paint();return}
