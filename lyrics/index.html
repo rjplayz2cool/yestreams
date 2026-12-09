@@ -71,7 +71,7 @@ input.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;borde
 .q{display:none;text-align:center}.q.on{display:block;animation:vin .6s var(--ease) both}
 textarea.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--fg);outline:none;resize:none;min-height:90px}
 .ans{border:1px solid #ffffff22;border-radius:16px;padding:14px;background:#ffffff08;text-align:center;font-weight:700}.ans small{display:block;color:var(--mut);font:600 13px var(--ui);margin-bottom:4px}
-</style>
+.yt{width:200px;height:113px;margin:0 auto;border-radius:12px;overflow:hidden;opacity:.9}.yt iframe{width:100%;height:100%}.yt.off{display:none}</style>
 </head>
 <body>
 <div class="app">
@@ -85,7 +85,7 @@ textarea.g{width:100%;font:700 18px var(--ui);padding:16px;border-radius:16px;bo
 </section>
 <section class="view" id="v-play">
 <div class="meta"><span>Song <b id="sn">1</b>/5</span><span id="sname"></span><b id="spts">0</b></div>
-<div class="lines" id="lines"></div>
+<div class="yt" id="ytw"><div id="ytp"></div></div><div class="lines" id="lines"></div>
 <div class="q" id="q"><div class="cap" style="margin-bottom:8px">What comes next?</div><textarea class="g" id="gi" placeholder="Type the next line(s)" autocomplete="off"></textarea>
 <div class="tools" style="margin-top:12px"><button class="btn" id="go">Lock it in</button><button class="btn ghost" id="skip">Skip</button></div></div>
 <div class="ans" id="ans" hidden></div>
@@ -106,35 +106,44 @@ const $=id=>document.getElementById(id);
 const CFG=window.YE_SUPABASE||{};const sb=(window.supabase&&CFG.url)?window.supabase.createClient(CFG.url,CFG.anonKey):null;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const store={get(){try{return JSON.parse(localStorage.getItem('ye-lyr-v1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('ye-lyr-v1',JSON.stringify(o))}catch(e){}}};
-let st=null,aud=null,vol=.8,fxp=[],raf=0;
+let yp=null,ypReady=false,ypQ=null,st=null,aud=null,vol=.8,fxp=[],raf=0;
 try{const v=parseFloat(localStorage.getItem('ye-lyr-vol'));if(v>=0&&v<=1)vol=v}catch(e){}
-function setVol(v){vol=v;if(aud)aud.volume=v;$('vol').value=Math.round(v*100);$('vp').textContent=Math.round(v*100)+'%';$('vi').textContent=v===0?'🔇':v<.4?'🔈':'🔊';try{localStorage.setItem('ye-lyr-vol',v)}catch(e){}}
+function setVol(v){vol=v;if(aud)aud.volume=v;if(yp&&ypReady)try{yp.setVolume(Math.round(v*100))}catch(e){}$('vol').value=Math.round(v*100);$('vp').textContent=Math.round(v*100)+'%';$('vi').textContent=v===0?'🔇':v<.4?'🔈':'🔊';try{localStorage.setItem('ye-lyr-vol',v)}catch(e){}}
 $('vol').addEventListener('input',e=>setVol(e.target.value/100));setVol(vol);
 const fx=$('fx'),fc=fx.getContext('2d');
 function confetti(){fx.width=innerWidth;fx.height=innerHeight;const cols=['#8b5cf6','#b6ff39','#ff3b30','#ffd60a','#0a84ff','#fff'];
  for(let k=0;k<2;k++)for(let i=0;i<70;i++)fxp.push({x:k?innerWidth:0,y:innerHeight*.75,vx:(k?-1:1)*(4+Math.random()*11),vy:-(8+Math.random()*13),r:Math.random()*6,vr:(Math.random()-.5)*.4,w:5+Math.random()*7,h:3+Math.random()*5,c:cols[i%6],l:1});
  if(!raf)raf=requestAnimationFrame(tick)}
 function tick(){fc.clearRect(0,0,fx.width,fx.height);fxp=fxp.filter(p=>p.l>0&&p.y<fx.height+40);for(const p of fxp){p.vy+=.35;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.0035;fc.save();fc.globalAlpha=Math.min(1,p.l*2);fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillStyle=p.c;fc.fillRect(-p.w/2,-p.h/2,p.w,p.h);fc.restore()}raf=fxp.length?requestAnimationFrame(tick):0;if(!raf)fc.clearRect(0,0,fx.width,fx.height)}
+window.onYouTubeIframeAPIReady=()=>{};
+function ytInit(){if(yp||!window.YT)return;yp=new YT.Player('ytp',{width:200,height:113,playerVars:{playsinline:1,controls:0,disablekb:1,modestbranding:1,rel:0},events:{onReady:()=>{ypReady=true;if(ypQ){ypQ();ypQ=null}}}})}
+(function(){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{ytInit()}})();
+function playYT(id,start){const go=()=>{yp.setVolume(Math.round(vol*100));yp.loadVideoById({videoId:id,startSeconds:start||0})};if(ypReady)go();else{ytInit();ypQ=go}}
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
 const norm=s=>s.toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 async function preview(name){try{const r=await fetch('https://itunes.apple.com/search?entity=song&limit=8&term='+encodeURIComponent('Kanye West '+name));const j=await r.json();const n=norm(name);
  const h=j.results.find(x=>/kanye|\bye\b/i.test(x.artistName)&&norm(x.trackName)===n&&x.previewUrl)||j.results.find(x=>/kanye|\bye\b/i.test(x.artistName)&&norm(x.trackName).startsWith(n)&&x.previewUrl);return h?h.previewUrl:null}catch(e){return null}}
 function home(){const s=store.get(),t=today();$('day').textContent=t;$('pst').textContent=s[t]?('Done · '+s[t].total+'/500'):'';$('homeNote').textContent='';show('v-home')}
-$('play').onclick=async()=>{$('homeNote').textContent='Loading…';
+$('play').onclick=async()=>{ytInit();$('homeNote').textContent='Loading…';
  if(!sb){$('homeNote').textContent='Game offline right now.';return}
  const {data,error}=await sb.rpc('lyric_daily',{p_day:today()});
  if(error||!data||!data.length){$('homeNote').textContent='No lyrics have been added yet. Check back soon.';return}
  st={q:data,i:0,scores:[]};round()};
+function fade(){let v=vol;const f=setInterval(()=>{v-=.08;if(v<=0){clearInterval(f);stopAudio()}else{if(aud)aud.volume=v;if(yp&&ypReady)try{yp.setVolume(Math.round(v*100))}catch(e){}}},40)}
+function stopAudio(){if(aud){try{aud.pause();aud.volume=vol}catch(e){}}if(yp&&ypReady)try{yp.pauseVideo();yp.setVolume(Math.round(vol*100))}catch(e){}}
 function round(){const c=st.q[st.i];$('sn').textContent=st.i+1;$('sname').textContent=c.song;$('spts').textContent=st.scores.reduce((a,b)=>a+b,0);$('ans').hidden=true;$('q').classList.remove('on');$('gi').value='';$('lines').innerHTML='';show('v-play');
  const lines=c.prompt.split(/\n+/).map(x=>x.trim()).filter(Boolean);
- preview(c.song).then(u=>{if(u){aud=new Audio(u);aud.volume=vol;aud.currentTime=0;aud.play().catch(()=>{})}else aud=null});
+ aud=null;$('ytw').classList.add('off');
+ if(c.yt){$('ytw').classList.remove('off');playYT(c.yt,c.yt_start)}
+ else if(c.audio_src){aud=new Audio('../'+c.audio_src);aud.volume=vol;aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=c.audio_start||0}catch(e){}},{once:true});aud.play().catch(()=>{})}
+ else preview(c.song).then(u=>{if(u){aud=new Audio(u);aud.volume=vol;aud.play().catch(()=>{})}});
  lines.forEach((t,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='ln'+(i%2?'':' glow');d.textContent=t;$('lines').appendChild(d)},500+i*1700));
- setTimeout(()=>{if(aud){let v=aud.volume;const f=setInterval(()=>{v-=.08;if(v<=0){clearInterval(f);aud.pause();aud.volume=vol}else aud.volume=v},40)}$('q').classList.add('on');$('gi').focus()},500+lines.length*1700+1200)}
+ setTimeout(()=>{fade();$('q').classList.add('on');$('gi').focus()},500+lines.length*1700+1200)}
 async function submit(skip){const c=st.q[st.i];$('go').disabled=true;const g=skip?'':$('gi').value;
  const {data}=await sb.rpc('lyric_check',{p_id:c.id,p_guess:g});const r=data&&data[0]||{score:0,answer:''};$('go').disabled=false;
  st.scores.push(r.score);$('q').classList.remove('on');$('ans').hidden=false;$('ans').innerHTML='<small>It was</small>'+String(r.answer).replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<div style="margin-top:8px;color:'+(r.score>=70?'var(--ok)':'var(--mut)')+'">+'+r.score+'</div>';
  if(r.score>=70)confetti();$('spts').textContent=st.scores.reduce((a,b)=>a+b,0);
- if(aud){try{aud.pause()}catch(e){}}
+ stopAudio();
  setTimeout(()=>{st.i++;if(st.i>=st.q.length)end();else round()},3200)}
 $('go').onclick=()=>submit(false);$('skip').onclick=()=>submit(true);
 function end(){const t=st.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()]={total:t,scores:st.scores};store.set(s);
