@@ -148,10 +148,10 @@ async function submit(skip){const c=st.q[st.i];$('go').disabled=true;const g=ski
  stopAudio();
  setTimeout(()=>{st.i++;if(st.i>=st.q.length)end();else round()},3200)}
 $('go').onclick=()=>submit(false);$('skip').onclick=()=>submit(true);
-function end(){const t=st.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()]={total:t,scores:st.scores};store.set(s);
+function end(){const t=st.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()]={total:t,scores:st.scores};store.set(s);if(window.yeXP)yeXP.award('lyrics',today(),t);
  $('etot').textContent=t;$('erows').innerHTML=st.q.map((c,i)=>`<div class="row"><span>${i+1}. ${c.song.replace(/</g,'&lt;')}</span><span>${st.scores[i]}</span></div>`).join('');show('v-end')}
 $('again').onclick=home;home();
 })();
 </script>
-<script src="../arcade.js"></script></body>
+<script src="../arcade.js"></script><script src="../xp.js"></script></body>
 </html>

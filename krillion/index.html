@@ -368,7 +368,7 @@ $('#next').onclick=()=>{if(G.i===6)return finish();G.i++;const v=$('#v-play');v.
 function rankFor(pts,max){const r=pts/max;return r>=.8?'Ye Scholar':r>=.62?'Archive Dweller':r>=.45?'Deep Cut Diver':r>=.3?'Yeezy Enthusiast':r>=.14?'Day-One Fan':'Casual Listener'}
 const tiersStr=rec=>rec.res.map(r=>r.tier||0).join('');
 function finish(){const rec={pts:G.pts,max:G.max,res:G.res,no:dayNo(G.k),daily:G.daily,key:G.k,late:G.daily&&G.k!==todayKey()||undefined,pack:G.pack?G.pack.id:undefined};
-  if(G.daily){S.days[G.k]=rec;S.played++;if(!rec.late)S.best=Math.max(S.best,G.pts);save(S);push('d:'+G.k,rec)}
+  if(G.daily){S.days[G.k]=rec;S.played++;if(!rec.late)S.best=Math.max(S.best,G.pts);save(S);push('d:'+G.k,rec);if(!rec.late&&window.yeXP)yeXP.award('krillion',G.k,0)}
   else if(G.pack){const b=S.packs[G.pack.id];if(!b||b.pts<rec.pts)S.packs[G.pack.id]={pts:rec.pts,max:rec.max,res:rec.res};S.played++;save(S);push('k:'+G.pack.id,rec)}
   showResult(rec)}
 function showResult(rec){LAST=rec;
@@ -425,5 +425,5 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);for(co
 addEventListener('pointermove',e=>{$('#mono').style.transform=`translate(${(e.clientX/innerWidth-.5)*-18}px,${(e.clientY/innerHeight-.5)*-12}px)`},{passive:true});
 home();
 </script>
-</body>
+<script src="../xp.js"></script></body>
 </html>

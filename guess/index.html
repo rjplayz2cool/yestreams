@@ -154,12 +154,12 @@ $('go').onclick=guess;$('gi').addEventListener('keydown',e=>{if(e.key==='Enter')
 $('rep').onclick=()=>{if(!st.done)snippet()};
 $('more').onclick=()=>{if(st.done||st.lvl>=LEN.length-1)return;st.lvl++;upd();snippet()};
 $('skip').onclick=()=>{if(!st.done)result(false)};
-function end(){const t=st.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()+st.m.id]={total:t,scores:st.scores};store.set(s);
+function end(){const t=st.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()+st.m.id]={total:t,scores:st.scores};store.set(s);if(window.yeXP)yeXP.award('snippet',today()+':'+st.m.id,t);
  $('ediff').textContent=st.m.n+' · '+today();$('etot').textContent=t;
  $('erows').innerHTML=st.songs.map((x,i)=>`<div class="row"><span>${i+1}. ${x.name}</span><span>${st.scores[i]}</span></div>`).join('');show('v-end')}
 $('again').onclick=home;
 window.__ye=()=>st;fetch('pool.json').then(r=>r.json()).then(j=>{pool=j;home()});
 })();
 </script>
-<script src="../arcade.js"></script></body>
+<script src="../arcade.js"></script><script src="../xp.js"></script></body>
 </html>

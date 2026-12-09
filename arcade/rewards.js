@@ -22,7 +22,7 @@ function progress(id,score,bottles=0,completed=false,end=false){const r=sessions
  info(r.game,'This run: '+estimate(r.game,score,bottles,completed)+' YZYMNY · saving…');
  if(end)flush();
 }
-async function flush(){restore();const uid=user();if(busy||!uid||typeof supa==='undefined'||!supa)return;busy=true;let credited=false;
+async function flush(){restore();const uid=user();if(busy||!uid||typeof supa==='undefined'||!supa)return;busy=true;let credited=false,xpGain=0;
  try{for(const r of [...sessions.values()]){if(r.uid!==uid||r.uid!==user())continue;
   if(!r.started){let result;try{result=await supa.rpc('arcade_reward_begin',{p_run:r.id,p_game:r.game})}catch{info(r.game,'Rewards pending · retrying when connected.');break}
    if(result.error){info(r.game,'Rewards pending · retrying when connected.');break}
@@ -31,10 +31,10 @@ async function flush(){restore();const uid=user();if(busy||!uid||typeof supa==='
   if(r.acked===r.version)continue;const version=r.version;let result;
   try{result=await supa.rpc('arcade_reward_claim',{p_run:r.id,p_score:r.score,p_bottles:r.bottles,p_completed:r.completed,p_end:r.end})}catch{info(r.game,'Rewards pending · retrying when connected.');break}
   if(result.error){if(/expired|not found/i.test(result.error.message||'')){sessions.delete(r.id);persist(uid,true);info(r.game,'Reward session ended. Start a new game to earn YZYMNY.');continue}info(r.game,'Rewards pending · retrying automatically.');break}
-  r.acked=version;r.paid=Number(result.data?.paid)||0;credited=credited||Number(result.data?.awarded)>0;
+  r.acked=version;r.paid=Number(result.data?.paid)||0;credited=credited||Number(result.data?.awarded)>0;xpGain+=Number(result.data?.xp)||0;
   if(user()===uid){const suffix=r.end?' earned this run.':' earned this run';info(r.game,r.paid+' YZYMNY'+suffix)}
   if(result.data?.closed&&r.version===version)sessions.delete(r.id);persist(uid,true);
- }}finally{busy=false;if(credited&&user()===uid&&typeof loadProfile==='function')await loadProfile()}
+ }}finally{busy=false;if(xpGain>0&&window.yeXP)window.yeXP.gained(xpGain);if(credited&&user()===uid&&typeof loadProfile==='function')await loadProfile()}
 }
 for(const game of Object.keys(rules)){const host=document.getElementById(game+'Game');if(!host)continue;const text=document.createElement('p');text.className='snakeNote';text.textContent=rules[game];host.append(text);const status=document.createElement('p');status.id='rewardStatus-'+game;status.className='snakeNote';status.setAttribute('role','status');status.textContent=user()?'Play to earn YZYMNY.':'Sign in to earn YZYMNY.';host.append(status)}
 window.yeArcadeRewards={begin,progress};window.addEventListener('pagehide',()=>{if(user())persist(user(),true)});

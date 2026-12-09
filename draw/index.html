@@ -195,12 +195,12 @@ function finish(){if(!state||!$('v-draw').classList.contains('on'))return;clearI
  $('rcap').textContent=sc>=85?'Basically a print':sc>=65?'Solid memory':sc>=40?'Rough, but there':'Back to the studio';
  $('next').textContent=state.i+1>=N?'Final score':'Next round'}
 $('next').onclick=()=>{state.i++;arcadeWipe(()=>{if(state.i>=N)end();else round()})};
-function end(){const tot=state.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()+state.d.id]={total:tot,scores:state.scores};store.set(s);
+function end(){const tot=state.scores.reduce((a,b)=>a+b,0),s=store.get();s[today()+state.d.id]={total:tot,scores:state.scores};store.set(s);if(window.yeXP)yeXP.award('redraw',today()+':'+state.d.id,tot);
  $('ediff').textContent=state.d.n+' · '+today();$('etot').textContent=tot;
  $('erows').innerHTML=state.list.map((c,i)=>`<div class="row"><span>${i+1}. ${c[0]}</span><span>${state.scores[i]}</span></div>`).join('');show('v-end')}
 $('again').onclick=home;
 fetch('covers.json').then(r=>r.json()).then(j=>{covers=j;home()});
 })();
 </script>
-<script src="../arcade.js"></script></body>
+<script src="../arcade.js"></script><script src="../xp.js"></script></body>
 </html>
