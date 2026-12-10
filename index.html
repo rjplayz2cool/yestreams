@@ -2443,7 +2443,7 @@ function sfSets(){const songs=(DB.songs||[]).filter(x=>x.kind==='song'&&x.stream
   return {features:songs.filter(x=>x.feature),singles:songs.filter(x=>!x.feature&&!on.has(x.spotify))}}
 const sfData=()=>SF||(SF=sfSets());
 const PR={sort:'streams',list:null};
-function loadProd(){return window.PRODUCED?Promise.resolve():new Promise(r=>{const x=document.createElement('script');x.src='data/produced.js?v='+(window.__PV||'1796784875');x.onload=r;x.onerror=r;document.head.appendChild(x)})}
+function loadProd(){return window.PRODUCED?Promise.resolve():new Promise(r=>{const x=document.createElement('script');x.src='data/produced.js?v='+(window.__PV||'1796872765');x.onload=r;x.onerror=r;document.head.appendChild(x)})}
 function renderProduced(){
   const q=sfQ,box=$('sfList');
   loadProd().then(()=>{
@@ -3123,7 +3123,7 @@ const CALENDAR_ANNUAL_EVENTS=[
 const CALENDAR_DATED_EVENTS=[{year:2026,month:10,day:24,title:'Ye Live In Jakarta'},{year:2026,month:10,day:31,title:'Ye Live In Houston'},{year:2026,month:11,day:7,title:'Ye Live In Dallas'},{year:2026,month:11,day:21,title:'Ye Live In Phoenix'},{year:2027,month:1,day:2,title:'Ye Live In Abu Dhabi'},{year:2027,month:3,day:19,title:'Ye Live In Mexico City'}];window.CAL_DATA={annual:CALENDAR_ANNUAL_EVENTS,dated:CALENDAR_DATED_EVENTS};
 window.__PRODCAL=window.__PRODCAL||[];
 (function(){const go=()=>{const P=window.PRODUCED||[];window.__PRODCAL=P.map(r=>({n:r[0],a:r[1],id:r[3],cv:r[4]?'https://i.scdn.co/image/'+r[4].replace('ab67616d00004851','ab67616d00001e02'):'',s:r[5]||0,d:r[6]||0,rel:r[7]||''}));try{if(document.getElementById('pg-calendar')&&!document.getElementById('pg-calendar').hidden&&window.renderMilestoneCalendar)renderMilestoneCalendar()}catch(e){}};
- if(window.PRODUCED)return go();const x=document.createElement('script');x.src='data/produced.js?v='+(window.__PV||'1796784875');x.onload=go;document.head.appendChild(x)})();
+ if(window.PRODUCED)return go();const x=document.createElement('script');x.src='data/produced.js?v='+(window.__PV||'1796872765');x.onload=go;document.head.appendChild(x)})();
 function _addFixedEvents(out,year){for(const e of CALENDAR_ANNUAL_EVENTS){let key=`${year}-${String(e.month).padStart(2,'0')}-${String(e.day).padStart(2,'0')}`,subtitle='Calendar event';if(e.releaseYear){let n=year-e.releaseYear;subtitle=n<0?`Releases in ${e.releaseYear}`:n===0?(e.event?`${e.releaseYear} event`:'Release Day'):`${n} Year Anniversary`}else if(e.birthday){let age=year-e.birthYear;subtitle=e.deceased?`Born ${e.birthYear} · Would be ${age}`:`${ordinalSuffix(age)} Birthday · Born ${e.birthYear}`}(out[key]||(out[key]=[])).push({title:e.title,cover:e.cover||'',fixed:true,subtitle,ry:e.releaseYear||null,by:e.birthYear||null,bd:!!e.birthday,ev:!!e.event,yr:year})}for(const e of CALENDAR_DATED_EVENTS){if(e.year!==year)continue;let key=`${e.year}-${String(e.month).padStart(2,'0')}-${String(e.day).padStart(2,'0')}`;(out[key]||(out[key]=[])).push({title:e.title,cover:e.cover||'',fixed:true,subtitle:'2026 event',ry:e.year,ev:true,yr:e.year})}}
 function addProducedAnnivs(out,year){for(const p of window.__PRODCAL){const m=String(p.rel).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)continue;const ry=+m[1],n=year-ry;if(n<0)continue;(out[`${year}-${m[2]}-${m[3]}`]||(out[`${year}-${m[2]}-${m[3]}`]=[])).push({title:p.n+' ('+p.a.split(' · ')[0]+')',cover:p.cv,fixed:true,subtitle:(n===0?'Release Day':n+' Year Anniversary')+' · Produced',prod:true,ry,by:null,bd:false,ev:false,yr:year})}
 }
