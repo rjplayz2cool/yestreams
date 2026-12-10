@@ -10,22 +10,24 @@ const RC={Common:'#8d8d98',Uncommon:'#2fb36d',Rare:'#2f55d4',Epic:'#a855f7',Lege
 let cli=null,own=null,last=null,showing=false,queue=[];
 
 const css=document.createElement('style');css.textContent=`
-.xpCard{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;border:1px solid #ffffff22;background:linear-gradient(135deg,#8b5cf622,#b6ff3912);margin:16px 0;color:#fff;position:relative;overflow:hidden}
-.xpCard:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff14 50%,transparent 70%);transform:translateX(-120%);animation:xpShine 5s ease-in-out infinite}
-@keyframes xpShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-.xpLv{flex:0 0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--xpc,#b6ff39) calc(var(--xpp,0)*1%),#ffffff1f 0);position:relative;transition:--xpp .8s}
-.xpLv:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#0d0c12}
-.xpLv b{position:relative;z-index:1;font:900 22px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:-.04em}
-.xpLv small{position:absolute;z-index:1;bottom:11px;font:700 8px 'JetBrains Mono',monospace;letter-spacing:.14em;opacity:.6}
-.xpMid{flex:1;min-width:0}
-.xpRow{display:flex;justify-content:space-between;gap:10px;font:700 13px 'Hanken Grotesk',system-ui,sans-serif}
-.xpRow span{color:#b9b4c6;font-weight:600}
-.xpBar{height:10px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin:8px 0 7px}
-.xpBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#b6ff39);transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px #b6ff3977}
-.xpNext{font:600 12px 'Hanken Grotesk',system-ui,sans-serif;color:#a8a3b3}
+.xpCard{display:inline-flex;align-items:center;gap:9px;padding:4px 14px 4px 4px;border-radius:99px;border:1px solid #ffffff2a;background:#0d0c12dd;backdrop-filter:blur(8px);margin:6px 0 10px;color:#fff;position:relative;cursor:pointer;z-index:5;max-width:100%;box-shadow:0 6px 22px #0006;transition:border-color .2s,transform .2s;font-family:'Hanken Grotesk',system-ui,sans-serif}
+.xpCard:hover{border-color:#b6ff3988;transform:translateY(-1px)}
+.xpCard.corner{position:absolute;top:8px;right:20px;margin:0}
+.xpWrapR{display:flex;justify-content:flex-end}
+.xpLv{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#b6ff39 calc(var(--xpp,0)*1%),#ffffff24 0);position:relative}
+.xpLv:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0d0c12}
+.xpLv b{position:relative;z-index:1;font:900 14px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:-.04em}
+.xpLv small{display:none}
+.xpMid{min-width:92px}
+.xpRow{display:flex;justify-content:space-between;gap:10px;font:800 11px 'Hanken Grotesk',system-ui,sans-serif;line-height:1}
+.xpRow span{color:#a8a3b3;font-weight:600}
+.xpBar{height:5px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:5px 0 0}
+.xpBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#b6ff39);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.xpNext{position:absolute;right:0;top:calc(100% + 8px);width:230px;padding:11px 14px;border-radius:14px;background:#0d0c12f4;border:1px solid #ffffff2a;font:600 12px/1.45 'Hanken Grotesk',system-ui,sans-serif;color:#a8a3b3;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 14px 40px #000a}
 .xpNext b{color:#fff}
-.xpCard.pulse .xpBar i{animation:xpPulse .9s}
-@keyframes xpPulse{0%,100%{filter:none}40%{filter:brightness(1.8)}}
+.xpCard:hover .xpNext,.xpCard.open .xpNext{opacity:1;transform:none}
+.xpCard.pulse{animation:xpPulse .9s}
+@keyframes xpPulse{0%,100%{box-shadow:0 6px 22px #0006}40%{box-shadow:0 0 0 3px #b6ff3999,0 0 26px #b6ff3966}}
 .xpMini{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:99px;border:1px solid #ffffff2a;background:#ffffff10;font:800 12px 'Hanken Grotesk',system-ui,sans-serif;color:#fff;cursor:pointer}
 .xpMini i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#b6ff39);color:#000;font-style:normal;font-weight:900;font-size:11px}
 .xpToast{position:fixed;right:18px;top:78px;z-index:99998;padding:12px 18px;border-radius:16px;background:#0d0c12ee;border:1px solid #b6ff3977;color:#fff;font:800 15px 'Hanken Grotesk',system-ui,sans-serif;box-shadow:0 14px 40px #000a,0 0 30px #b6ff3933;transform:translateX(130%);transition:transform .45s cubic-bezier(.2,1.2,.3,1);display:flex;gap:10px;align-items:center;pointer-events:none}
@@ -50,7 +52,7 @@ const css=document.createElement('style');css.textContent=`
 .xpBtn{margin-top:18px;width:100%;border:0;border-radius:16px;padding:15px;font:900 16px 'Hanken Grotesk',system-ui,sans-serif;color:#000;background:linear-gradient(135deg,#8b5cf6,#b6ff39);cursor:pointer;transition:transform .2s}
 .xpBtn:hover{transform:translateY(-2px)}
 .xpCv{position:fixed;inset:0;pointer-events:none;z-index:100000}
-@media(prefers-reduced-motion:reduce){.xpCard:before{animation:none}.xpBar i,.xpBox,.xpToast{transition:none}.xpR{animation:none;opacity:1;transform:none}.xpBig.pop{animation:none}}
+@media(prefers-reduced-motion:reduce){.xpCard.pulse{animation:none}.xpBar i,.xpBox,.xpToast{transition:none}.xpR{animation:none;opacity:1;transform:none}.xpBig.pop{animation:none}}
 `;
 document.head.appendChild(css);
 
@@ -88,18 +90,19 @@ function confetti(){
 const cards=new Set();
 function paintCard(el,s,animate){
  if(!el.firstChild){
-  el.className=(el.className+' xpCard').trim();
-  el.innerHTML='<div class="xpLv"><b>1</b><small>LVL</small></div><div class="xpMid"><div class="xpRow"><b class="xpT">Level 1</b><span class="xpN">0 / 100 XP</span></div><div class="xpBar"><i></i></div><div class="xpNext"></div></div>';
+  el.className=(el.className+' xpCard'+(el.dataset.xpPos==='corner'?' corner':'')).trim();
+  el.innerHTML='<div class="xpLv"><b>1</b></div><div class="xpMid"><div class="xpRow"><b class="xpT">Lv 1</b><span class="xpN">0/100</span></div><div class="xpBar"><i></i></div></div><div class="xpNext"></div>';
+  el.addEventListener('click',()=>el.classList.toggle('open'));
  }
  const pct=Math.max(0,Math.min(100,s.into/s.need*100));
  const lv=el.querySelector('.xpLv');lv.querySelector('b').textContent=s.level;lv.style.setProperty('--xpp',pct);
- el.querySelector('.xpT').textContent='Level '+s.level;el.querySelector('.xpN').textContent=num(s.into)+' / '+num(s.need)+' XP';
+ el.querySelector('.xpT').textContent='Lv '+s.level;el.querySelector('.xpN').textContent=num(s.into)+'/'+num(s.need);
  const bar=el.querySelector('.xpBar i');requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=pct+'%'}));
  const n=s.next||{},bits=['<b>'+num(n.yzymny)+' YZYMNY</b>'];if(n.pack)bits.push('<b>'+n.pack+' Pack</b>');if(n.fantasy)bits.push('<b>Fantasy Pack</b>');if(n.song)bits.push('<b>'+n.song+' song</b>');
- el.querySelector('.xpNext').innerHTML=s.level>=100?'Max level reached':'Level '+(s.level+1)+' rewards: '+bits.join(' · ');
+ el.querySelector('.xpNext').innerHTML=s.level>=100?'Max level reached':'<b>Level '+(s.level+1)+'</b> rewards: '+bits.join(' · ')+'<br>'+num(s.need-s.into)+' XP to go';
  if(animate){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}
 }
-function mount(el){if(!el)return;cards.add(el);if(last)paintCard(el,last,false);else refresh(true)}
+function mount(el){if(!el)return;if(el.dataset.xpPos==='corner'){const p=el.parentElement;if(p&&getComputedStyle(p).position==='static')p.style.position='relative';}cards.add(el);if(last)paintCard(el,last,false);else refresh(true)}
 function paintAll(s,animate){last=s;cards.forEach(el=>{if(el.isConnected)paintCard(el,s,animate);else cards.delete(el)});
  document.querySelectorAll('[data-xp-lv]').forEach(e=>{e.textContent='Lv '+s.level})}
 
