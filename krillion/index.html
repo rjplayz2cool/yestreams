@@ -249,7 +249,7 @@ let SONGS=[],CUR=[],UNIVERSE=new Set(),READY=false;
 const cleanTitle=t=>t.replace(/^[^\p{L}\p{N}"'(\[]+/u,'').replace(/\s*\[V\d+[^\]]*\]\s*/gi,' ').replace(/\s+/g,' ').trim();
 const cleanEra=e=>e.replace(/\s*\[V\d+\]\s*/gi,' ').replace(/\s+/g,' ').trim();
 fetch('songs.json').then(r=>r.json()).then(d=>{
-  SONGS=d.s.map(x=>({t:cleanTitle(x[0]),era:cleanEra(x[1]),tab:x[2],q:x[3],pr:x[4],ft:x[5],ly:x[6],fy:x[7],st:x[8],k:keysOf(cleanTitle(x[0]))}));CUR=d.c;
+  SONGS=d.s.map(x=>({t:cleanTitle(x[0]),era:cleanEra(x[1]),tab:x[2],q:x[3],pr:x[4],ft:x[5].filter(f=>!x[4].includes(f)),ly:x[6],fy:x[7],st:x[8],k:keysOf(cleanTitle(x[0]))}));CUR=d.c;
   SONGS.forEach(s=>s.k.forEach(k=>UNIVERSE.add(k)));SONGS.forEach(s=>{s.junk=JUNK.test(s.t)||!s.k.length});CUR.forEach(c=>keysOf(c[0]).forEach(k=>UNIVERSE.add(k)));
   const rel=SONGS.filter(s=>s.tab===1&&s.st>0).sort((a,b)=>b.st-a.st);rel.forEach((s,i)=>s.rank=i/rel.length);
   buildGlobal();READY=true;$('#playDaily').disabled=false;$('#playPractice').disabled=false;home()}).catch(()=>{$('#dailyLbl').textContent='Could not load questions'});
@@ -273,8 +273,6 @@ const TPL={
    return{q:`Name a <em>released</em> song Ye worked on from the “${e}” era.`,chips:['Released','Fewer streams pays more'],valid:l}},
  feat(r){const m=pool('feat',()=>[...group(SONGS,s=>s.ft.filter(x=>!SKIP.test(x))).entries()].filter(([e,l])=>uniq(l)>=14&&e.length>2));const[e,l]=pickW(m,r);
    return{q:`Name a song featuring <em>${e}</em>.`,chips:['Released or unreleased','Any version'],valid:l}},
- prod(r){const m=pool('prod',()=>[...group(SONGS,s=>s.pr.filter(x=>!SKIP.test(x))).entries()].filter(([e,l])=>uniq(l)>=14&&e.length>2));const[e,l]=pickW(m,r);
-   return{q:`Name a song produced by <em>${e}</em>.`,chips:['Released or unreleased','Any version'],valid:l}},
  leak(r){const m=pool('leak',()=>[...group(SONGS.filter(s=>s.tab!==1&&s.ly>=2008),s=>[s.ly]).entries()].filter(([y,l])=>uniq(l)>=25));const[y,l]=pickW(m,r);
    return{q:`Name a song that leaked in <em>${y}</em>.`,chips:['Leaked','Per the Ye Tracker'],valid:l}},
  unreleased(r){const m=pool('unEra',()=>[...group(SONGS.filter(s=>s.tab===0&&s.q!==3),s=>[s.era]).entries()].filter(([e,l])=>uniq(l)>=30&&!BAD_ERA.test(e)));const[e,l]=pickW(m,r);
@@ -289,7 +287,7 @@ const TPL={
    const hi=Math.max(...l.map(x=>x.st));l.forEach(x=>x.fixed=Math.round(15+(1-(x.st-th)/(hi-th))*45));
    return{q:`Name a Ye song with over <em>${th>=1e9?'1 billion':th/1e6+' million'}</em> Spotify streams.`,chips:['Released','Closer to the line pays more'],valid:l}}
 };
-const ORDER=['streams','released','feat','prod','leak','unreleased','list'];
+const ORDER=['streams','released','feat','leak','unreleased','list','letter'];
 function buildSet(seed,list){const r=rng(seed);const names=list||(seed.startsWith('p-')?shuffle(ORDER,r):ORDER);const seen=new Set();
   return names.map(n=>{let q=TPL[n](r);for(let t=0;t<12&&seen.has(q.q);t++)q=TPL[n](r);seen.add(q.q);const ent=new Map();
     q.valid.forEach(s=>{const p=points(s);s.k.forEach(k=>{if(!ent.has(k)||ent.get(k).p<p)ent.set(k,{s,p})})});
@@ -301,7 +299,6 @@ function match(q,text){const t=norm(text);if(t.length<2)return null;if(q.ent.has
   return best?{...best.v,exact:false}:null}
 const PACKS=[
  {id:'mixed',n:'Mixed Bag',d:'A little of everything, shuffled.',c:'#ff3b30',t:null},
- {id:'producers',n:'Behind the Boards',d:'Seven producer credits. Know who made what.',c:'#4aa3ff',t:Array(7).fill('prod')},
  {id:'features',n:'Guest List',d:'Name songs by artist features.',c:'#b36bff',t:Array(7).fill('feat')},
  {id:'vault',n:'The Vault',d:'Unreleased eras and leak years only.',c:'#ff4538',t:['unreleased','leak','unreleased','leak','unreleased','list','unreleased']},
  {id:'eras',n:'Era Check',d:'Pick songs from specific eras, out and unreleased.',c:'#3ddc97',t:['released','unreleased','released','unreleased','released','unreleased','released']},
