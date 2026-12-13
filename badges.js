@@ -64,12 +64,13 @@ add('og','Social','OG Member','Be on YE Streams for 90+ days.','gold','shield','
 add('founder','Social','Founding Member','Joined during the first year of YE Streams.','mythic','flag','',0);
 add('bal_100k','Wealth','100K YZYMNY','Hold 100,000 YZYMNY.','silver','coin','100K',s=>[s.balance,1e5]);
 add('bal_1m','Wealth','Millionaire','Hold 1,000,000 YZYMNY.','mythic','coin','1M',s=>[s.balance,1e6]);
+const COV={'3WFTGIO6E3Xh4paEOBY9OU':'808s.jpg','5poA9SAx0Xiz1cf17fWBLS':'bully.jpg','3hwveWhYFxGDLy6K6xlwFh':'bully-deluxe.jpg','cruel-summer':'cruel-summer.jpg','5CnpZV3q5BcESefcB3WJmz':'donda.jpg','2Wiyo7LzdeBCsVZiRA6vVZ':'donda-deluxe.jpg','1ZkGNUz1un0b3Z7EsJl3ci':'donda-2.jpg','4SZko61aMnmgvNhfhgTuD3':'graduation.jpg','0FgZKfoU2Br5sHOfvZKTI9':'jesus-is-king.jpg','0Ds6i3h0F9RcYIKAD5Olum':'late-registration.jpg','20r762YmB5HeofjMCiPMLv':'mbdtf.jpg','4Uv86qWpGTxf7fU7lG5X6F':'college-dropout.jpg','7gsWAHLeT0w7es6FofOXk1':'tlop.jpg','special-unreleased-ebk':'unreleased-yeezus-2.jpg','30zwjSQEodaUXCn11nmiVF':'vultures-1.png','2LaSVrn1EJc9ouFyp69g4e':'vultures-2.jpg','0OcMap99vLEeGkBCfCwRwS':'watch-the-throne.jpg','1YwzJz7CrV9fd9Qeb6oo1d':'watch-the-throne.jpg','2Ek1q2haOnxVqhvVKqMvJe':'ye.jpg','7D2NdGvBHIavgLhmcwhluK':'yeezus.jpg'};
 const ORDER=['Collections','Songs','Rarity','Games','Levels','Daily Roll','Trading','Social','Wealth'];
 
 function build(st){
   st=st||{};const earned=st.earned||{},stats=st.stats||{},out=[];
   (st.albums||[]).forEach(a=>{const id='alb:'+a.key,at=earned[id];
-    out.push({id,group:'Collections',name:a.title+' Collection Completed',short:a.title,desc:'Own every track on '+a.title+(at?'.':'. Then claim it in Daily Roll > Collections.'),tier:'gold',album:true,cover:a.cover||'',earned:!!at,at,prog:[Number(a.have)||0,Number(a.total)||0]})});
+    out.push({id,group:'Collections',name:a.title+' Collection Completed',short:a.title,desc:'Own every track on '+a.title+(at?'.':'. Then claim it in Daily Roll > Collections.'),tier:'gold',album:true,cover:COV[a.key]?'covers/'+COV[a.key]:(a.cover||''),earned:!!at,at,prog:[Number(a.have)||0,Number(a.total)||0]})});
   D.forEach(d=>{const at=earned[d.id];out.push({...d,earned:!!at,at,prog:typeof d.prog==='function'?d.prog(stats).map(Number):null})});
   return out}
 const fmtN=n=>Number(n).toLocaleString();
