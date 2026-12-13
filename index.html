@@ -489,6 +489,29 @@ header{position:relative;z-index:auto}
 .pfBlock .pfTog{display:flex;flex-direction:row;justify-content:flex-start;gap:12px;align-items:center;padding:9px 0;cursor:pointer;font:500 14px 'Hanken Grotesk',inherit;letter-spacing:0;text-align:left;width:100%;margin:0}.pfBlock .pfTog input{flex:none;width:18px;height:18px;margin:0;padding:0;accent-color:var(--pa)}.pfBlock .pfTog span{flex:1;min-width:0;text-align:left}
 .pfSave{position:sticky;bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:#000d;backdrop-filter:blur(12px);border:1px solid #ffffff1f;margin-top:12px}
 @media(max-width:760px){.pfAbout,.pfHead{padding-left:16px;padding-right:16px}}
+
+/* profile rework */
+#pg-profile .sfhero{height:64px;min-height:0}#pg-profile #pfTitle{display:none}
+.pfWrap{max-width:960px}
+.pfCard{border-radius:26px;background:linear-gradient(180deg,#14141bcc,#0b0b10e6);border:1px solid #ffffff1a;box-shadow:0 24px 60px -30px #000}
+.pfBanner{height:clamp(120px,19vw,210px)}.pfBanner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0b0b10 100%);pointer-events:none}
+.pfHead{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:18px;padding:0 26px 18px;margin-top:-52px}
+.pfAv{width:116px;height:116px;margin-top:0;border:4px solid #0b0b10;box-shadow:0 0 0 3px var(--pa),0 10px 30px -8px #000}
+.pfWho{padding-top:56px;min-width:0}
+.pfNameRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pfName{font:900 clamp(30px,5vw,44px)/1 'Big Shoulders Display';letter-spacing:.015em;text-transform:uppercase}
+.pfMeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px;opacity:.9}.pfMeta>*{opacity:.75}.pfMeta .lvlPill{opacity:1;padding:3px 11px;border-radius:999px;background:var(--pa);color:#000;font:800 12px 'Hanken Grotesk';letter-spacing:.06em}
+.pfHead .acctGo{align-self:start;margin-top:60px}
+.pfAbout{padding:0 26px 22px}
+.pfStrip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#ffffff14;border-top:1px solid #ffffff14}
+.pfStrip div{background:#0d0d12;padding:14px 10px;text-align:center}.pfStrip b{display:block;font:900 24px 'Big Shoulders Display';letter-spacing:.02em}.pfStrip span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+.pfTabs{gap:2px;border-bottom:1px solid #ffffff1a;margin:6px 0 18px;padding:0 2px}
+.pfTab{background:none!important;border-radius:0;padding:12px 18px;color:#ffffff8c;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;letter-spacing:.02em}
+.pfTab:hover{color:#fff}.pfTab.on{color:#fff;border-bottom-color:var(--pa)}
+.pfBlock{border-radius:18px;background:#ffffff08;border:1px solid #ffffff12}
+@media(max-width:640px){.pfHead{grid-template-columns:auto 1fr;padding:0 16px 14px;gap:12px;margin-top:-40px}.pfAv{width:84px;height:84px}.pfWho{padding-top:42px}.pfHead .acctGo{display:none}.pfStrip{grid-template-columns:repeat(3,1fr)}.pfStrip div:nth-child(n+4){display:none}.pfAbout{padding:0 16px 18px}}
+.pfBdgBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pfBdgBar h3{margin:0}
+.pfRecent{display:flex;gap:10px;flex-wrap:wrap}
 .pfSec{border-radius:16px;background:#0009;border:1px solid #ffffff1f;margin:10px 0;overflow:hidden}
 .pfSec summary{cursor:pointer;list-style:none;padding:16px 20px;font:800 17px 'Hanken Grotesk',inherit;display:flex;justify-content:space-between;align-items:center}
 .pfSec summary::-webkit-details-marker{display:none}.pfSec summary::after{content:'';width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;rotate:45deg;transition:rotate .25s;margin:-4px 4px 0 0}
@@ -2523,7 +2546,7 @@ window.yeArcadeRewards={begin(g){const id='demo-'+Math.random().toString(36).sli
  progress(id,sc,b,c,end){const g=runs.get(id);if(!g)return;note(g,'This run: '+est(g,Math.floor(sc||0),b||0,!!c)+' YZYMNY (demo, not paid)');if(end)runs.delete(id)}};
 for(const g of Object.keys(RULES)){const h=document.getElementById(g+'Game');if(!h)continue;const t=document.createElement('p');t.className='snakeNote';t.textContent=RULES[g];h.append(t);const p=document.createElement('p');p.id='rewardStatus-'+g;p.className='snakeNote';p.setAttribute('role','status');p.textContent='Play to see what you would earn. Demo rewards are not paid.';h.append(p)}
 })();
-</script><script>if(window.__YE_LIVE)document.write('<script src="xp.js?v=1"><\/script><script src="arcade/rewards.js?v=2"><\/script>')</script><script>if(window.__YE_LIVE){(() => {
+</script><script src="badges.js?v=1"></script><script>if(window.__YE_LIVE)document.write('<script src="xp.js?v=1"><\/script><script src="arcade/rewards.js?v=2"><\/script>')</script><script>if(window.__YE_LIVE){(() => {
 const games=['snake','clicker','runner','pacman'],labels={snake:'Ye Snake',clicker:'Ye Clicker · Beats',runner:'Ye Runner',pacman:'Ye Pac-Man'};
 let uid=null,epoch=0,ready=false,rows={},pending={},busy=false,loading=false;
 const adapters={},$=id=>document.getElementById(id);
@@ -2840,14 +2863,49 @@ const PF_SHAPES=[['circle','Circle'],['rounded','Rounded'],['square','Square']],
 const pfAcc=c=>/^#[0-9a-f]{6}$/i.test(c&&c.accent||'')?c.accent:'#ffffff';
 const pfAlbums=()=>{try{return (window.ALBUMS_META||[]).map(a=>({id:a.id,name:a.name,cover:a.cover||''}))}catch(e){return[]}};
 function pfBadges(u,c){const out=[],days=(Date.now()-u.created.getTime())/864e5;out.push('Joined '+u.created.getFullYear());if(days>=90)out.push('OG member');if(u.lastfm)out.push('Last.fm linked');if(u.avatar&&c.bio)out.push('Profile complete');if(c.favAlbum||c.favEra)out.push('Has a favorite');return out}
-function pfHero(u,c,own){
-  const shape=c.shape||'circle',av=u.avatar?`<img class="pfAv ${shape}" src="${esc(u.avatar)}" alt="">`:`<div class="pfAv ${shape} ph">${esc((u.username||'?')[0])}</div>`;
+function pfHero(u,c,own,x){
+  x=x||{};const shape=c.shape||'circle',av=u.avatar?`<img class="pfAv ${shape}" src="${esc(u.avatar)}" alt="">`:`<div class="pfAv ${shape} ph">${esc((u.username||'?')[0])}</div>`;
   const chips=[c.favEra?['Era',c.favEra]:null,c.favAlbum?['Album',c.favAlbum]:null,c.favSong?['Song',c.favSong]:null].filter(Boolean);
   return `<div class="pfCard"><div class="pfBanner" id="pfBanner">${bannerHTML(u.banner)}</div>
-   <div class="pfHead">${av}<div class="pfWho"><b class="pfName">${esc(u.username)}</b><small>@${esc(u.username)} · Joined ${when(u.created)}${own&&!LIVE?' · preview account':''}</small>
+   <div class="pfHead">${av}<div class="pfWho"><div class="pfNameRow"><b class="pfName">${esc(u.username)}</b><span class="bdgFeat" id="pfFeat" aria-label="Featured badges"></span></div>
+   <div class="pfMeta"><span>@${esc(u.username)}</span><span>·</span><span class="lvlPill" id="pfLvl" hidden></span><span>Joined ${when(u.created)}${own&&!LIVE?' · preview account':''}</span></div>
    ${c.status?`<span class="pfStatus">${esc(c.status)}</span>`:''}</div>
    ${own?'<button class="acctGo ghost" id="pfOut" type="button">Sign out</button>':''}</div>
-   ${c.bio||chips.length||c.link?`<div class="pfAbout">${c.bio?`<p class="pfBio">${esc(c.bio)}</p>`:''}${chips.length?`<div class="pfChips">${chips.map(x=>`<span><i>${x[0]}</i>${esc(x[1])}</span>`).join('')}</div>`:''}${c.link?`<a class="pfLink" href="${esc(c.link)}" target="_blank" rel="noopener noreferrer nofollow">${esc(c.link.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))} ↗</a>`:''}</div>`:''}</div>`}
+   ${c.bio||chips.length||c.link?`<div class="pfAbout">${c.bio?`<p class="pfBio">${esc(c.bio)}</p>`:''}${chips.length?`<div class="pfChips">${chips.map(x=>`<span><i>${x[0]}</i>${esc(x[1])}</span>`).join('')}</div>`:''}${c.link?`<a class="pfLink" href="${esc(c.link)}" target="_blank" rel="noopener noreferrer nofollow">${esc(c.link.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))} ↗</a>`:''}</div>`:''}
+   <div class="pfStrip" id="pfStrip"><div><b>–</b><span>Level</span></div><div><b>–</b><span>Songs</span></div><div><b>–</b><span>Collections</span></div><div><b>–</b><span>YZYMNY</span></div><div><b>–</b><span>Badges</span></div></div></div>`}
+/* badges state + painters */
+const BD={list:[],by:{},feat:[],st:null,own:false};
+function bdSet(st,own){BD.st=st;BD.own=own;BD.list=window.YeBadges?YeBadges.build(st):[];BD.by={};BD.list.forEach(b=>BD.by[b.id]=b);BD.feat=((st&&st.featured)||[]).filter(id=>BD.by[id]&&BD.by[id].earned).slice(0,5)}
+function bdPaintHero(){
+  const f=$('pfFeat');if(f&&window.YeBadges){f.innerHTML=BD.feat.map(id=>YeBadges.html(BD.by[id],{cls:'md'})).join('');YeBadges.bind($('pfRoot'),id=>BD.by[id])}
+  const s=(BD.st&&BD.st.stats)||{},st=$('pfStrip'),lv=$('pfLvl');if(lv&&s.level){lv.hidden=false;lv.textContent='LVL '+s.level}
+  if(st){const earned=BD.list.filter(b=>b.earned).length,v=[s.level,s.songs,s.albums,s.balance,earned].map(n=>n==null?'–':Number(n).toLocaleString());st.querySelectorAll('b').forEach((b,i)=>b.textContent=v[i])}}
+function bdPaintTab(){
+  const box=$('pfBdg');if(!box)return;if(!window.YeBadges||!BD.st){box.innerHTML='<p class="pfHint">'+(LIVE?'Loading badges…':'Badges unlock on a real account. Sign in to start earning them.')+'</p>';return}
+  const earned=BD.list.filter(b=>b.earned).length,slots=[0,1,2,3,4].map(i=>{const id=BD.feat[i];return id?`<div class="bdgSlot full">${YeBadges.html(BD.by[id],{cls:'lg'})}<button class="rm" type="button" data-bdrm="${esc(id)}" aria-label="Remove from featured">×</button></div>`:`<div class="bdgSlot">${i+1}</div>`}).join('');
+  const groups=YeBadges.order.map(g=>{const l=BD.list.filter(b=>b.group===g);if(!l.length)return'';const e=l.filter(b=>b.earned).length;
+    return `<div class="bdgGrp"><h4>${g}</h4><span>${e} / ${l.length}</span></div><div class="bdgGrid">${l.sort((a,b)=>b.earned-a.earned).map(b=>YeBadges.html(b,{cls:'lg',sel:BD.feat.includes(b.id)})).join('')}</div>`}).join('');
+  box.innerHTML=`<div class="pfBlock"><div class="pfBdgBar"><h3>Your featured badges</h3><span class="pfHint" id="bdM">${BD.own?'Click an earned badge below to feature it. Up to 5.':''}</span></div><div class="bdgSlots">${slots}</div></div>
+  <div class="pfBlock"><div class="pfBdgBar"><h3>All badges</h3><span class="pfHint">${earned} of ${BD.list.length} earned</span></div>${groups}</div>`;
+  YeBadges.bind(box,id=>BD.by[id]);
+  box.querySelectorAll('[data-bdrm]').forEach(b=>b.onclick=e=>{e.stopPropagation();bdPin(b.dataset.bdrm)});
+  if(BD.own)box.querySelectorAll('.bdgGrid [data-bdg]').forEach(b=>b.addEventListener('click',()=>bdPin(b.dataset.bdg,true)))}
+let bdBusy=0;
+async function bdPin(id,fromGrid){
+  const b=BD.by[id];if(!b||!BD.own||bdBusy)return;const m=$('bdM');
+  if(!b.earned){return}
+  let next=BD.feat.includes(id)?BD.feat.filter(x=>x!==id):BD.feat.concat(id);
+  if(next.length>5){if(m)m.textContent='You can feature 5 badges. Remove one first.';return}
+  const prev=BD.feat;BD.feat=next;bdPaintHero();bdPaintTab();bdBusy=1;
+  try{if(LIVE){const r=await YeBadges.setFeatured(sb,next);BD.feat=r.filter(x=>BD.by[x]);}if(BD.st)BD.st.featured=BD.feat;bdPaintHero();bdPaintTab();const m2=$('bdM');if(m2)m2.textContent='Saved.'}
+  catch(x){BD.feat=prev;bdPaintHero();bdPaintTab();const m2=$('bdM');if(m2)m2.textContent=x.message||'Could not save.'}
+  bdBusy=0}
+async function bdLoad(uid,own){
+  if(!window.YeBadges||!LIVE){bdSet(null,own);bdPaintTab();return}
+  try{const st=await YeBadges.fetchStatus(sb,uid);bdSet(st,own)}catch(x){bdSet(null,own);const b=$('pfBdg');if(b)b.innerHTML='<p class="pfHint">'+esc(x.message||'Badges are unavailable right now.')+'</p>';return}
+  bdPaintHero();bdPaintTab();bdPaintRecent()}
+function bdPaintRecent(){const r=$('pfRecent');if(!r)return;const l=BD.list.filter(b=>b.earned&&b.at).sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,8);
+  r.innerHTML=l.length?`<div class="pfRecent">${l.map(b=>YeBadges.html(b,{cls:'lg'})).join('')}</div>`:'<p class="pfHint">No badges yet. Own songs, open packs and play games to earn them.</p>';if(l.length)YeBadges.bind($('pfRoot'),id=>BD.by[id])}
 const pfApply=(root,c)=>{root.style.setProperty('--pa',pfAcc(c));root.dataset.theme=c.theme||'dark'};
 async function saveCustom(patch){
   const next={...(me.custom||{}),...patch};Object.keys(next).forEach(k=>{if(next[k]===''||next[k]==null)delete next[k]});
@@ -2864,13 +2922,15 @@ function paintProfile(){
   pfApply(root,c);root._lb=0;
   const badges=pfBadges(me,c),alb=AL.find(a=>a.name===c.favAlbum);
   root.innerHTML=`<div id="pfHeroBox">${pfHero(me,c,true)}</div>
-  <div class="pfTabs" role="tablist">${[['overview','Overview'],['customize','Customize'],['stats','Stats'],['friends','Friends'],['account','Account']].map(t=>`<button type="button" role="tab" class="pfTab" data-pftab="${t[0]}" aria-selected="false">${t[1]}<span class="frBadge" data-fb hidden></span></button>`).join('')}</div>
+  <div class="pfTabs" role="tablist">${[['overview','Overview'],['badges','Badges'],['customize','Customize'],['stats','Stats'],['friends','Friends'],['account','Account']].map(t=>`<button type="button" role="tab" class="pfTab" data-pftab="${t[0]}" aria-selected="false">${t[1]}<span class="frBadge" data-fb hidden></span></button>`).join('')}</div>
 
   <section class="pfPane" data-pfpane="overview">
-    ${show('showBadges')?`<div class="pfBadges">${badges.map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:''}
+    ${show('showBadges')?`<div class="pfBlock"><h3>Recent badges</h3><div id="pfRecent"><p class="pfHint">Loading…</p></div></div>`:''}
     ${(c.favEra||c.favAlbum||c.favSong)?`<div class="pfFavs">${alb?`<div class="pfFav">${alb.cover?`<img src="${esc(alb.cover)}" alt="" onerror="this.remove()">`:''}<div><small>Favorite album</small><b>${esc(alb.name)}</b></div></div>`:(c.favAlbum?`<div class="pfFav"><div><small>Favorite album</small><b>${esc(c.favAlbum)}</b></div></div>`:'')}${c.favEra?`<div class="pfFav"><div><small>Favorite era</small><b>${esc(c.favEra)}</b></div></div>`:''}${c.favSong?`<div class="pfFav"><div><small>Favorite song</small><b>${esc(c.favSong)}</b></div></div>`:''}</div>`:'<p class="pfHint">Nothing on your showcase yet. Open Customize to add a bio, favorites and an accent color.</p>'}
     ${show('showLastfm')?`<div class="pfBlock"><h3>Listening</h3><div id="pfLf"></div></div>`:''}
   </section>
+
+  <section class="pfPane" data-pfpane="badges" hidden><div id="pfBdg"><p class="pfHint">Loading badges…</p></div></section>
 
   <section class="pfPane" data-pfpane="customize" hidden>
     <div class="pfBlock"><h3>About you</h3>
@@ -2901,6 +2961,7 @@ function paintProfile(){
     <div class="pfRow"><input id="pfU" value="${esc(me.username)}" maxlength="20" aria-label="New username"><button class="acctGo" id="pfUBtn" type="button" ${locked?'disabled':''}>Change username</button></div>
     <p class="pfHint">${locked?`You changed your username recently. You can change it again on <b>${when(nc)}</b>.`:'You can change your username once every 14 days.'}</p><div id="pfUM" class="acctMsg" aria-live="polite"></div></div>
     <div class="pfBlock"><h3>Session</h3><button class="acctGo ghost" id="pfOut2" type="button">Sign out</button></div></section>`;
+  bdLoad(null,true);
   const out=async()=>{if(LIVE)await sb.auth.signOut();setMe(null);go('streams')};
   $('pfOut').onclick=out;$('pfOut2').onclick=out;
   root.querySelectorAll('[data-pftab]').forEach(b=>b.onclick=()=>pfTab(b.dataset.pftab));
@@ -3053,9 +3114,11 @@ async function viewFriend(id){
   const sc=GAMES.map(([g,n])=>`<tr><td>${esc(n)}</td><td>${p.scores[g]==null?'No score yet':Number(p.scores[g]).toLocaleString()}</td></tr>`).join('');
   pfApply(root,p.custom||{});root.innerHTML=`<button class="acctGo ghost" id="frBack" type="button" style="margin-bottom:10px">← Back to my profile</button>
    ${pfHero(p,p.custom||{},false)}
+   ${(p.custom||{}).showBadges===false?'':`<div class="pfBlock"><h3>Badges</h3><div id="pfBdg"></div></div>`}
    ${(p.custom||{}).showScores===false?'':`<details class="pfSec" open><summary>Best scores</summary><div class="pfBody"><table class="pfTbl"><tr><th>Game</th><th>Best score</th></tr>${sc}</table></div></details>`}
    ${(p.custom||{}).showLastfm===false?'':`<details class="pfSec" open><summary>Last.fm</summary><div class="pfBody" id="frLf"><p class="pfHint">${p.lastfm?'Loading…':'This friend has not connected Last.fm.'}</p></div></details>`}`;
   $('frBack').onclick=()=>{paintProfile();pfTab('friends')};
+  if((p.custom||{}).showBadges===false){BD.list=[];BD.feat=[];const f=$('pfFeat');if(f)f.innerHTML=''}else bdLoad(id,false).then(()=>{const b=$('pfBdg');if(b&&BD.st){const l=BD.list.filter(x=>x.earned);b.innerHTML=l.length?`<div class="bdgGrid" style="justify-content:start">${l.map(x=>YeBadges.html(x,{cls:'lg'})).join('')}</div>`:'<p class="pfHint">No badges yet.</p>';YeBadges.bind(b,id=>BD.by[id])}});
   if(p.lastfm&&$('frLf')){const b=$('frLf');try{const d=await lfGet(p.lastfm);b.innerHTML=`<div class="lfTop"><div><b>${esc(d.name)}</b><small>${Number(d.scrobbles).toLocaleString()} scrobbles</small></div></div><div class="lfList">${lfRows(d.tracks)}</div>${d.demo?'<p class="pfHint">Preview data, not real Last.fm data.</p>':''}`}catch(x){b.innerHTML=`<p class="pfHint">Could not load Last.fm data (${esc(x.message)}).</p>`}}}
 
 window.Acct={toggle:open,paintProfile,get me(){return me}};
