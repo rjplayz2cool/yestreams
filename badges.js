@@ -114,6 +114,17 @@ function css(){if(document.getElementById('bdgCss'))return;const s=document.crea
 .bdgSlot:hover .rm,.bdgSlot:focus-within .rm{opacity:1}
 .bdgGrp{margin:18px 0 8px;display:flex;align-items:baseline;gap:10px}.bdgGrp h4{margin:0;font:800 12px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;opacity:.75}.bdgGrp span{font-size:12px;opacity:.45}
 .bdgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:14px 8px;justify-items:center}
+.bdgGrid .bdg.on,.bdgSlot.full .bdg{cursor:grab;touch-action:manipulation;-webkit-user-select:none;user-select:none}.bdgSlot.full .bdg{touch-action:none}
+.bdgSrc{opacity:.25!important;transform:scale(.9)!important;filter:grayscale(.6)!important}
+.bdgGhost{filter:drop-shadow(0 18px 18px #000a) drop-shadow(0 0 16px var(--g))!important;opacity:1!important;cursor:grabbing;will-change:transform}
+.bdgDragging .bdgSlot{border-color:#ffffff66;animation:bdgWig 1.1s ease-in-out infinite}.bdgDragging .bdgSlot.full{animation:none}
+.bdgSlot.hot{border-style:solid;border-color:#fff;background:#ffffff1c;transform:scale(1.14);box-shadow:0 0 22px #ffffff55;animation:none!important;transition:transform .15s}
+.bdgSlot{transition:transform .15s,background .15s,border-color .15s}
+.bdgOut .bdgSlot.full .bdgSrc{opacity:.1!important}.bdgOut .bdgGhost{filter:grayscale(.8) drop-shadow(0 0 12px #f55)!important}
+@keyframes bdgWig{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.bdg.landed{animation:bdgLand .55s cubic-bezier(.2,1.6,.4,1)}.bdg.landed::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--g);animation:bdgRing .6s ease-out forwards}
+@keyframes bdgLand{0%{transform:scale(1.5)}60%{transform:scale(.92)}100%{transform:none}}@keyframes bdgRing{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bdg.landed,.bdgDragging .bdgSlot{animation:none}}
 @media(max-width:600px){.bdgSlot{width:58px;height:58px}.bdgSlot .bdg{--s:56px}.bdgSlots{gap:8px}}
 @media(hover:none){.bdg.on:hover{transform:none}}
 `;document.head.appendChild(s)}

@@ -2885,21 +2885,60 @@ function bdPaintTab(){
   const earned=BD.list.filter(b=>b.earned).length,slots=[0,1,2,3,4].map(i=>{const id=BD.feat[i];return id?`<div class="bdgSlot full">${YeBadges.html(BD.by[id],{cls:'lg'})}<button class="rm" type="button" data-bdrm="${esc(id)}" aria-label="Remove from featured">×</button></div>`:`<div class="bdgSlot">${i+1}</div>`}).join('');
   const groups=YeBadges.order.map(g=>{const l=BD.list.filter(b=>b.group===g);if(!l.length)return'';const e=l.filter(b=>b.earned).length;
     return `<div class="bdgGrp"><h4>${g}</h4><span>${e} / ${l.length}</span></div><div class="bdgGrid">${l.sort((a,b)=>b.earned-a.earned).map(b=>YeBadges.html(b,{cls:'lg',sel:BD.feat.includes(b.id)})).join('')}</div>`}).join('');
-  box.innerHTML=`<div class="pfBlock"><div class="pfBdgBar"><h3>Your featured badges</h3><span class="pfHint" id="bdM">${BD.own?'Click an earned badge below to feature it. Up to 5.':''}</span></div><div class="bdgSlots">${slots}</div></div>
+  box.innerHTML=`<div class="pfBlock"><div class="pfBdgBar"><h3>Your featured badges</h3><span class="pfHint" id="bdM">${BD.own?'Drag an earned badge onto a slot (or just click it). Drag a slot badge out to remove it.':''}</span></div><div class="bdgSlots">${slots}</div></div>
   <div class="pfBlock"><div class="pfBdgBar"><h3>All badges</h3><span class="pfHint">${earned} of ${BD.list.length} earned</span></div>${groups}</div>`;
   YeBadges.bind(box,id=>BD.by[id]);
   box.querySelectorAll('[data-bdrm]').forEach(b=>b.onclick=e=>{e.stopPropagation();bdPin(b.dataset.bdrm)});
-  if(BD.own)box.querySelectorAll('.bdgGrid [data-bdg]').forEach(b=>b.addEventListener('click',()=>bdPin(b.dataset.bdg,true)))}
-let bdBusy=0;
-async function bdPin(id,fromGrid){
-  const b=BD.by[id];if(!b||!BD.own||bdBusy)return;const m=$('bdM');
-  if(!b.earned){return}
-  let next=BD.feat.includes(id)?BD.feat.filter(x=>x!==id):BD.feat.concat(id);
-  if(next.length>5){if(m)m.textContent='You can feature 5 badges. Remove one first.';return}
-  const prev=BD.feat;BD.feat=next;bdPaintHero();bdPaintTab();bdBusy=1;
-  try{if(LIVE){const r=await YeBadges.setFeatured(sb,next);BD.feat=r.filter(x=>BD.by[x]);}if(BD.st)BD.st.featured=BD.feat;bdPaintHero();bdPaintTab();const m2=$('bdM');if(m2)m2.textContent='Saved.'}
-  catch(x){BD.feat=prev;bdPaintHero();bdPaintTab();const m2=$('bdM');if(m2)m2.textContent=x.message||'Could not save.'}
+  if(BD.own){box.querySelectorAll('.bdgGrid [data-bdg]').forEach(b=>b.addEventListener('click',()=>bdPin(b.dataset.bdg)));bdDnD(box);if(bdLanded){const el=box.querySelector('.bdgSlot .bdg[data-bdg="'+bdLanded+'"]');if(el)el.classList.add('landed')}}}
+let bdBusy=0,bdLanded=null,bdDragAt=0;
+async function bdApply(next,landed){
+  if(!BD.own||bdBusy)return;const prev=BD.feat;BD.feat=next;bdLanded=landed||null;bdPaintHero();bdPaintTab();bdBusy=1;
+  try{if(LIVE){const r=await YeBadges.setFeatured(sb,next);BD.feat=r.filter(x=>BD.by[x])}if(BD.st)BD.st.featured=BD.feat;bdLanded=null;bdPaintHero();bdPaintTab();const m=$('bdM');if(m)m.textContent='Saved.'}
+  catch(x){BD.feat=prev;bdLanded=null;bdPaintHero();bdPaintTab();const m=$('bdM');if(m)m.textContent=x.message||'Could not save.'}
   bdBusy=0}
+function bdPin(id){
+  const b=BD.by[id];if(!b||!BD.own||bdBusy||!b.earned)return;
+  if(Date.now()-bdDragAt<350)return;
+  const on=BD.feat.includes(id),next=on?BD.feat.filter(x=>x!==id):BD.feat.concat(id);
+  if(next.length>5){const m=$('bdM');if(m)m.textContent='You can feature 5 badges. Remove one first, or drag a badge onto a slot to swap.';return}
+  bdApply(next,on?null:id)}
+/* drag and drop equipping (mouse, pen, touch via long-press) */
+function bdDnD(box){
+  if(!BD.own)return;
+  box.querySelectorAll('.bdgGrid [data-bdg],.bdgSlot.full [data-bdg]').forEach(el=>{
+    const id=el.dataset.bdg,b=BD.by[id];if(!b||!b.earned)return;
+    el.addEventListener('pointerdown',e=>{
+      if(e.button>0||bdBusy)return;const fromSlot=!!el.closest('.bdgSlot'),x0=e.clientX,y0=e.clientY,touch=e.pointerType==='touch';
+      let ghost=null,started=false,hold=null,tgt=-1,dx=0,dy=0;const slots=[...box.querySelectorAll('.bdgSlot')];
+      const start=()=>{started=true;YeBadges.hideTip();const r=el.getBoundingClientRect();
+        ghost=el.cloneNode(true);ghost.className=el.className.replace(/\b(sel|lit)\b/g,'')+' bdgGhost';ghost.removeAttribute('data-bdg');ghost.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--s:${r.width}px;z-index:100001;pointer-events:none;margin:0`;
+        document.body.appendChild(ghost);ghost._ox=e.clientX-r.left;ghost._oy=e.clientY-r.top;el.classList.add('bdgSrc');box.classList.add('bdgDragging');
+        if(fromSlot)box.classList.add('bdgFromSlot');try{el.setPointerCapture(e.pointerId)}catch(_){}};
+      const mv=ev=>{
+        if(!started){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>6&&!touch)start();else if(touch&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>10){cleanup()}return}
+        dx=ev.clientX-x0;dy=ev.clientY-y0;ev.preventDefault();ghost.style.transform=`translate(${ev.clientX-x0}px,${ev.clientY-y0}px) scale(1.18) rotate(${Math.max(-12,Math.min(12,(ev.clientX-x0)/20))}deg)`;
+        tgt=-1;slots.forEach((sl,i)=>{const r=sl.getBoundingClientRect(),hit=ev.clientX>=r.left-8&&ev.clientX<=r.right+8&&ev.clientY>=r.top-8&&ev.clientY<=r.bottom+8;sl.classList.toggle('hot',hit);if(hit)tgt=i});
+        const fb=box.querySelector('.bdgSlots').getBoundingClientRect();box.classList.toggle('bdgOut',fromSlot&&tgt<0&&(ev.clientY<fb.top-20||ev.clientY>fb.bottom+20||ev.clientX<fb.left-20||ev.clientX>fb.right+20))};
+      const tm=ev=>{if(started)ev.preventDefault()};
+      const cleanup=()=>{clearTimeout(hold);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('touchmove',tm);slots.forEach(sl=>sl.classList.remove('hot'));box.classList.remove('bdgDragging','bdgFromSlot','bdgOut');el.classList.remove('bdgSrc')};
+      const up=ev=>{
+        const was=started,out=box.classList.contains('bdgOut');cleanup();if(!was)return;bdDragAt=Date.now();
+        let next=BD.feat.slice(),landIdx=-1,mode='back';
+        if(tgt>=0){mode='land';const cur=next.indexOf(id);
+          if(cur>=0){next.splice(cur,1);next.splice(Math.min(tgt,next.length),0,id)}
+          else if(tgt<next.length)next[tgt]=id;else if(next.length<5)next.push(id);else{mode='back'}
+          landIdx=next.indexOf(id)}
+        else if(fromSlot&&out){mode='drop';next=next.filter(x=>x!==id)}
+        else if(!fromSlot&&!BD.feat.includes(id)&&ev.target&&0){}
+        const g=ghost;
+        if(mode==='land'){const sl=slots[Math.min(landIdx,4)],r=sl.getBoundingClientRect(),gr=g.getBoundingClientRect();
+          g.style.transition='transform .22s cubic-bezier(.3,1.4,.5,1),opacity .22s';g.style.transform=`translate(${dx+r.left+r.width/2-(gr.left+gr.width/2)}px,${dy+r.top+r.height/2-(gr.top+gr.height/2)}px) scale(1)`;
+          setTimeout(()=>{g.remove();bdApply(next,id)},210)}
+        else if(mode==='drop'){g.style.transition='transform .28s ease-in,opacity .28s';g.style.transform+=' scale(.2)';g.style.opacity='0';setTimeout(()=>{g.remove();bdApply(next,null)},260)}
+        else{g.style.transition='transform .25s cubic-bezier(.3,1.3,.5,1),opacity .25s';g.style.transform='translate(0,0) scale(1)';g.style.opacity='.0';setTimeout(()=>g.remove(),240)}};
+      addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('touchmove',tm,{passive:false});
+      if(touch)hold=setTimeout(start,260)});
+    el.addEventListener('dragstart',e=>e.preventDefault())})}
 async function bdLoad(uid,own){
   if(!window.YeBadges||!LIVE){bdSet(null,own);bdPaintTab();return}
   try{const st=await YeBadges.fetchStatus(sb,uid);bdSet(st,own)}catch(x){bdSet(null,own);const b=$('pfBdg');if(b)b.innerHTML='<p class="pfHint">'+esc(x.message||'Badges are unavailable right now.')+'</p>';return}
