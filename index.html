@@ -1299,11 +1299,20 @@ window.coverFor=function(x,fallbackFile){
 };
 
 // ---- history index: spotify id -> [{t, v}] ----
-let HX=null;
+let HX=null,ARC=null,arcBusy=false;
+/* Older history from archived Kworb pages (data/history-archive.json), loaded the first time a chart opens. */
+function loadArc(){if(ARC||arcBusy)return;arcBusy=true;fetch('data/history-archive.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ARC=j&&j.series?j:{series:{},names:{}};HX=null;if(cur&&el&&el.classList.contains('on'))chart()})}
+const arcT=d=>Date.UTC(Math.floor(d/1e4),Math.floor(d/100)%100-1,d%100);
+const arcKey=s=>String(s||'').toLowerCase().replace(/\(feat[^)]*\)|\s+-\s+.*$/g,'').replace(/[^a-z0-9]/g,'');
 function hist(){if(HX)return HX;HX=new Map();
   for(const snap of (window.KWORB_HISTORY||[])){const t=Date.parse(snap.updated);if(!Number.isFinite(t))continue;
     for(const k of ['songs','albums'])for(const it of (snap[k]||[])){if(!it||it.streams==null)continue;const id=idOf(it);let a=HX.get(id);if(!a)HX.set(id,a=[]);a.push({t,v:Number(it.streams)})}}
-  for(const a of HX.values())a.sort((x,y)=>x.t-y.t);return HX}
+  for(const a of HX.values())a.sort((x,y)=>x.t-y.t);
+  if(ARC&&ARC.series){const byName={};for(const [id,pts] of Object.entries(ARC.series)){const k=arcKey((ARC.names||{})[id]);if(k&&(!byName[k]||byName[k].length<pts.length))byName[k]=pts}
+    const all=[...((window.KWORB_DB||{}).songs||[]),...((window.KWORB_DB||{}).albums||[])];
+    for(const it of all){const id=idOf(it),pts=ARC.series[id]||byName[arcKey(it.name)];if(!pts||!pts.length)continue;let a=HX.get(id);if(!a)HX.set(id,a=[]);
+      const t0=a.length?a[0].t:Infinity,v0=a.length?a[0].v:Infinity,old=pts.map(p=>({t:arcT(p[0]),v:p[1]})).filter(p=>p.t<t0&&p.v<=v0);a.unshift(...old)}}
+  return HX}
 
 function css(){if($('dtCss'))return;const s=document.createElement('style');s.id='dtCss';s.textContent=`
 .dsh{position:fixed;inset:0;z-index:80;display:grid;align-items:end;justify-items:center;background:#000a;backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -1376,7 +1385,7 @@ function open(x,kind){
   const st=(l,v)=>`<div class="dst"><small>${l}</small><b>${v}</b></div>`;
   const best=cur.kind==='album'?I.tracks.filter(t=>!t._missing&&t.streams!=null).sort((a,b)=>b.streams-a.streams)[0]:null;
   $('dBody').innerHTML=`<div class="dhead"><div class="dcov">${cv?`<img src="${esc(cv)}" alt="" onerror="this.outerHTML='${esc((I.title||'?')[0])}'">`:esc((I.title||'?')[0])}</div><div><h2 id="dTitle">${esc(I.title)}</h2><p>${cur.kind==='album'?'Album':'Song'}${I.artist?' · '+esc(I.artist):''}${I.album&&cur.kind==='song'?' · '+esc(I.album):''}</p></div></div>
-  <div class="dbig" id="dBig">${n!=null?full(n):'—'}</div><p class="dread" style="margin-top:0">total streams${d?` · +${full(d)} a day`:''}</p>
+  <div class="dbig" id="dBig">${n!=null?full(n):'—'}</div><p class="dread" style="margin-top:0">total streams${d?` · +${full(d)} a day`:''}${x.src==='spotify'?' · confirmed on Spotify (newer than Kworb)':x.spotifyCount?' · matches Spotify':''}</p>
   <div class="dgrid">${st('Release date',I.rel?fdate(I.rel):'—')}${st('Released',ago(age))}${st('Billboard peak',I.peak?esc(I.peak):'—')}
   ${st('Next milestone',nm?fmt(nm):'—')}${st('Milestone ETA',eta!=null&&eta<5000?new Date(Date.now()+eta*864e5).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'—')}${st('Average per day',avg?full(avg):'—')}
   ${cur.kind==='album'?st('Tracks',I.tracks.filter(t=>!t._missing).length+' with data')+(best?st('Top song',esc(best._displayTitle||best.name)):''):''}</div>
@@ -1391,8 +1400,9 @@ function open(x,kind){
 
 function chart(){
   const x=cur.x,box=$('dChart'),read=$('dRead'),gain=$('dGain');
-  let all=(hist().get(idOf(x))||[]).slice();
-  if(x.streams!=null){const now=Date.parse(window.KWORB_DB&&window.KWORB_DB.updated)||Date.now();if(!all.length||now>all[all.length-1].t)all.push({t:now,v:x.streams})}
+  loadArc();let all=(hist().get(idOf(x))||[]).slice();
+  if(cur.kind==='song'&&all.length){const rel=Date.parse((info(x,'song')||{}).rel||'');if(Number.isFinite(rel)&&rel>=Date.UTC(2012,0,1)&&rel<all[0].t&&all[0].t-rel<400*864e5)all.unshift({t:rel,v:0})}
+  if(x.streams!=null){const now=Date.parse(window.KWORB_DB&&(window.KWORB_DB.spotifyChecked||window.KWORB_DB.updated))||Date.now();if(!all.length||now>all[all.length-1].t)all.push({t:now,v:x.streams})}
   if(all.length<2){box.innerHTML='<div class="dnote">Not enough history yet to draw a chart. '+(window.KWORB_HISTORY?'This '+(cur.kind)+' has only one recorded point.':'data/history.js is not loaded.')+'</div>';read.textContent='';gain.textContent='';pts=[];return}
   const last=all[all.length-1].t,cut=range==='ALL'?-Infinity:last-RANGES[range]*864e5;
   let p=all.filter(a=>a.t>=cut);if(p.length<2)p=all.slice(-2);
@@ -1400,7 +1410,7 @@ function chart(){
   pts=p;const W=600,H=230,L=8,R=8,T=14,B=26,lo0=Math.min(...p.map(a=>a.v)),hi0=Math.max(...p.map(a=>a.v)),pad=Math.max(1,(hi0-lo0)*.1),lo=lo0-pad,hi=hi0+pad,t0=p[0].t,t1=p[p.length-1].t||t0+1;
   const X=t=>L+(t-t0)/Math.max(1,t1-t0)*(W-L-R),Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
   const line=p.map((a,i)=>(i?'L':'M')+X(a.t).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ');
-  const mo=a=>new Date(a).toLocaleDateString(undefined,{month:'short',year:'2-digit'});
+  const mo=a=>new Date(a).toLocaleDateString(undefined,t1-t0>200*864e5?{month:'short',year:'numeric',timeZone:'UTC'}:{month:'short',day:'numeric',timeZone:'UTC'});
   box.innerHTML=`<svg class="dsvg" id="dSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Streams over time"><defs><linearGradient id="dfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--b)" stop-opacity=".55"/><stop offset="1" stop-color="var(--b)" stop-opacity="0"/></linearGradient></defs>
   ${[0,1,2,3].map(i=>`<line x1="${L}" x2="${W-R}" y1="${T+i*(H-T-B)/3}" y2="${T+i*(H-T-B)/3}" stroke="#ffffff14"/>`).join('')}
   <path d="${line} L${X(t1).toFixed(1)} ${H-B} L${X(t0).toFixed(1)} ${H-B} Z" fill="url(#dfill)"/><path d="${line}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -3234,7 +3244,7 @@ function ordinalSuffix(n){let v=n%100;return n+(v>=11&&v<=13?'th':({1:'st',2:'nd
 const CALENDAR_ACHIEVED_MILESTONES=[{"date":"2026-10-05","spotify":"https://open.spotify.com/track/5pfn68duSmBKo4FhYknOms","title":"FATHER (feat. Travis Scott)","target":100000000}];
 function recordedMilestoneEvents(){
  const found=new Map(CALENDAR_ACHIEVED_MILESTONES.map(e=>[e.spotify+'|'+e.target,e]));
- const history=[...(window.KWORB_HISTORY||[])];if(DB.updated)history.push({updated:DB.updated,songs:DB.songs});
+ const history=[...(window.KWORB_HISTORY||[])];if(DB.updated)history.push({updated:DB.spotifyChecked||DB.updated,songs:DB.songs});
  const dateKey=value=>{const m=String(value||'').match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})/);return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:null};
  const snapshots=history.map(d=>({...d,date:dateKey(d.updated)})).filter(d=>d.date).sort((a,b)=>a.date.localeCompare(b.date)),previous=new Map();
  for(const d of snapshots)for(const x of d.songs||[]){if(!x.spotify||!Number.isFinite(x.streams))continue;const old=previous.get(x.spotify);if(old&&old.date<d.date){const targets=[...marks];for(let t=(Math.floor(old.streams/1e9)+1)*1e9;t<=x.streams;t+=1e9){targets.push(t);if(targets.length>1000)break}for(const target of targets)if(old.streams<target&&x.streams>=target){const id=x.spotify+'|'+target;if(!found.has(id))found.set(id,{date:d.date,spotify:x.spotify,title:x.name,target})}}previous.set(x.spotify,{date:d.date,streams:x.streams})}
