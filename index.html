@@ -3396,6 +3396,11 @@ function coverFor(row,record={}){
   if(/turbo\s*grafx\s*16/i.test(era)&&typeof CALENDAR_ANNUAL_EVENTS!=='undefined')return CALENDAR_ANNUAL_EVENTS.find(x=>/Deja Vu OG File Created/i.test(x.title))?.cover||'';
  }catch(_){}return '';
 }
+/* Stream any imgur.gg file straight from imgur.gg: ask its public file API for the direct CDN link on first play. */
+const IMG_RE=/^https?:\/\/(?:www\.)?imgur\.gg\/f\/([A-Za-z0-9]{5,12})\/?$/,imgCache=new Map();
+const AUDIO_EXT=/\.(mp3|m4a|aac|wav|flac|ogg|opus)$/i;
+function resolveImgur(id){if(imgCache.has(id))return imgCache.get(id);const p=fetch('https://imgur.gg/api/file/'+encodeURIComponent(id)).then(r=>r.ok?r.json():null).then(j=>j&&j.cdnUrl?{src:j.cdnUrl,type:j.type||'',name:j.name||'',duration:j.metadata?.duration||0,size:j.size||0}:null).catch(()=>null);imgCache.set(id,p);p.then(v=>{if(!v)imgCache.delete(id)});return p}
+const FLAT=Array.from({length:60},(_,i)=>.22+.18*Math.abs(Math.sin(i*1.7))+.12*Math.abs(Math.sin(i*.37)));
 function makeDriveCard(row,record){
  const card=document.createElement('details');card.className='hostedSongCard';const title=entryTitle(row,record.title),cover=record.cover||coverFor(row,record);
  card.innerHTML=`<summary class="hostedSongHead">${cover?`<img class="hostedSongCover" src="${escape(cover)}" alt="" loading="lazy">`:'<div class="hostedSongCover hostedSongFallback">♫</div>'}<div class="hostedSongText"><b>${escape(title)}</b><small>GOOGLE DRIVE</small></div><span class="hostedSongArrow">⌄</span></summary><div class="hostedSongPanel"><div class="hostedDriveMount"></div></div>`;
@@ -3407,8 +3412,8 @@ function makeDriveCard(row,record){
 }
 function makeCard(row,record){
  if(record.drivePreview)return makeDriveCard(row,record);
- const card=document.createElement('details');card.className='hostedSongCard';const title=entryTitle(row,record.title),cover=record.cover||coverFor(row,record),peaks=record.waveform||[];
- card.innerHTML=`<summary class="hostedSongHead">${cover?`<img class="hostedSongCover" src="${escape(cover)}" alt="" loading="lazy">`:'<div class="hostedSongCover hostedSongFallback">♫</div>'}<div class="hostedSongText"><b>${escape(title)}</b><small>HOSTED COPY</small></div><span class="hostedSongArrow">⌄</span></summary><div class="hostedSongPanel"><div class="hostedSongButtons"><button type="button" class="hostedPlay">▶ Play song</button><button type="button" class="hostedPause" disabled>Ⅱ Pause</button></div><div class="hostedSongSeek"><div class="hostedWave"><div class="hostedWaveBars">${peaks.map(p=>`<i style="height:${Math.max(8,Math.min(100,Number(p)*100))}%"></i>`).join('')}</div><div class="hostedWavePlayed"></div><div class="hostedWaveNeedle"></div><input class="hostedSongRange" type="range" min="0" max="1000" value="0" aria-label="Seek ${escape(title)}"></div><span class="hostedSongTime">0:00 / ${time(record.duration)}</span></div><div class="hostedSongError" role="status"></div></div>`;
+ const card=document.createElement('details');card.className='hostedSongCard';const title=entryTitle(row,record.title),cover=record.cover||coverFor(row,record),peaks=record.waveform||(record.lazyId?FLAT:[]);
+ card.innerHTML=`<summary class="hostedSongHead">${cover?`<img class="hostedSongCover" src="${escape(cover)}" alt="" loading="lazy">`:'<div class="hostedSongCover hostedSongFallback">♫</div>'}<div class="hostedSongText"><b>${escape(title)}</b><small>${record.lazyId?'STREAM · IMGUR.GG':'HOSTED COPY'}</small></div><span class="hostedSongArrow">⌄</span></summary><div class="hostedSongPanel"><div class="hostedSongButtons"><button type="button" class="hostedPlay">▶ Play song</button><button type="button" class="hostedPause" disabled>Ⅱ Pause</button></div><div class="hostedSongSeek"><div class="hostedWave"><div class="hostedWaveBars">${peaks.map(p=>`<i style="height:${Math.max(8,Math.min(100,Number(p)*100))}%"></i>`).join('')}</div><div class="hostedWavePlayed"></div><div class="hostedWaveNeedle"></div><input class="hostedSongRange" type="range" min="0" max="1000" value="0" aria-label="Seek ${escape(title)}"></div><span class="hostedSongTime">0:00 / ${time(record.duration)}</span></div><div class="hostedSongError" role="status"></div></div>`;
  const play=card.querySelector('.hostedPlay'),pause=card.querySelector('.hostedPause'),seek=card.querySelector('.hostedSongRange'),error=card.querySelector('.hostedSongError');
  function update(audio){const duration=Number.isFinite(audio.duration)?audio.duration:record.duration||0,percent=duration?audio.currentTime/duration*100:0;seek.value=String(Math.round(percent*10));card.querySelector('.hostedWavePlayed').style.width=percent+'%';card.querySelector('.hostedWaveNeedle').style.left=percent+'%';card.querySelector('.hostedSongTime').textContent=time(audio.currentTime)+' / '+time(duration);}
  function ensureAudio(){
@@ -3418,10 +3423,15 @@ function makeCard(row,record){
   audio.addEventListener('play',()=>{play.textContent='▶ Playing';pause.disabled=false;error.textContent='';});
   audio.addEventListener('pause',()=>{play.textContent=audio.currentTime?'▶ Resume':'▶ Play song';pause.disabled=true;});
   audio.addEventListener('ended',()=>{play.textContent='▶ Play song';pause.disabled=true;});
-  audio.addEventListener('error',()=>{error.textContent='This copied file could not load. Check the media upload or network access.';play.textContent='▶ Retry';pause.disabled=true;});return audio;
+  audio.addEventListener('error',()=>{error.textContent=record.lazyId?'imgur.gg could not stream this file right now. Try again or open the file page.':'This copied file could not load. Check the media upload or network access.';play.textContent='▶ Retry';pause.disabled=true;});return audio;
  }
- play.addEventListener('click',()=>{
+ play.addEventListener('click',async()=>{
   if(activeCard===card&&activeAudio?.error)stop();
+  if(record.lazyId&&!record.src){play.textContent='… Loading';play.disabled=true;const f=await resolveImgur(record.lazyId);play.disabled=false;
+   if(!f){play.textContent='▶ Retry';error.innerHTML='Could not reach imgur.gg. <a href="'+escape(record.source)+'" target="_blank" rel="noopener noreferrer">Open file page ↗</a>';return}
+   const ok=/^audio\//.test(f.type)||AUDIO_EXT.test(f.name);
+   if(!ok||/aiff?$/i.test(f.name)){play.textContent='▶ Play song';error.innerHTML=(ok?'This AIFF file can\'t play in the browser.':'This link is not an audio file.')+' <a href="'+escape(record.source)+'" target="_blank" rel="noopener noreferrer">Open file page ↗</a>';return}
+   record.src=f.src;record.duration=f.duration;const sm=card.querySelector('.hostedSongTime');if(sm&&f.duration)sm.textContent='0:00 / '+time(f.duration)}
   const audio=ensureAudio();if(audio.ended)audio.currentTime=0;error.textContent='';
   if(audio.networkState===3)audio.load();
   audio.play().catch(e=>{if(activeAudio!==audio)return;if(e.name==='AbortError')return;
@@ -3429,10 +3439,12 @@ function makeCard(row,record){
   });
  });
  pause.addEventListener('click',()=>{if(activeCard===card)activeAudio?.pause();});
- seek.addEventListener('input',()=>{const audio=ensureAudio(),duration=Number.isFinite(audio.duration)?audio.duration:record.duration;if(duration){audio.currentTime=Number(seek.value)/1000*duration;update(audio);}});
+ seek.addEventListener('input',()=>{if(record.lazyId&&!record.src)return;const audio=ensureAudio(),duration=Number.isFinite(audio.duration)?audio.duration:record.duration;if(duration){audio.currentTime=Number(seek.value)/1000*duration;update(audio);}});
  card.addEventListener('toggle',()=>{if(!card.open&&activeCard===card)stop();});return card;
 }
-async function attach(rows){const copies=await files();for(const row of rows){if(!row.isConnected)continue;for(const link of row.querySelectorAll('a[href]')){if(link.dataset.hostedPlayerAttached)continue;const record=copies[link.href];if(!record?.src)continue;link.dataset.hostedPlayerAttached='true';const cell=link.closest('td');if(cell)cell.style.textDecoration='none';link.after(makeCard(row,record));}}}
+async function attach(rows){const copies=await files();for(const row of rows){if(!row.isConnected)continue;for(const link of row.querySelectorAll('a[href]')){if(link.dataset.hostedPlayerAttached)continue;let record=copies[link.href];
+  if(!record?.src&&!record?.drivePreview){const m=IMG_RE.exec(link.href.replace(/\\$/,''));if(!m)continue;const id=m[1];if(row.querySelector('[data-img-id="'+id+'"]'))continue;record={source:link.href,lazyId:id,title:(link.textContent||'').trim()};link.dataset.imgId=id}
+  link.dataset.hostedPlayerAttached='true';const cell=link.closest('td');if(cell)cell.style.textDecoration='none';link.after(makeCard(row,record));}}}
 new MutationObserver(records=>{if(activeCard&&!activeCard.isConnected)stop();const rows=records.flatMap(r=>[...r.addedNodes]).filter(n=>n.nodeType===1&&n.tagName==='TR');if(rows.length)attach(rows);}).observe(body,{childList:true});
 new MutationObserver(()=>{if(!screen.classList.contains('activeScreen'))stop();}).observe(screen,{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',event=>{if(event.target.closest('.snippetPlay')&&!event.target.closest('.hostedSongCard'))stop();},true);
