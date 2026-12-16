@@ -301,6 +301,7 @@ function ratings(el,a){
     const us=root.querySelector('#alUS');if(us)us.innerHTML=usBox(d.album&&d.album.n?d.album:null);
     el.innerHTML=`<div class="alRateTop">
      <div class="alRateCard"><h3>Your album score</h3>${signed?`<div class="alBig">${scoreInput('album',mine.score,'Your score for '+a.name)}<input type="range" min="0" max="100" value="${mine.score??50}" id="alRange" class="alRange${mine.score==null?' unset':''}" aria-label="Score slider"></div>
+       <p class="alNote" id="alCalc">${Object.keys(mt).length?`Calculated from your ${Object.keys(mt).length} song score${Object.keys(mt).length===1?'':'s'}. It updates every time you score a song.`:'Score songs below and your album score is calculated for you, or set it yourself.'}</p>
        <textarea id="alRev" maxlength="2000" placeholder="Write a short review (optional)">${esc(mine.review||'')}</textarea>
        <div class="alRateBtns"><button type="button" class="alGo" id="alSave">Save rating</button>${mine.score!=null?'<button type="button" class="alGo ghost" id="alDel">Remove</button>':''}<span class="alNote" id="alMsg"></span></div>`
        :'<p class="alNote">Sign in (Profile) to rate this album and its songs. Everyone can see the public scores.</p>'}</div>
@@ -316,9 +317,17 @@ function ratings(el,a){
     el.querySelector('#alSave').onclick=async()=>{const v=clamp(ain.value);if(v==null){msg('Pick a score from 0 to 100 first.');return}
       msg('Saving…');const {error}=await c.rpc('rate_album',{p_album:a.id,p_name:a.name,p_score:v,p_review:el.querySelector('#alRev').value});
       if(error){msg(error.message);return}msg('Saved. It now counts toward the public score.');loadScores(true);if(tab==='ratings'&&cur===a)setTimeout(()=>ratings(el,a),700)};
+    /* song scores roll up into your album score (server does the math), shown live */
+    const calcNote=el.querySelector('#alCalc');
+    function applyCalc(res,row){if(!res)return;
+      if(res.albumScore!=null){ain.value=res.albumScore;rng.value=res.albumScore;rng.classList.remove('unset');ain.classList.add('ok');setTimeout(()=>ain.classList.remove('ok'),900)}
+      if(calcNote)calcNote.textContent=res.songs?`Calculated from your ${res.songs} song score${res.songs===1?'':'s'} (average ${fmtS(res.songAvg)}). It updates every time you score a song.`:'Score songs below and your album score is calculated for you.';
+      const pub=res.public&&res.public.n?res.public:null;el.querySelectorAll('.alUserScore').forEach(b=>b.innerHTML=usBox(pub));const us=root.querySelector('#alUS');if(us)us.innerHTML=usBox(pub);
+      if(row&&res.track){const p=row.querySelector('.alPub');if(p){const t=res.track.n?res.track:null;p.textContent=t?fmtS(t.avg):'NR';p.className='alPub '+scoreCls(t?.avg);p.title=t?`${num(t.n)} rating${t.n===1?'':'s'}`:'No ratings yet'}}
+      loadScores(true)}
     const del=el.querySelector('#alDel');if(del)del.onclick=async()=>{await c.rpc('rate_album',{p_album:a.id,p_name:a.name,p_score:null});loadScores(true);ratings(el,a)};
     el.querySelectorAll('.alRateRow [data-s]').forEach(inp=>{let t,last=inp.value===''?null:+inp.value;const save=async()=>{const v=clamp(inp.value);if(v===last)return;last=v;const row=inp.closest('.alRateRow'),name=row.querySelector('b').textContent;inp.classList.add('saving');
-      const {error}=await c.rpc('rate_track',{p_album:a.id,p_track:inp.dataset.s,p_name:name,p_score:v});inp.classList.remove('saving');inp.classList.toggle('bad',!!error);if(!error){inp.classList.add('ok');setTimeout(()=>inp.classList.remove('ok'),900)}};
+      const {data:res,error}=await c.rpc('rate_track',{p_album:a.id,p_track:inp.dataset.s,p_name:name,p_score:v,p_album_name:a.name});inp.classList.remove('saving');inp.classList.toggle('bad',!!error);if(!error){inp.classList.add('ok');setTimeout(()=>inp.classList.remove('ok'),900);applyCalc(res,row)}};
       inp.oninput=()=>{clearTimeout(t);t=setTimeout(save,650)};inp.onchange=()=>{clearTimeout(t);save()}});
   });
 }
