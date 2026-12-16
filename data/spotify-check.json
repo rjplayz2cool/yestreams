@@ -1,14 +1,17 @@
 {
- "checked": "2026-12-16 17:25:17 UTC",
+ "checked": "2026-12-16 21:12:55 UTC",
  "ok": true,
- "checked_songs": 472,
- "updated_from_spotify": 146,
+ "checked_songs": 471,
+ "updated_from_spotify": 145,
  "kworb_already_current": 326,
  "methods": {
-  "api": 472,
+  "api": 471,
   "page": 0
  },
- "errors": [],
+ "errors": [
+  "api ae85b52a no playcount: {\"data\": null, \"errors\": [{\"message\": \"Exception while fetching data (/trackUnion/otherArtists/items[0]/discography/popularReleasesAlbums) : Server error\", \"loc",
+  "page 4XPzNUDXrSRjpFbd8CcQVu no playcount (190445 bytes)"
+ ],
  "bumped": [
   {
    "name": "Still Dreaming",
@@ -526,11 +529,6 @@
    "spotify": 3383019
   },
   {
-   "name": "Track 6 (feat. Kanye West, Anderson .Paak & Thundercat)",
-   "kworb": 15489441,
-   "spotify": 15492423
-  },
-  {
    "name": "Jesus Piece",
    "kworb": 15331733,
    "spotify": 15334649
@@ -741,5 +739,5 @@
    "spotify": 145757
   }
  ],
- "seconds": 177
+ "seconds": 189
 }
