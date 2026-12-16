@@ -139,6 +139,7 @@ const st=document.createElement('style');st.textContent=`
 .alCovNav span{pointer-events:none;background:#000b;border-radius:999px;padding:6px 10px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;backdrop-filter:blur(6px)}
 .alCovCap{margin:8px 2px 0;font-size:12px;color:#ffffff99;min-height:16px;line-height:1.35}
 .alCov img.swap{animation:alFade .35s ease}
+#alCovBox.loading::after{content:"";position:absolute;right:12px;top:12px;width:18px;height:18px;border-radius:50%;border:2px solid #ffffff44;border-top-color:#fff;animation:alSpin .7s linear infinite;z-index:4}@keyframes alSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.alScreen *{animation:none!important;transition:none!important}}
 @media(max-width:720px){.alScreen{padding:76px 16px 90px}.alHero{grid-template-columns:1fr}.alHero .alCov{max-width:260px}.alGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.alRow{grid-template-columns:auto minmax(0,1fr)}.alRow .alMeta{grid-column:2;text-align:left;white-space:normal}.alTabs{top:56px}}
 `;document.head.appendChild(st);
@@ -223,24 +224,34 @@ function open(id,t){
 const IMG=/\.(jpe?g|png|webp|gif)(\?|$)|mzstatic\.com|genius\.com|i\.postimg\.cc|media\.giphy|i\.scdn\.co|i\.ibb\.co|upload\.wikimedia/i;
 const imgFor=l=>artLinks[l]||(IMG.test(l)?l:'');
 function coversOf(a){
-  const out=[];if(a.cover)out.push({src:a.cover,label:'Main cover'});
+  const out=[];const _push=out.push.bind(out);out.push=x=>{if(!badCov.has(x.src))_push(x)};if(a.cover)out.push({src:a.cover,label:'Main cover'});
   if(!idx)return out;const seen=new Set(out.map(x=>x.src));
   for(const r of rowsFor(a,'Art')){
     const kind=txt(r.cells[5]?.[0]),use=txt(r.cells[6]?.[0]);
     if(!/cover|single|art/i.test(kind+' '+r.title))continue;
+    if(/^[^\[(]{2,60}?\s[-–]\s/.test(r.title)&&!/^(kanye|ye|kids see ghosts|¥\$)\b/i.test(r.title))continue; // another artist's release made in this era
     const src=r.links.map(imgFor).find(Boolean);if(!src||seen.has(src))continue;seen.add(src);
     out.push({src,label:[r.title,kind,use].filter(Boolean).join(' · ')});
   }
   return out;
 }
-function showCover(covs,first){
-  coverI=Math.min(coverI,covs.length-1);const c=covs[coverI],box=root.querySelector('#alCovBox');if(!box||!c)return;
-  let img=box.querySelector('img');
-  if(!img){box.querySelector('.alFb')?.remove();img=document.createElement('img');box.prepend(img)}
-  if(!first)img.classList.remove('swap');img.src=c.src;img.alt='';void img.offsetWidth;if(!first)img.classList.add('swap');
-  img.onerror=()=>{covs.splice(coverI,1);if(covs.length<2){render();return}coverI%=covs.length;showCover(covs)};
-  root.querySelector('#alCovCount').textContent=(coverI+1)+' / '+covs.length;
-  root.querySelector('#alCovCap').textContent=c.label;
+const badCov=new Set();let covTok=0;
+function showCover(covs,first,dir){
+  dir=dir||1;const box=root.querySelector('#alCovBox');if(!box||!covs.length)return;
+  coverI=((coverI%covs.length)+covs.length)%covs.length;const c=covs[coverI],tok=++covTok;
+  const count=root.querySelector('#alCovCount'),cap=root.querySelector('#alCovCap');
+  const paint=()=>{if(count)count.textContent=(coverI+1)+' / '+covs.length;if(cap)cap.textContent=c.label||''};
+  box.classList.add('loading');paint();
+  const pre=new Image();pre.decoding='async';
+  pre.onload=()=>{if(tok!==covTok||!box.isConnected)return;box.classList.remove('loading');
+    let img=box.querySelector('img.alCovImg')||box.querySelector(':scope>img');
+    if(!img){box.querySelector('.alFb')?.remove();img=document.createElement('img');img.className='alCovImg';img.alt='';box.prepend(img)}
+    img.classList.remove('swap');img.src=c.src;if(!first){void img.offsetWidth;img.classList.add('swap')}};
+  pre.onerror=()=>{if(tok!==covTok)return;badCov.add(c.src);const k=covs.indexOf(c);if(k>=0)covs.splice(k,1);
+    box.classList.remove('loading');
+    if(covs.length<2){const nav=box.querySelector('.alCovNav');if(nav)nav.remove()}
+    if(!covs.length)return;if(dir<0)coverI--;showCover(covs,first,dir)};
+  pre.src=c.src;
 }
 function firstLast(a){
   const ys=[];for(const sec of ['Unreleased','Recent','Special','Best Of','Worst Of','Grails/Wanted'])for(const r of rowsFor(a,sec)){const m=/(\d{4})/.exec(r.leak);if(m)ys.push(r.leak)}
@@ -262,7 +273,7 @@ function render(){
   <nav class="alTabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-t="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</nav>
   <div class="alPane" id="alBody"></div>`;
   root.querySelector('#alBack').onclick=list;
-  if(covs.length>1){const go=n=>{coverI=(coverI+n+covs.length)%covs.length;showCover(covs)};root.querySelector('#alCovPrev').onclick=()=>go(-1);root.querySelector('#alCovNext').onclick=()=>go(1);showCover(covs,true)}
+  if(covs.length>1){const go=n=>{coverI=(coverI+n+covs.length)%covs.length;showCover(covs,false,n)};root.querySelector('#alCovPrev').onclick=()=>go(-1);root.querySelector('#alCovNext').onclick=()=>go(1);showCover(covs,true,1)}
   root.querySelector('#alTrk').onclick=()=>toTracker(a);
   root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;root.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));pane()});
   pane();
