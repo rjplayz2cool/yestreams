@@ -240,13 +240,13 @@ function showCover(covs,first,dir){
   dir=dir||1;const box=root.querySelector('#alCovBox');if(!box||!covs.length)return;
   coverI=((coverI%covs.length)+covs.length)%covs.length;const c=covs[coverI],tok=++covTok;
   const count=root.querySelector('#alCovCount'),cap=root.querySelector('#alCovCap');
-  const paint=()=>{if(count)count.textContent=(coverI+1)+' / '+covs.length;if(cap)cap.textContent=c.label||''};
+  const paint=()=>{if(count)count.textContent=(coverI+1)+' / '+covs.length};
   box.classList.add('loading');paint();
   const pre=new Image();pre.decoding='async';
   pre.onload=()=>{if(tok!==covTok||!box.isConnected)return;box.classList.remove('loading');
     let img=box.querySelector('img.alCovImg')||box.querySelector(':scope>img');
     if(!img){box.querySelector('.alFb')?.remove();img=document.createElement('img');img.className='alCovImg';img.alt='';box.prepend(img)}
-    img.classList.remove('swap');img.src=c.src;if(!first){void img.offsetWidth;img.classList.add('swap')}};
+    img.classList.remove('swap');img.src=c.src;if(cap)cap.textContent=c.label||'';if(!first){void img.offsetWidth;img.classList.add('swap')}};
   pre.onerror=()=>{if(tok!==covTok)return;badCov.add(c.src);const k=covs.indexOf(c);if(k>=0)covs.splice(k,1);
     box.classList.remove('loading');
     if(covs.length<2){const nav=box.querySelector('.alCovNav');if(nav)nav.remove()}
