@@ -1,19 +1,14 @@
 {
- "checked": "2026-12-16 02:49:50 UTC",
+ "checked": "2026-12-16 02:54:45 UTC",
  "ok": true,
- "checked_songs": 470,
- "updated_from_spotify": 145,
- "kworb_already_current": 325,
+ "checked_songs": 472,
+ "updated_from_spotify": 146,
+ "kworb_already_current": 326,
  "methods": {
-  "api": 470,
+  "api": 472,
   "page": 0
  },
- "errors": [
-  "api ae85b52a HTTP Error 500: Internal Server Error",
-  "page 5Eabv11BXm5f79tHiBERdq no playcount (190565 bytes)",
-  "api ae85b52a HTTP Error 500: Internal Server Error",
-  "page 0JTtEdWbdFmqgHPq7i6DnJ no playcount (190565 bytes)"
- ],
+ "errors": [],
  "bumped": [
   {
    "name": "Still Dreaming",
@@ -244,6 +239,11 @@
    "name": "Number One",
    "kworb": 26970532,
    "spotify": 26980186
+  },
+  {
+   "name": "Back Like That Remix - Remix",
+   "kworb": 24237478,
+   "spotify": 24419484
   },
   {
    "name": "They Say",
@@ -741,5 +741,5 @@
    "spotify": 145757
   }
  ],
- "seconds": 183
+ "seconds": 257
 }
