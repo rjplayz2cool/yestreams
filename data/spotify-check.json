@@ -1,19 +1,14 @@
 {
- "checked": "2026-12-16 17:19:38 UTC",
+ "checked": "2026-12-16 17:25:17 UTC",
  "ok": true,
- "checked_songs": 470,
- "updated_from_spotify": 145,
- "kworb_already_current": 325,
+ "checked_songs": 472,
+ "updated_from_spotify": 146,
+ "kworb_already_current": 326,
  "methods": {
-  "api": 470,
+  "api": 472,
   "page": 0
  },
- "errors": [
-  "api ae85b52a no playcount: {\"data\": null, \"errors\": [{\"message\": \"Exception while fetching data (/trackUnion/otherArtists/items[0]/discography/popularReleasesAlbums) : Server error\", \"loc",
-  "page 5vnuJ8EopkP5dHukpOmT3L no playcount (190445 bytes)",
-  "api ae85b52a no playcount: {\"data\": null, \"errors\": [{\"message\": \"Exception while fetching data (/trackUnion/firstArtist/items[0]/discography/popularReleasesAlbums) : Server error\", \"loca",
-  "page 32oaQIN08rnsdSP8xuW0Vt no playcount (190445 bytes)"
- ],
+ "errors": [],
  "bumped": [
   {
    "name": "Still Dreaming",
@@ -29,6 +24,11 @@
    "name": "Nobody (feat. Kanye West)",
    "kworb": 9677246,
    "spotify": 9678727
+  },
+  {
+   "name": "What Would Meek Do?",
+   "kworb": 48788349,
+   "spotify": 48836714
   },
   {
    "name": "Walkin' On The Moon",
@@ -741,5 +741,5 @@
    "spotify": 145757
   }
  ],
- "seconds": 219
+ "seconds": 177
 }
