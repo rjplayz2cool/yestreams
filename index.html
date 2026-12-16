@@ -510,6 +510,12 @@ header{position:relative;z-index:auto}
 .pfTab:hover{color:#fff}.pfTab.on{color:#fff;border-bottom-color:var(--pa)}
 .pfBlock{border-radius:18px;background:#ffffff08;border:1px solid #ffffff12}
 @media(max-width:640px){.pfHead{grid-template-columns:auto 1fr;padding:0 16px 14px;gap:12px;margin-top:-40px}.pfAv{width:84px;height:84px}.pfWho{padding-top:42px}.pfHead .acctGo{display:none}.pfStrip{grid-template-columns:repeat(3,1fr)}.pfStrip div:nth-child(n+4){display:none}.pfAbout{padding:0 16px 18px}}
+.prGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:12px}
+.prCard{background:none;border:0;padding:0;text-align:left;color:#fff;cursor:pointer;font:inherit;animation:prIn .4s both;animation-delay:calc(var(--n)*30ms)}@keyframes prIn{from{opacity:0;transform:translateY(8px)}}
+.prCov{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#ffffff10;margin-bottom:8px;transition:transform .2s}.prCard:hover .prCov{transform:translateY(-3px)}.prCov img{width:100%;height:100%;object-fit:cover;display:block}
+.prS{position:absolute;right:8px;bottom:8px;min-width:40px;padding:6px;border-radius:9px;text-align:center;font:900 18px/1 'Big Shoulders Display',Impact,sans-serif;background:#222;color:#ddd;box-shadow:0 4px 14px #000a}
+.prS.hi{background:#4fd16a;color:#06170a}.prS.mid{background:#f2c94c;color:#241a00}.prS.lo{background:#eb5757;color:#2a0505}
+.prCard b{display:block;font-size:14px}.prCard small{display:block;color:#999;font-size:12px;margin-top:2px}.prCard p{margin:6px 0 0;font-size:12px;color:#bbb;font-style:italic}
 .pfBdgBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pfBdgBar h3{margin:0}
 .pfRecent{display:flex;gap:10px;flex-wrap:wrap}
 .pfSec{border-radius:16px;background:#0009;border:1px solid #ffffff1f;margin:10px 0;overflow:hidden}
@@ -2890,6 +2896,16 @@ function pfHero(u,c,own,x){
    ${c.bio||chips.length||c.link?`<div class="pfAbout">${c.bio?`<p class="pfBio">${esc(c.bio)}</p>`:''}${chips.length?`<div class="pfChips">${chips.map(x=>`<span><i>${x[0]}</i>${esc(x[1])}</span>`).join('')}</div>`:''}${c.link?`<a class="pfLink" href="${esc(c.link)}" target="_blank" rel="noopener noreferrer nofollow">${esc(c.link.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))} ↗</a>`:''}</div>`:''}
    <div class="pfStrip" id="pfStrip"><div><b>–</b><span>Level</span></div><div><b>–</b><span>Songs</span></div><div><b>–</b><span>Collections</span></div><div><b>–</b><span>YZYMNY</span></div><div><b>–</b><span>Badges</span></div></div></div>`}
 /* badges state + painters */
+/* Profile > Album Ratings: every album this user scored (album score, songs rated, their song average) */
+async function pfRatings(){const box=$('pfRates');if(!box)return;
+ if(!LIVE||!me){box.innerHTML='<p class="pfHint">Sign in to rate albums. Open any album on the Albums page and use its Ratings tab.</p>';return}
+ const {data,error}=await sb.rpc('user_album_ratings',{});if(error){box.innerHTML='<p class="pfHint">'+esc(error.message)+'</p>';return}
+ const meta=window.ALBUMS_META||[],cls=n=>n==null?'':n>=70?'hi':n>=50?'mid':'lo',list=data||[];
+ if(!list.length){box.innerHTML='<div class="pfBlock"><h3>Album Ratings</h3><p class="pfHint">You haven\'t rated anything yet. Open an album on the Albums page and go to its Ratings tab to score the album and each song.</p><button class="acctGo" type="button" id="pfGoAlb">Go to Albums</button></div>';$('pfGoAlb').onclick=()=>go('albums');return}
+ const scored=list.filter(r=>r.score!=null),avg=scored.length?Math.round(scored.reduce((a,r)=>a+r.score,0)/scored.length*10)/10:null;
+ box.innerHTML=`<div class="pfBlock"><div class="pfBdgBar"><h3>Album Ratings</h3><span class="pfHint">${list.length} album${list.length===1?'':'s'} rated${avg!=null?' · your average '+avg:''}</span></div>
+ <div class="prGrid">${list.map((r,i)=>{const a=meta.find(m=>m.id===r.album)||{name:r.name||r.album};return `<button type="button" class="prCard" data-alb="${esc(r.album)}" style="--n:${Math.min(i,20)}"><div class="prCov">${a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy">`:''}<span class="prS ${cls(r.score)}">${r.score??'–'}</span></div><b>${esc(a.name)}</b><small>${r.tracks?`${r.tracks} song${r.tracks===1?'':'s'} rated · avg ${r.trackAvg}`:'Album score only'}</small>${r.review?`<p>“${esc(r.review.slice(0,140))}${r.review.length>140?'…':''}”</p>`:''}</button>`}).join('')}</div></div>`;
+ box.querySelectorAll('[data-alb]').forEach(b=>b.onclick=()=>{go('albums');setTimeout(()=>window.Albums&&Albums.open(b.dataset.alb,'ratings'),60)})}
 const BD={list:[],by:{},feat:[],st:null,own:false};
 function bdSet(st,own){BD.st=st;BD.own=own;BD.list=window.YeBadges?YeBadges.build(st):[];BD.by={};BD.list.forEach(b=>BD.by[b.id]=b);BD.feat=((st&&st.featured)||[]).filter(id=>BD.by[id]&&BD.by[id].earned).slice(0,5)}
 function bdPaintHero(){
@@ -2968,7 +2984,7 @@ async function saveCustom(patch){
   else{const r=demoUsers.get(me.email.toLowerCase());if(r)r.custom=next}
   me.custom=next}
 let pfTabNow='overview';
-function pfTab(name){pfTabNow=name;const r=$('pfRoot');if(!r)return;r.querySelectorAll('[data-pftab]').forEach(b=>{const on=b.dataset.pftab===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});r.querySelectorAll('[data-pfpane]').forEach(p=>p.hidden=p.dataset.pfpane!==name);
+function pfTab(name){pfTabNow=name;if(name==='ratings')pfRatings();const r=$('pfRoot');if(!r)return;r.querySelectorAll('[data-pftab]').forEach(b=>{const on=b.dataset.pftab===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});r.querySelectorAll('[data-pfpane]').forEach(p=>p.hidden=p.dataset.pfpane!==name);
   if(name==='stats'&&!r._lb){r._lb=1;loadLb()}if(name==='friends')paintFr()}
 function paintProfile(){
   const root=$('pfRoot');if(!me){root.innerHTML='<p class="rlEmpty">Log in from the Account button to see your profile.</p>';return}
@@ -2977,7 +2993,7 @@ function paintProfile(){
   pfApply(root,c);root._lb=0;
   const badges=pfBadges(me,c),alb=AL.find(a=>a.name===c.favAlbum);
   root.innerHTML=`<div id="pfHeroBox">${pfHero(me,c,true)}</div>
-  <div class="pfTabs" role="tablist">${[['overview','Overview'],['badges','Badges'],['customize','Customize'],['stats','Stats'],['friends','Friends'],['account','Account']].map(t=>`<button type="button" role="tab" class="pfTab" data-pftab="${t[0]}" aria-selected="false">${t[1]}<span class="frBadge" data-fb hidden></span></button>`).join('')}</div>
+  <div class="pfTabs" role="tablist">${[['overview','Overview'],['badges','Badges'],['ratings','Album Ratings'],['customize','Customize'],['stats','Stats'],['friends','Friends'],['account','Account']].map(t=>`<button type="button" role="tab" class="pfTab" data-pftab="${t[0]}" aria-selected="false">${t[1]}<span class="frBadge" data-fb hidden></span></button>`).join('')}</div>
 
   <section class="pfPane" data-pfpane="overview">
     ${show('showBadges')?`<div class="pfBlock"><h3>Recent badges</h3><div id="pfRecent"><p class="pfHint">Loading…</p></div></div>`:''}
@@ -2986,6 +3002,8 @@ function paintProfile(){
   </section>
 
   <section class="pfPane" data-pfpane="badges" hidden><div id="pfBdg"><p class="pfHint">Loading badges…</p></div></section>
+
+  <section class="pfPane" data-pfpane="ratings" hidden><div id="pfRates"><p class="pfHint">Loading your album ratings…</p></div></section>
 
   <section class="pfPane" data-pfpane="customize" hidden>
     <div class="pfBlock"><h3>About you</h3>
@@ -4396,7 +4414,7 @@ window.PH=window.PH||{};
 function paintPill(){const p=$('nextShowPill');if(!p)return;const up=nextShow();if(!up){p.hidden=true;return}p.hidden=false;p.innerHTML='<small>Next show</small><b>'+esc(up.flag)+' '+esc(up.city)+'</b><i></i>';tickCount()}
 paintPill();setInterval(()=>{if($('tcS'))tickCount()},1000);setInterval(paintPill,36e5);
 PH.tours={show(){$('toursScreen').classList.add('activeScreen');if(!built){built=true;wire()}paint();clearInterval(timer);timer=setInterval(()=>{paintNext();paintLists();paintPins();setHL(hl)},60000)},hide(){$('toursScreen').classList.remove('activeScreen');clearInterval(timer)}};
-})();</script><script src="tours-archive-ui.js?v=1795669476" defer></script><script src="tours-yz.js?v=1794068192" defer></script><script src="data/eras-extra.js?v=1793748819" defer></script><script src="eras.js?v=1793676599" defer></script><script src="data/albums-meta.js?v=1794952295" defer></script><script src="albums.js?v=1794952295" defer></script><script src="tweets.js?v=1794967622" defer></script><script src="instagram.js?v=1794967958" defer></script><script src="calendar-day.js?v=1795796530" defer></script><script src="clothing.js?v=1794243793" defer></script><script>(()=>{
+})();</script><script src="tours-archive-ui.js?v=1795669476" defer></script><script src="tours-yz.js?v=1794068192" defer></script><script src="data/eras-extra.js?v=1793748819" defer></script><script src="eras.js?v=1793676599" defer></script><script src="data/albums-meta.js?v=1794952295" defer></script><script src="albums.js?v=1795310000" defer></script><script src="tweets.js?v=1794967622" defer></script><script src="instagram.js?v=1794967958" defer></script><script src="calendar-day.js?v=1795796530" defer></script><script src="clothing.js?v=1794243793" defer></script><script>(()=>{
 const CLS='ddW';let open=null;
 const lbl=s=>{const o=s.options[s.selectedIndex];return o?o.textContent:''};
 function close(){if(!open)return;open.menu.remove();open.btn.setAttribute('aria-expanded','false');open.wrap.classList.remove('open');open=null}

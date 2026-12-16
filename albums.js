@@ -19,6 +19,23 @@ const st=document.createElement('style');st.textContent=`
 .alScreen .eyebrow{color:var(--accent2);font-weight:800;letter-spacing:.18em;font-size:12px}
 .alScreen h1.title{font-size:clamp(40px,6vw,76px);font-weight:900;letter-spacing:-.055em;margin:4px 0}
 .alScreen .muted{color:#bbb}
+.alSort{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#aaa}.alSort select{background:#ffffff0f;color:#fff;border:1px solid #ffffff22;border-radius:12px;padding:10px 12px;font:600 14px inherit;cursor:pointer}.alSort option{color:#000}
+.alCard{position:relative}.alScore{position:absolute;top:10px;right:10px;z-index:3;min-width:38px;padding:5px 7px;border-radius:9px;font:900 15px/1 'Big Shoulders Display',Impact,sans-serif;text-align:center;color:#06170a;box-shadow:0 4px 14px #0008}
+.alScore.hi,.alUSn.hi,.alPub.hi{background:#4fd16a;color:#06170a}.alScore.mid,.alUSn.mid,.alPub.mid{background:#f2c94c;color:#241a00}.alScore.lo,.alUSn.lo,.alPub.lo{background:#eb5757;color:#2a0505}
+.alUserScore{display:flex;align-items:center;gap:12px;margin:10px 0 6px}.alUserScore small,.alRateCard small{display:block;color:#aaa;font-size:12px;margin-top:2px}.alUserScore b,.alRateCard>div b{font-size:11px;letter-spacing:.16em}
+.alUSn{width:62px;height:62px;border-radius:14px;display:grid;place-items:center;font:900 28px 'Big Shoulders Display',Impact,sans-serif;background:#ffffff14;color:#ddd;flex:none}
+.alRateTop{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:10px}@media(max-width:760px){.alRateTop{grid-template-columns:1fr}}
+.alRateCard{background:#ffffff08;border:1px solid #ffffff14;border-radius:18px;padding:16px 18px}.alRateCard h3{margin:0 0 10px}
+.alBig{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.alBig .alSIn input{width:86px;font-size:30px;height:58px}
+.alRange{flex:1;min-width:160px;accent-color:#4fd16a}.alRange.unset{opacity:.4}
+.alRateCard textarea{width:100%;min-height:76px;margin:12px 0 8px;background:#0006;border:1px solid #ffffff22;border-radius:12px;color:#fff;padding:10px 12px;font:14px/1.45 inherit;resize:vertical;box-sizing:border-box}
+.alRateBtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.alRateBtns .alGo{margin:0}
+.alSIn{display:inline-flex;align-items:baseline;gap:3px}.alSIn input{width:52px;height:34px;text-align:center;background:#0007;border:1px solid #ffffff2a;border-radius:9px;color:#fff;font:800 16px inherit;-moz-appearance:textfield;transition:border-color .2s,box-shadow .2s}.alSIn input::-webkit-inner-spin-button{-webkit-appearance:none}.alSIn i{font-style:normal;font-size:11px;color:#888}
+.alSIn input.saving{border-color:#f2c94c}.alSIn input.ok{border-color:#4fd16a;box-shadow:0 0 0 3px #4fd16a33}.alSIn input.bad{border-color:#eb5757}
+.alRateList{display:grid;gap:6px}.alRateRow{display:grid;grid-template-columns:28px 1fr auto auto;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;background:#ffffff07;animation:alIn .35s both;animation-delay:calc(var(--n,0)*18ms)}.alRateRow:hover{background:#ffffff10}.alRateRow b{font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alNum{color:#777;font-size:12px;text-align:right}
+.alPub{min-width:38px;padding:6px 6px;border-radius:8px;text-align:center;font:900 15px/1 'Big Shoulders Display',Impact,sans-serif;background:#ffffff14;color:#aaa}
+.alRevs{display:grid;gap:10px}.alRevC{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#ffffff08}.alRevC p{margin:4px 0 0;color:#ccc;white-space:pre-wrap}
+@keyframes alIn{from{opacity:0;transform:translateY(6px)}}
 .alTools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
 .alTools input{flex:1 1 260px;min-width:0;background:#ffffff0f url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23ffffff99' stroke-width='2.4' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>") no-repeat 16px center;border:1px solid #ffffff2e;border-radius:14px;padding:13px 18px 13px 46px;color:#fff;font:500 15px system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background-color .2s}
 .alTools input:focus{border-color:#ffffffa0;box-shadow:0 0 0 4px #ffffff14;background-color:#ffffff14}
@@ -168,19 +185,32 @@ function official(a){
 const albumRelease=a=>{const al=official(a);const m=al&&window.ALBUM_META&&ALBUM_META[al.spotify];return m?.releaseDate||a.released||''};
 
 /* ---------- state + list ---------- */
-let filter='all',q='',cur=null,tab='overview';
+let filter='all',q='',cur=null,tab='overview',sortBy='default';
+/* ---------- ratings (AOTY-style user scores, 0–100) ---------- */
+const cli=()=>window.supa||null;
+let SCORES=null,scoresBusy=false;
+const scoreCls=n=>n==null?'':n>=70?'hi':n>=50?'mid':'lo';
+const fmtS=n=>n==null?'NR':(Math.round(Number(n)*10)/10).toString().replace(/\.0$/,'');
+function loadScores(force){if((SCORES&&!force)||scoresBusy||!cli())return;scoresBusy=true;cli().rpc('album_scores').then(({data})=>{SCORES={};(data||[]).forEach(r=>SCORES[r.album_id]={avg:+r.avg,n:+r.n});scoresBusy=false;if(!cur&&!pg.hidden)list()},()=>{scoresBusy=false})}
+const yearOf=a=>{const r=albumRelease(a);const m=/(\d{4})/.exec(r||a.years||'');return m?+m[1]:0};
+const SORTS=[['default','Timeline'],['newest','Newest first'],['oldest','Oldest first'],['rating','Highest rated'],['ratings','Most ratings'],['files','Most files'],['az','A–Z']];
 const logo=(a)=>{const fb=`<div class="alFb">${esc(a.name)}</div>`;return a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'alFb',textContent:this.dataset.n}))" data-n="${esc(a.name)}">`:fb};
 function list(){
   cur=null;
   const qq=q.trim().toLowerCase();
-  const items=META().filter(a=>(filter==='all'||tagsOf(a).includes(filter))&&(!qq||(a.name+' '+a.alt.join(' ')+' '+a.years).toLowerCase().includes(qq)));
+  loadScores();
+  let items=META().filter(a=>(filter==='all'||tagsOf(a).includes(filter))&&(!qq||(a.name+' '+a.alt.join(' ')+' '+a.years).toLowerCase().includes(qq)));
+  const sc=a=>(SCORES||{})[a.id],base=META();
+  const cmp={newest:(x,y)=>yearOf(y)-yearOf(x),oldest:(x,y)=>(yearOf(x)||9999)-(yearOf(y)||9999),rating:(x,y)=>(sc(y)?.avg??-1)-(sc(x)?.avg??-1)||(sc(y)?.n||0)-(sc(x)?.n||0),ratings:(x,y)=>(sc(y)?.n||0)-(sc(x)?.n||0),files:(x,y)=>(countOf(y)||0)-(countOf(x)||0),az:(x,y)=>x.name.localeCompare(y.name)}[sortBy];
+  if(cmp)items=items.slice().sort((x,y)=>cmp(x,y)||base.indexOf(x)-base.indexOf(y));
   root.innerHTML=`<div class="eyebrow">DISCOGRAPHY</div><h1 class="title">ALBUMS</h1><p class="muted">Every album Ye has worked on: released, scrapped, collabs and projects he produced. Pick one for dates, alt names, tracklists, files and songs you can play.</p>
-  <div class="alTools"><input id="alQ" type="search" placeholder="Search albums or old titles…" value="${esc(q)}" aria-label="Search albums"></div>
+  <div class="alTools"><input id="alQ" type="search" placeholder="Search albums or old titles…" value="${esc(q)}" aria-label="Search albums"><label class="alSort"><span>Sort</span><select id="alSort" aria-label="Sort albums">${SORTS.map(([k,l])=>`<option value="${k}"${k===sortBy?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="alChips">${FILTERS.map(([k,l])=>`<button type="button" data-f="${k}" class="${k===filter?'on':''}">${l}</button>`).join('')}</div>
-  <div class="alGrid">${items.map((a,i)=>{const c=countOf(a);return `<button type="button" class="alCard" data-id="${esc(a.id)}" style="--i:${Math.min(i,24)}"><div class="alCov">${logo(a)}${badges(a)}</div><b>${esc(a.name)}</b><small>${esc(a.years||'')}${c?` · ${num(c)} files`:''}</small></button>`}).join('')||'<p class="muted">No albums match.</p>'}</div>`;
+  <div class="alGrid">${items.map((a,i)=>{const c=countOf(a);return `<button type="button" class="alCard" data-id="${esc(a.id)}" style="--i:${Math.min(i,24)}"><div class="alCov">${logo(a)}${badges(a)}</div>${sc(a)?`<span class="alScore ${scoreCls(sc(a).avg)}" title="User score from ${num(sc(a).n)} rating${sc(a).n===1?'':'s'}">${fmtS(sc(a).avg)}</span>`:''}<b>${esc(a.name)}</b><small>${esc(a.years||'')}${c?` · ${num(c)} files`:''}${sc(a)?` · ${num(sc(a).n)} rating${sc(a).n===1?'':'s'}`:''}</small></button>`}).join('')||'<p class="muted">No albums match.</p>'}</div>`;
   const qi=root.querySelector('#alQ');
   qi.oninput=()=>{q=qi.value;const pos=qi.selectionStart;list();const n=root.querySelector('#alQ');n.focus();n.setSelectionRange(pos,pos)};
   root.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;list()});
+  root.querySelector('#alSort').onchange=e=>{sortBy=e.target.value;list()};
   root.querySelectorAll('.alCard').forEach(b=>b.onclick=()=>open(b.dataset.id));
   if(!idx)loadArchive().then(()=>{if(!cur&&pg.hidden===false)list()}).catch(()=>{});
 }
@@ -221,10 +251,10 @@ function render(){
   const covs=coversOf(a),ready=!!idx,files=ready?SECS.reduce((n,s)=>n+rowsFor(a,s).length,0):null;
   const facts=[['Years worked on',a.years||'—'],['Rumored release',a.rumored||'—'],['Announced',a.announced||'—'],['Actual release',rel?fmtDate(rel):(tg.includes('released')||tg.includes('produced')?'—':tg.includes('reworked')?'Reworked into a later version':tg.includes('ongoing')?'Not out yet':'Never released')]];
   if(al&&al.streams)facts.push(['Spotify streams',num(al.streams)]);
-  const tabs=[['overview','Overview'],['tracklist','Tracklist'],['listen','Listen'],['files','Files'],['art','Art']];
+  const tabs=[['overview','Overview'],['ratings','Ratings'],['tracklist','Tracklist'],['listen','Listen'],['files','Files'],['art','Art']];
   root.innerHTML=`<button type="button" class="alBtn alBack" id="alBack">‹ All albums</button>
   <section class="alHero"><div class="alCovWrap"><div class="alCov" id="alCovBox">${logo(a)}${badges(a)}${covs.length>1?`<div class="alCovNav"><button type="button" id="alCovPrev" aria-label="Previous cover">‹</button><span id="alCovCount"></span><button type="button" id="alCovNext" aria-label="Next cover">›</button></div>`:''}</div><div class="alCovCap" id="alCovCap"></div></div>
-  <div><div class="eyebrow">${esc(tg.map(t=>(KIND[t]||KIND.unreleased)[0]).join(' · ').toUpperCase())}</div><h2>${esc(a.name)}</h2>
+  <div><div class="eyebrow">${esc(tg.map(t=>(KIND[t]||KIND.unreleased)[0]).join(' · ').toUpperCase())}</div><h2>${esc(a.name)}</h2><div class="alUserScore" id="alUS">${(SCORES||{})[a.id]?usBox((SCORES||{})[a.id]):usBox(null)}</div>
   ${a.alt.length?`<div class="alAlt">${a.alt.map((x,i)=>`<span style="--i:${i}">${esc(x)}</span>`).join('')}</div>`:''}
   ${a.blurb?`<p class="muted">${esc(a.blurb)}</p>`:''}
   <div class="alFacts">${facts.map(([k,v],i)=>`<div class="${v==='—'?'nil':''}" style="--i:${i}"><small>${esc(k)}</small><span>${v==='—'?'Not known yet':esc(v)}</span></div>`).join('')}</div>
@@ -240,8 +270,46 @@ function render(){
 function pane(){
   const el=root.querySelector('#alBody');if(!el||!cur)return;stopAudio();
   if(!idx){el.innerHTML='<p class="alLoad">Loading the Ye Tracker archive…</p>';return}
-  ({overview,tracklist,listen,files,art}[tab]||overview)(el,cur);
+  ({overview,tracklist,listen,files,art,ratings}[tab]||overview)(el,cur);
   el.querySelectorAll('.alRow,.alTL li,.alTLcard,.alChipsRow span,.alStats div').forEach((n,i)=>n.style.setProperty('--n',Math.min(i,30)));
+}
+function usBox(x){return `<div class="alUSn ${scoreCls(x?.avg)}">${fmtS(x?.avg)}</div><div><b>USER SCORE</b><small>${x?`Based on ${num(x.n)} rating${x.n===1?'':'s'}`:'No ratings yet. Be the first.'}</small></div>`}
+function rateTracks(a){
+  const al=official(a);let songs=[];
+  if(al&&window.Catalog){try{songs=(Catalog.songsForAlbum(al)||[]).map(x=>({key:'sp:'+String(x.spotify||'').split('/').pop(),name:x._displayTitle||x.name}))}catch{}}
+  if(!songs.length&&idx){const seen=new Set();for(const sec of ['Released','Unreleased','Recent']){for(const r of rowsFor(a,sec)){const t=(r.title||'').trim(),k=t.toLowerCase();if(!t||seen.has(k)||/^\?+$/.test(t))continue;seen.add(k);songs.push({key:'t:'+k.slice(0,180),name:t})}if(songs.length>=80)break}}
+  return songs.slice(0,80)}
+const scoreInput=(id,val,label)=>`<span class="alSIn"><input type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="–" value="${val??''}" data-s="${esc(id)}" aria-label="${esc(label)}"><i>/100</i></span>`;
+function ratings(el,a){
+  const songs=rateTracks(a),signed=!!window.currentUser,c=cli();
+  el.innerHTML=`<p class="alLoad">Loading ratings…</p>`;
+  if(!c){el.innerHTML='<p class="alNote">Ratings need the live site.</p>';return}
+  c.rpc('album_detail_ratings',{p_album:a.id}).then(({data,error})=>{
+    if(cur!==a||tab!=='ratings')return;if(error){el.innerHTML=`<p class="alNote">${esc(error.message)}</p>`;return}
+    const d=data||{},mine=d.mine||{},mt=mine.tracks||{},pt=d.tracks||{};
+    const us=root.querySelector('#alUS');if(us)us.innerHTML=usBox(d.album&&d.album.n?d.album:null);
+    el.innerHTML=`<div class="alRateTop">
+     <div class="alRateCard"><h3>Your album score</h3>${signed?`<div class="alBig">${scoreInput('album',mine.score,'Your score for '+a.name)}<input type="range" min="0" max="100" value="${mine.score??50}" id="alRange" class="alRange${mine.score==null?' unset':''}" aria-label="Score slider"></div>
+       <textarea id="alRev" maxlength="2000" placeholder="Write a short review (optional)">${esc(mine.review||'')}</textarea>
+       <div class="alRateBtns"><button type="button" class="alGo" id="alSave">Save rating</button>${mine.score!=null?'<button type="button" class="alGo ghost" id="alDel">Remove</button>':''}<span class="alNote" id="alMsg"></span></div>`
+       :'<p class="alNote">Sign in (Profile) to rate this album and its songs. Everyone can see the public scores.</p>'}</div>
+     <div class="alRateCard"><h3>Public score</h3><div class="alUserScore">${usBox(d.album&&d.album.n?d.album:null)}</div><p class="alNote">The public score is the average of every user's album score. Song scores below are averaged the same way.</p></div></div>
+    <h3>Songs${songs.length?` (${songs.length})`:''}</h3>${songs.length?`<div class="alRateList">${songs.map((t,i)=>{const p=pt[t.key];return `<div class="alRateRow" style="--n:${Math.min(i,30)}"><span class="alNum">${i+1}</span><b>${esc(t.name)}</b><span class="alPub ${scoreCls(p?.avg)}" title="${p?`${num(p.n)} rating${p.n===1?'':'s'}`:'No ratings yet'}">${p?fmtS(p.avg):'NR'}</span>${signed?scoreInput(t.key,mt[t.key],'Your score for '+t.name):''}</div>`}).join('')}</div>`:'<p class="alNote">No song list is available for this album yet, so only the album score can be rated.</p>'}
+    ${(d.reviews||[]).length?`<h3>Reviews</h3><div class="alRevs">${d.reviews.map(r=>`<div class="alRevC"><span class="alPub ${scoreCls(r.score)}">${r.score}</span><div><b>${esc(r.user||'User')}</b><p>${esc(r.review)}</p></div></div>`).join('')}</div>`:''}`;
+    if(!signed)return;
+    const msg=t=>{const m=el.querySelector('#alMsg');if(m)m.textContent=t};
+    const ain=el.querySelector('[data-s="album"]'),rng=el.querySelector('#alRange');
+    const clamp=v=>v===''?null:Math.max(0,Math.min(100,Math.round(+v)));
+    ain.oninput=()=>{const v=clamp(ain.value);if(v!=null){rng.value=v;rng.classList.remove('unset')}};
+    rng.oninput=()=>{ain.value=rng.value;rng.classList.remove('unset')};
+    el.querySelector('#alSave').onclick=async()=>{const v=clamp(ain.value);if(v==null){msg('Pick a score from 0 to 100 first.');return}
+      msg('Saving…');const {error}=await c.rpc('rate_album',{p_album:a.id,p_name:a.name,p_score:v,p_review:el.querySelector('#alRev').value});
+      if(error){msg(error.message);return}msg('Saved. It now counts toward the public score.');loadScores(true);if(tab==='ratings'&&cur===a)setTimeout(()=>ratings(el,a),700)};
+    const del=el.querySelector('#alDel');if(del)del.onclick=async()=>{await c.rpc('rate_album',{p_album:a.id,p_name:a.name,p_score:null});loadScores(true);ratings(el,a)};
+    el.querySelectorAll('.alRateRow [data-s]').forEach(inp=>{let t,last=inp.value===''?null:+inp.value;const save=async()=>{const v=clamp(inp.value);if(v===last)return;last=v;const row=inp.closest('.alRateRow'),name=row.querySelector('b').textContent;inp.classList.add('saving');
+      const {error}=await c.rpc('rate_track',{p_album:a.id,p_track:inp.dataset.s,p_name:name,p_score:v});inp.classList.remove('saving');inp.classList.toggle('bad',!!error);if(!error){inp.classList.add('ok');setTimeout(()=>inp.classList.remove('ok'),900)}};
+      inp.oninput=()=>{clearTimeout(t);t=setTimeout(save,650)};inp.onchange=()=>{clearTimeout(t);save()}});
+  });
 }
 function top(map,n){return Object.entries(map).sort((x,y)=>y[1]-x[1]).slice(0,n)}
 function splitNames(s){return s.split(/\s*(?:,|&|\band\b|\+|;)\s*/i).map(x=>x.replace(/^(feat\.?|ft\.?|with)\s+/i,'').trim()).filter(x=>x&&x.length<40&&!/^\d/.test(x))}
