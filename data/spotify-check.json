@@ -1,743 +1,745 @@
 {
- "checked": "2026-12-16 21:12:55 UTC",
+ "checked": "2026-12-17 06:05:23 UTC",
  "ok": true,
- "checked_songs": 471,
- "updated_from_spotify": 145,
+ "checked_songs": 472,
+ "updated_from_spotify": 146,
  "kworb_already_current": 326,
  "methods": {
-  "api": 471,
+  "api": 472,
   "page": 0
  },
- "errors": [
-  "api ae85b52a no playcount: {\"data\": null, \"errors\": [{\"message\": \"Exception while fetching data (/trackUnion/otherArtists/items[0]/discography/popularReleasesAlbums) : Server error\", \"loc",
-  "page 4XPzNUDXrSRjpFbd8CcQVu no playcount (190445 bytes)"
- ],
+ "errors": [],
  "bumped": [
+  {
+   "name": "Alors On Danse",
+   "kworb": 91630876,
+   "spotify": 91685515
+  },
   {
    "name": "Still Dreaming",
    "kworb": 83080306,
-   "spotify": 83619709
-  },
-  {
-   "name": "Alors On Danse",
-   "kworb": 91578719,
-   "spotify": 91630876
+   "spotify": 83707857
   },
   {
    "name": "Nobody (feat. Kanye West)",
-   "kworb": 9677246,
-   "spotify": 9678727
+   "kworb": 9678727,
+   "spotify": 9680291
   },
   {
    "name": "What Would Meek Do?",
-   "kworb": 48788349,
-   "spotify": 48836714
+   "kworb": 48836714,
+   "spotify": 48841206
   },
   {
    "name": "Walkin' On The Moon",
    "kworb": 9410811,
-   "spotify": 9414648
+   "spotify": 9416787
   },
   {
    "name": "The Bounce",
-   "kworb": 9081611,
-   "spotify": 9084855
+   "kworb": 9084855,
+   "spotify": 9088600
+  },
+  {
+   "name": "Run This Town",
+   "kworb": 871802146,
+   "spotify": 872224907
   },
   {
    "name": "Live Fast, Die Young",
    "kworb": 8339054,
-   "spotify": 8343965
-  },
-  {
-   "name": "Run This Town",
-   "kworb": 871375991,
-   "spotify": 871802146
+   "spotify": 8348839
   },
   {
    "name": "Birthday Song",
    "kworb": 93423249,
-   "spotify": 93438167
+   "spotify": 93453218
   },
   {
    "name": "No Bad News (feat. Kanye West)",
    "kworb": 8369767,
-   "spotify": 8375439
+   "spotify": 8378485
   },
   {
    "name": "Kids See Ghosts",
    "kworb": 95419316,
-   "spotify": 95449289
+   "spotify": 95460461
   },
   {
    "name": "Welcome To The World",
    "kworb": 9150593,
-   "spotify": 9153691
+   "spotify": 9155651
   },
   {
    "name": "Wouldn't You Like to Ride",
    "kworb": 4785380,
-   "spotify": 4807977
+   "spotify": 4816083
   },
   {
    "name": "Down (feat. Kanye West)",
-   "kworb": 8819525,
-   "spotify": 8821111
+   "kworb": 8821111,
+   "spotify": 8822715
+  },
+  {
+   "name": "One Minute (feat. Kanye West & Travis Barker)",
+   "kworb": 85790819,
+   "spotify": 85811173
+  },
+  {
+   "name": "Jukebox Joints (feat. Joe Fox & Kanye West)",
+   "kworb": 352344331,
+   "spotify": 352518354
+  },
+  {
+   "name": "Make Her Say",
+   "kworb": 8411940,
+   "spotify": 8413901
   },
   {
    "name": "Wouldn't You Like To…",
    "kworb": 6073842,
-   "spotify": 6082723
+   "spotify": 6086657
   },
   {
-   "name": "Make Her Say",
-   "kworb": 8409960,
-   "spotify": 8411940
-  },
-  {
-   "name": "One Minute (feat. Kanye West & Travis Barker)",
-   "kworb": 85772479,
-   "spotify": 85790819
+   "name": "E.T.",
+   "kworb": 362541576,
+   "spotify": 362706984
   },
   {
    "name": "act iii: on god? (she like) (feat. Kanye West) - remix",
    "kworb": 8018980,
-   "spotify": 8031186
+   "spotify": 8033255
   },
   {
-   "name": "Jukebox Joints (feat. Joe Fox & Kanye West)",
-   "kworb": 352156440,
-   "spotify": 352344331
+   "name": "Everyone Nose (All The Girls Standing In The Line For The Bathroom) - Remix",
+   "kworb": 7365130,
+   "spotify": 7367877
   },
   {
-   "name": "Put On",
-   "kworb": 349146441,
-   "spotify": 349294111
-  },
-  {
-   "name": "E.T.",
-   "kworb": 362380015,
-   "spotify": 362541576
+   "name": "Put On - Album Version (Edited)",
+   "kworb": 349294111,
+   "spotify": 349452027
   },
   {
    "name": "The Killing Season (feat. Kanye West, Consequence & Talib Kweli)",
    "kworb": 9033135,
-   "spotify": 9034835
+   "spotify": 9035700
   },
   {
-   "name": "Everyone Nose (All The Girls Standing In The Line For The Bathroom) - Remix",
-   "kworb": 7336465,
-   "spotify": 7365130
+   "name": "Wouldn't Get Far",
+   "kworb": 69463729,
+   "spotify": 69494803
+  },
+  {
+   "name": "40 Nights",
+   "kworb": 2667915,
+   "spotify": 2674485
   },
   {
    "name": "Don't Like.1",
-   "kworb": 315027950,
-   "spotify": 315171888
+   "kworb": 315171888,
+   "spotify": 315321129
   },
   {
    "name": "Freeee (Ghost Town Pt. 2)",
    "kworb": 84804622,
-   "spotify": 84835107
+   "spotify": 84846402
   },
   {
-   "name": "Wouldn't Get Far",
-   "kworb": 69435450,
-   "spotify": 69463729
+   "name": "Lollipop - Remix",
+   "kworb": 7280666,
+   "spotify": 7282692
   },
   {
-   "name": "40 Nights",
-   "kworb": 2661513,
-   "spotify": 2667915
+   "name": "Mula",
+   "kworb": 8778187,
+   "spotify": 8779141
+  },
+  {
+   "name": "American Boy",
+   "kworb": 1202794677,
+   "spotify": 1203353880
   },
   {
    "name": "Sanctified",
    "kworb": 43606597,
-   "spotify": 43610741
-  },
-  {
-   "name": "Lollipop - Remix",
-   "kworb": 7278570,
-   "spotify": 7280666
-  },
-  {
-   "name": "American Boy",
-   "kworb": 1202232122,
-   "spotify": 1202794677
-  },
-  {
-   "name": "Mula",
-   "kworb": 8777267,
-   "spotify": 8778187
-  },
-  {
-   "name": "Dreamin Of The Past (feat. Kanye West)",
-   "kworb": 62700032,
-   "spotify": 62896844
+   "spotify": 43615429
   },
   {
    "name": "Erase Me - Main",
-   "kworb": 395814579,
-   "spotify": 395873041
+   "kworb": 395873041,
+   "spotify": 395935317
+  },
+  {
+   "name": "Swagga Like Us",
+   "kworb": 62496703,
+   "spotify": 62522556
+  },
+  {
+   "name": "Because Of You - Remix",
+   "kworb": 26808994,
+   "spotify": 26822508
+  },
+  {
+   "name": "Ego (feat. Kanye West)",
+   "kworb": 8432503,
+   "spotify": 8433297
   },
   {
    "name": "Down And Out",
    "kworb": 60911715,
-   "spotify": 60944814
+   "spotify": 60963443
   },
   {
-   "name": "Rock N Roll (feat. Kanye West & Kid Cudi)",
-   "kworb": 36270999,
-   "spotify": 36337472
+   "name": "Dreamin Of The Past (feat. Kanye West)",
+   "kworb": 62896844,
+   "spotify": 62913259
   },
   {
-   "name": "Swagga Like Us",
-   "kworb": 62475725,
-   "spotify": 62496703
-  },
-  {
-   "name": "Because Of You - Remix",
-   "kworb": 26796392,
-   "spotify": 26808994
+   "name": "LA Monster",
+   "kworb": 1962862,
+   "spotify": 1966667
   },
   {
    "name": "Knock You Down",
    "kworb": 512747162,
-   "spotify": 513125747
+   "spotify": 513333757
+  },
+  {
+   "name": "Rock N Roll (feat. Kanye West & Kid Cudi)",
+   "kworb": 36337472,
+   "spotify": 36343179
   },
   {
    "name": "LOSING YOUR MIND",
    "kworb": 13926486,
-   "spotify": 14012120
+   "spotify": 14024795
+  },
+  {
+   "name": "Number One",
+   "kworb": 26980186,
+   "spotify": 26990081
+  },
+  {
+   "name": "Deuces Remix (feat. Drake & Kanye West)",
+   "kworb": 5204146,
+   "spotify": 5206231
   },
   {
    "name": "Digital Girl (feat. Kanye West & The-Dream)",
    "kworb": 2848366,
-   "spotify": 2868317
+   "spotify": 2871296
   },
   {
    "name": "Reborn",
    "kworb": 366428938,
-   "spotify": 366580918
+   "spotify": 366635989
   },
   {
    "name": "Clique",
    "kworb": 372360748,
-   "spotify": 372418762
+   "spotify": 372484570
   },
   {
-   "name": "LA Monster",
-   "kworb": 1959098,
-   "spotify": 1962862
-  },
-  {
-   "name": "Ego (feat. Kanye West)",
-   "kworb": 8431718,
-   "spotify": 8432503
-  },
-  {
-   "name": "Deuces Remix (feat. Drake & Kanye West)",
-   "kworb": 5202186,
-   "spotify": 5204146
-  },
-  {
-   "name": "Number One",
-   "kworb": 26970532,
-   "spotify": 26980186
+   "name": "Deuces Remix (feat. Drake, T.I., Kanye West, Fabolous, Rick Ross & André 3000)",
+   "kworb": 22787662,
+   "spotify": 22797263
   },
   {
    "name": "Back Like That Remix - Remix",
    "kworb": 24237478,
-   "spotify": 24419484
+   "spotify": 24426348
   },
   {
    "name": "They Say",
    "kworb": 19829273,
-   "spotify": 19853702
+   "spotify": 19863087
   },
   {
    "name": "HAPPY",
    "kworb": 3328648,
-   "spotify": 3332276
+   "spotify": 3333607
   },
   {
-   "name": "Deuces Remix (feat. Drake, T.I., Kanye West, Fabolous, Rick Ross & André 3000)",
-   "kworb": 22778699,
-   "spotify": 22787662
+   "name": "Fortunate (Feat. Kanye West, Dreezy & CHLLER)",
+   "kworb": 3696450,
+   "spotify": 3697870
   },
   {
    "name": "Blessings - Extended Version",
    "kworb": 70263593,
-   "spotify": 70271437
+   "spotify": 70279766
   },
   {
    "name": "Thank You",
    "kworb": 30735562,
-   "spotify": 30743736
+   "spotify": 30748328
+  },
+  {
+   "name": "Back Like That - Remix",
+   "kworb": 24419484,
+   "spotify": 24426348
+  },
+  {
+   "name": "New God Flow.1",
+   "kworb": 25432622,
+   "spotify": 25438754
   },
   {
    "name": "Southside",
    "kworb": 3051952,
-   "spotify": 3056456
+   "spotify": 3058187
   },
   {
    "name": "Start It Up",
    "kworb": 27558927,
-   "spotify": 27576221
+   "spotify": 27581170
   },
   {
-   "name": "New God Flow.1",
-   "kworb": 25426688,
-   "spotify": 25432622
+   "name": "Piss On Your Grave (feat. Kanye West)",
+   "kworb": 59742795,
+   "spotify": 59752595
   },
   {
    "name": "Put On - Album Version (Edited)",
    "kworb": 1529052,
-   "spotify": 1530865
-  },
-  {
-   "name": "Fortunate (Feat. Kanye West, Dreezy & CHLLER)",
-   "kworb": 3694761,
-   "spotify": 3696450
-  },
-  {
-   "name": "Back Like That - Remix",
-   "kworb": 24413002,
-   "spotify": 24419484
+   "spotify": 1532712
   },
   {
    "name": "All Your Fault",
    "kworb": 65593387,
-   "spotify": 65600845
+   "spotify": 65609199
   },
   {
    "name": "Kinda Like a Big Deal (feat. Kanye West)",
    "kworb": 3499687,
-   "spotify": 3509593
-  },
-  {
-   "name": "Piss On Your Grave (feat. Kanye West)",
-   "kworb": 59733093,
-   "spotify": 59742795
+   "spotify": 3510794
   },
   {
    "name": "American Boy - Brooks Remix",
-   "kworb": 8459441,
-   "spotify": 8459765
+   "kworb": 8459765,
+   "spotify": 8460126
+  },
+  {
+   "name": "Mixed Personalities (feat. Kanye West)",
+   "kworb": 503143212,
+   "spotify": 503246656
+  },
+  {
+   "name": "USE THIS GOSPEL (feat. Kanye West & Eminem) - REMIX",
+   "kworb": 27068582,
+   "spotify": 27072860
   },
   {
    "name": "Marvin & Chardonnay",
    "kworb": 58377092,
-   "spotify": 58383976
+   "spotify": 58391895
+  },
+  {
+   "name": "Pussy Print (feat. Kanye West)",
+   "kworb": 41323850,
+   "spotify": 41325612
+  },
+  {
+   "name": "This Ain't A Scene, It's An Arms Race - Kanye West Remix (Explicit Main Verson)",
+   "kworb": 3164554,
+   "spotify": 3165859
   },
   {
    "name": "Pray 4 Me [Feat. Kanye West]",
-   "kworb": 5630457,
-   "spotify": 5632032
-  },
-  {
-   "name": "Mixed Personalities (feat. Kanye West)",
-   "kworb": 503041549,
-   "spotify": 503143212
+   "kworb": 5632032,
+   "spotify": 5633071
   },
   {
    "name": "Gettin' It In",
    "kworb": 2546200,
-   "spotify": 2581265
-  },
-  {
-   "name": "USE THIS GOSPEL (feat. Kanye West & Eminem) - REMIX",
-   "kworb": 27064017,
-   "spotify": 27068582
-  },
-  {
-   "name": "Pussy Print (feat. Kanye West)",
-   "kworb": 41322195,
-   "spotify": 41323850
+   "spotify": 2582466
   },
   {
    "name": "Eyez Closed",
-   "kworb": 2114379,
-   "spotify": 2115722
+   "kworb": 2115722,
+   "spotify": 2117034
   },
   {
    "name": "Slow Jamz (feat. Kanye West & Jamie Foxx)",
    "kworb": 117740758,
-   "spotify": 117910757
+   "spotify": 117967721
   },
   {
-   "name": "Let's Get Married (feat. Kanye West) - Reception Remix",
-   "kworb": 1583366,
-   "spotify": 1594399
+   "name": "Drunk in Love Remix (feat. JAŸ-Z & Kanye West)",
+   "kworb": 163386793,
+   "spotify": 163442990
+  },
+  {
+   "name": "My Baby",
+   "kworb": 3562417,
+   "spotify": 3563442
+  },
+  {
+   "name": "I Wish You Would",
+   "kworb": 28991609,
+   "spotify": 28994656
+  },
+  {
+   "name": "Figure It Out",
+   "kworb": 37117119,
+   "spotify": 37119105
   },
   {
    "name": "Extravaganza (feat. Kanye West)",
    "kworb": 3983364,
-   "spotify": 3989619
-  },
-  {
-   "name": "My Baby",
-   "kworb": 3561445,
-   "spotify": 3562417
-  },
-  {
-   "name": "Drunk in Love Remix (feat. JAŸ-Z & Kanye West)",
-   "kworb": 163333163,
-   "spotify": 163386793
+   "spotify": 3990500
   },
   {
    "name": "Supernova",
    "kworb": 25390456,
-   "spotify": 25393801
+   "spotify": 25397347
   },
   {
    "name": "Cold.1",
    "kworb": 19521528,
-   "spotify": 19525709
+   "spotify": 19530045
+  },
+  {
+   "name": "Let's Get Married (feat. Kanye West) - Reception Remix",
+   "kworb": 1594399,
+   "spotify": 1595431
   },
   {
    "name": "Talk About Our Love (feat. Kanye West)",
    "kworb": 13696804,
-   "spotify": 13701797
+   "spotify": 13707208
+  },
+  {
+   "name": "Ego Death (feat. Kanye West, FKA twigs & Skrillex)",
+   "kworb": 188490922,
+   "spotify": 188531590
   },
   {
    "name": "Castro (feat. Kanye West, Big Sean, Quavo & 2 Chainz)",
    "kworb": 43171576,
-   "spotify": 43177931
-  },
-  {
-   "name": "I Wish You Would",
-   "kworb": 28988516,
-   "spotify": 28991609
-  },
-  {
-   "name": "Figure It Out",
-   "kworb": 37115252,
-   "spotify": 37117119
+   "spotify": 43178826
   },
   {
    "name": "4th Dimension",
    "kworb": 243006169,
-   "spotify": 243087026
-  },
-  {
-   "name": "This Ain't A Scene, It's An Arms Race - Kanye West Remix (Explicit Main Verson)",
-   "kworb": 3163286,
-   "spotify": 3164554
-  },
-  {
-   "name": "Ego Death (feat. Kanye West, FKA twigs & Skrillex)",
-   "kworb": 188450733,
-   "spotify": 188490922
+   "spotify": 243116385
   },
   {
    "name": "THat Part",
    "kworb": 248873611,
-   "spotify": 248917953
+   "spotify": 248943271
   },
   {
    "name": "Buy U A Drank (Shawty Snappin') (feat. Kanye West) - Remix",
-   "kworb": 10514818,
-   "spotify": 10530689
+   "kworb": 10530689,
+   "spotify": 10534517
+  },
+  {
+   "name": "Tiimmy Turner - Remix",
+   "kworb": 60022185,
+   "spotify": 60026487
+  },
+  {
+   "name": "Ego (feat. Kanye West) - Remix",
+   "kworb": 20147477,
+   "spotify": 20150635
+  },
+  {
+   "name": "Blazin",
+   "kworb": 20166457,
+   "spotify": 20169423
+  },
+  {
+   "name": "Number One (feat. Kanye West)",
+   "kworb": 17066009,
+   "spotify": 17069298
   },
   {
    "name": "Amen",
-   "kworb": 4623731,
-   "spotify": 4628993
+   "kworb": 4628993,
+   "spotify": 4629521
   },
   {
    "name": "Maybach Music 2",
    "kworb": 12931319,
-   "spotify": 12934275
+   "spotify": 12937561
   },
   {
-   "name": "Ego (feat. Kanye West) - Remix",
-   "kworb": 20144527,
-   "spotify": 20147477
+   "name": "Go Hard (Remix)",
+   "kworb": 3383019,
+   "spotify": 3383668
   },
   {
-   "name": "M.P.A.",
-   "kworb": 23672437,
-   "spotify": 23694567
+   "name": "Track 6 (feat. Kanye West, Anderson .Paak & Thundercat)",
+   "kworb": 15492423,
+   "spotify": 15495375
   },
   {
-   "name": "Blazin",
-   "kworb": 20163575,
-   "spotify": 20166457
+   "name": "Jesus Piece",
+   "kworb": 15334649,
+   "spotify": 15337912
   },
   {
    "name": "Billie Jean (2008 Kanye West Mix) (feat. Kanye West) - Thriller 25th Anniversary Remix",
-   "kworb": 10949128,
-   "spotify": 10952361
-  },
-  {
-   "name": "Tiimmy Turner - Remix",
-   "kworb": 60018170,
-   "spotify": 60022185
+   "kworb": 10952361,
+   "spotify": 10955856
   },
   {
    "name": "everything",
    "kworb": 19363853,
-   "spotify": 19375226
+   "spotify": 19377218
   },
   {
-   "name": "Number One (feat. Kanye West)",
-   "kworb": 17062937,
-   "spotify": 17066009
+   "name": "M.P.A.",
+   "kworb": 23694567,
+   "spotify": 23696550
   },
   {
    "name": "Punch Drunk Love",
    "kworb": 2446966,
-   "spotify": 2448607
+   "spotify": 2449293
+  },
+  {
+   "name": "American Boy - Lost Frequencies Remix",
+   "kworb": 20926540,
+   "spotify": 20928607
   },
   {
    "name": "Side 2 Side (feat. Kayne West & Project Pat)",
-   "kworb": 2402999,
-   "spotify": 2409217
+   "kworb": 2409217,
+   "spotify": 2409815
+  },
+  {
+   "name": "SMUCKERS (feat. Lil Wayne & Kanye West)",
+   "kworb": 181321876,
+   "spotify": 181346301
   },
   {
    "name": "Cops Shot The Kid",
    "kworb": 24920409,
-   "spotify": 24929914
+   "spotify": 24931570
+  },
+  {
+   "name": "Confessions Part II Remix (feat. Shyne, Twista & Kanye West)",
+   "kworb": 14382878,
+   "spotify": 14385614
   },
   {
    "name": "KANGA (feat. Kanye West)",
    "kworb": 58454494,
-   "spotify": 58457320
+   "spotify": 58460338
+  },
+  {
+   "name": "If I Ain't Got You - Kanye West Radio Mix #1",
+   "kworb": 2421258,
+   "spotify": 2421773
+  },
+  {
+   "name": "Love Yourself",
+   "kworb": 6779260,
+   "spotify": 6779479
+  },
+  {
+   "name": "Watch (feat. Lil Uzi Vert & Kanye West)",
+   "kworb": 229551459,
+   "spotify": 229570994
   },
   {
    "name": "Feel A Way (feat. Kanye West & Brent Faiyaz)",
    "kworb": 19240477,
-   "spotify": 19242567
+   "spotify": 19244786
   },
   {
-   "name": "Confessions Part II Remix (feat. Shyne, Twista & Kanye West)",
-   "kworb": 14380339,
-   "spotify": 14382878
+   "name": "Make Her Say",
+   "kworb": 120214754,
+   "spotify": 120239210
   },
   {
-   "name": "Love Yourself",
-   "kworb": 6779033,
-   "spotify": 6779260
-  },
-  {
-   "name": "SMUCKERS (feat. Lil Wayne & Kanye West)",
-   "kworb": 181298622,
-   "spotify": 181321876
-  },
-  {
-   "name": "Go Hard (Remix)",
-   "kworb": 3382445,
-   "spotify": 3383019
-  },
-  {
-   "name": "Jesus Piece",
-   "kworb": 15331733,
-   "spotify": 15334649
-  },
-  {
-   "name": "If I Ain't Got You - Kanye West Radio Mix #1",
-   "kworb": 2420720,
-   "spotify": 2421258
+   "name": "Go2DaMoon (feat. Kanye West)",
+   "kworb": 156452258,
+   "spotify": 156474544
   },
   {
    "name": "In For The Kill",
    "kworb": 1753634,
-   "spotify": 1757640
-  },
-  {
-   "name": "Watch (feat. Lil Uzi Vert & Kanye West)",
-   "kworb": 229532600,
-   "spotify": 229551459
+   "spotify": 1758243
   },
   {
    "name": "Hurry",
    "kworb": 27271382,
-   "spotify": 27283978
-  },
-  {
-   "name": "Make Her Say",
-   "kworb": 120190717,
-   "spotify": 120214754
-  },
-  {
-   "name": "American Boy - Lost Frequencies Remix",
-   "kworb": 20924374,
-   "spotify": 20926540
+   "spotify": 27285233
   },
   {
    "name": "Ballin (feat. Kanye West)",
    "kworb": 6479106,
-   "spotify": 6479278
-  },
-  {
-   "name": "Go2DaMoon (feat. Kanye West)",
-   "kworb": 156430797,
-   "spotify": 156452258
+   "spotify": 6479454
   },
   {
    "name": "To The World",
    "kworb": 16936290,
-   "spotify": 16938149
+   "spotify": 16940093
   },
   {
    "name": "Cudi Montage",
    "kworb": 127704926,
-   "spotify": 127762915
+   "spotify": 127784431
+  },
+  {
+   "name": "Guard Down (feat. Kanye West & Diddy)",
+   "kworb": 3336395,
+   "spotify": 3336698
   },
   {
    "name": "Therapy (feat. Kanye West)",
-   "kworb": 2372312,
-   "spotify": 2373781
+   "kworb": 2373781,
+   "spotify": 2374179
   },
   {
    "name": "The One",
    "kworb": 12467201,
-   "spotify": 12468976
+   "spotify": 12470834
   },
   {
    "name": "Mercy.1",
-   "kworb": 132837532,
-   "spotify": 132853757
+   "kworb": 132853757,
+   "spotify": 132870519
+  },
+  {
+   "name": "I Won (feat. Kanye West)",
+   "kworb": 103287454,
+   "spotify": 103304690
+  },
+  {
+   "name": "Hate",
+   "kworb": 10464649,
+   "spotify": 10466791
   },
   {
    "name": "Feel The Love",
    "kworb": 146276222,
-   "spotify": 146315020
+   "spotify": 146329475
   },
   {
    "name": "Start The Show",
    "kworb": 1169245,
-   "spotify": 1170123
+   "spotify": 1170523
   },
   {
-   "name": "Guard Down (feat. Kanye West & Diddy)",
-   "kworb": 3336062,
-   "spotify": 3336395
-  },
-  {
-   "name": "I Won (feat. Kanye West)",
-   "kworb": 103270403,
-   "spotify": 103287454
-  },
-  {
-   "name": "Hate",
-   "kworb": 10463009,
-   "spotify": 10464649
+   "name": "Deuces Remix (feat. Drake, Kanye West & André 3000)",
+   "kworb": 17553780,
+   "spotify": 17555135
   },
   {
    "name": "All We Got (feat. Kanye West & Chicago Children's Choir)",
    "kworb": 185053384,
-   "spotify": 185128267
+   "spotify": 185141913
   },
   {
    "name": "Fire",
    "kworb": 101444042,
-   "spotify": 101479337
-  },
-  {
-   "name": "Deuces Remix (feat. Drake, Kanye West & André 3000)",
-   "kworb": 17552491,
-   "spotify": 17553780
+   "spotify": 101492736
   },
   {
    "name": "Plain Jane",
    "kworb": 2230768,
-   "spotify": 2231248
+   "spotify": 2231527
+  },
+  {
+   "name": "Tell The Vision (feat. Kanye West & Pusha T)",
+   "kworb": 114900326,
+   "spotify": 114913592
   },
   {
    "name": "Marvin & Chardonnay (10th Anniversary) feat. Kanye West & Roscoe Dash",
    "kworb": 553674,
-   "spotify": 553949
+   "spotify": 554245
+  },
+  {
+   "name": "Feel Me (feat. Kanye West)",
+   "kworb": 24924918,
+   "spotify": 24925678
   },
   {
    "name": "One Man Can Change The World",
    "kworb": 158321743,
-   "spotify": 158331191
+   "spotify": 158341372
   },
   {
    "name": "MAMA (feat. Nicki Minaj & Kanye West)",
    "kworb": 152518555,
-   "spotify": 152527555
-  },
-  {
-   "name": "Tell The Vision (feat. Kanye West & Pusha T)",
-   "kworb": 114888087,
-   "spotify": 114900326
+   "spotify": 152537267
   },
   {
    "name": "Smack DVD [Feat. Kanye West]",
-   "kworb": 16989556,
-   "spotify": 16991063
-  },
-  {
-   "name": "Feel Me (feat. Kanye West)",
-   "kworb": 24924191,
-   "spotify": 24924918
+   "kworb": 16991063,
+   "spotify": 16991911
   },
   {
    "name": "One Man Can Change The World - Rudimental Remix",
    "kworb": 2359503,
-   "spotify": 2359568
+   "spotify": 2359620
   },
   {
    "name": "American Boy - Lost Frequencies Remix / Extended",
-   "kworb": 1677995,
-   "spotify": 1678092
+   "kworb": 1678092,
+   "spotify": 1678169
   },
   {
    "name": "Drive Slow (feat. Kanye West and GLC) - Screwed and Chopped",
    "kworb": 288016,
-   "spotify": 288513
+   "spotify": 288586
   },
   {
    "name": "Southside - Edited Album Version",
    "kworb": 574801,
-   "spotify": 574976
+   "spotify": 575054
   },
   {
    "name": "American Boy - Brooks Remix / Extended",
-   "kworb": 2272272,
-   "spotify": 2272338
+   "kworb": 2272338,
+   "spotify": 2272385
   },
   {
    "name": "KEEP IT BURNIN (feat. Kanye West) - Instrumental",
-   "kworb": 315977,
-   "spotify": 316056
+   "kworb": 316056,
+   "spotify": 316137
   },
   {
    "name": "I'ma Get You",
    "kworb": 214836,
-   "spotify": 215030
+   "spotify": 215083
   },
   {
    "name": "Knock You Down - Bimbo Jones Radio Remix",
    "kworb": 710050,
-   "spotify": 710097
+   "spotify": 710124
   },
   {
    "name": "Birthday Song - Chopped Not Slopped",
    "kworb": 550878,
-   "spotify": 550897
+   "spotify": 550916
   },
   {
    "name": "Knock You Down - Moto Blanco Club Remix",
    "kworb": 331635,
-   "spotify": 331664
+   "spotify": 331680
   },
   {
    "name": "What It Is (feat. Kanye West & Lil Wayne)",
    "kworb": 235438,
-   "spotify": 235456
+   "spotify": 235472
   },
   {
    "name": "Knock You Down - Electrolitz Remix feat. Rye Rye - Main Mix",
    "kworb": 127172,
-   "spotify": 127182
+   "spotify": 127185
   },
   {
    "name": "I Aint Goin' Nowhere",
    "kworb": 145753,
-   "spotify": 145757
+   "spotify": 145758
   }
  ],
- "seconds": 189
+ "seconds": 164
 }
