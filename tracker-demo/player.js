@@ -21,7 +21,8 @@ async function load() {
   d.rows.forEach((x, i) => {
     if (typeof x === 'number') { ROWS.push({ ...ROWS[x], s: SECS.indexOf('Recent'), i, n: x }); return; }
     const [s, e, t, v, c, a, len, file, leak, av, q, ids, o, m] = x;
-    ROWS.push({ s, e, t, v, c, a, len, file, leak, av, q, ids, o, m, i, n: i });
+    const pic = ids.length && q === 'Not Available' && /^(Confirmed|Rumored|Conflicting Sources)$/.test(av);
+    ROWS.push({ s, e, t, v, c, a, len, file, leak, av, q, ids: pic ? [] : ids, o: pic ? [...ids.map(x => 'https://imgur.gg/f/' + x), ...o] : o, pic, m, i, n: i });
   });
   for (const r of ROWS) {
     r.ids.forEach((id, f) => { if (!byId.has(id)) byId.set(id, { r, f }); });
@@ -88,7 +89,7 @@ function pick() {
 function rowHTML(r, g, kid) {
   const on = cur && r.ids.includes(cur), many = g && g.rows.length > 1, lead = many && !kid;
   const sub = [query || sec === SECS.indexOf('Recent') ? ERAS[r.e].name : '', clean(r.c)].filter(Boolean).join(', ');
-  const ex = !r.ids.length && r.o.length ? `<span class="exlinks">${r.o.slice(0, 2).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(host(u))}</a>`).join('')}</span>` : '';
+  const ex = !r.ids.length && r.o.length ? `<span class="exlinks">${r.o.slice(0, 2).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${r.pic && u.includes('imgur.gg') ? 'See the proof' : esc(host(u))}</a>`).join('')}</span>` : '';
   return `<div class="row${on ? ' on' : ''}${r.ids.length ? '' : ' no'}" data-r="${r.i}">
     ${r.ids.length ? `<button class="go" type="button" data-play aria-label="Play ${esc(r.t)} ${esc(r.v)}">${on ? IC.eq : IC.play}</button>` : '<span class="go"></span>'}
     <div><div class="tt">${mark(r.m)}${esc(r.t)}${r.v && !lead ? `<span class="v">${esc(r.v)}</span>` : ''}${lead ? `<button class="more" type="button" data-more aria-expanded="${openG.has(g.k)}">${g.rows.length} versions${IC.down}</button>` : ''}</div>${sub ? `<div class="cr">${esc(sub)}</div>` : ''}${ex}</div>
@@ -122,13 +123,42 @@ function link(id) {
   if (!linkP.has(id)) { const p = fetch('https://imgur.gg/api/file/' + encodeURIComponent(id)).then(r => r.ok ? r.json() : null).then(j => j && j.cdnUrl ? j : null).catch(() => null); linkP.set(id, p); p.then(v => v || linkP.delete(id)); }
   return linkP.get(id);
 }
-const canPlay = f => (/^(audio|video)\//.test(f.type || '') || /\.(mp3|m4a|aac|wav|flac|ogg|opus|mp4)$/i.test(f.name || '')) && !/aiff?/i.test((f.type || '') + ' ' + (f.name || '').split('.').pop());
+const canPlay = f => /^(audio|video)\//.test(f.type || '') || /\.(mp3|m4a|aac|wav|flac|ogg|opus|mp4|aiff?|aifc)$/i.test(f.name || '');
+const isAiff = f => /aif/i.test(f.type || '') || /\.(aiff?|aifc)$/i.test(f.name || '');
+/* Browsers other than Safari can't play AIFF, but it's plain audio samples in a different wrapper:
+   re-wrap it as WAV here. The last few are kept so going back is instant. */
+const wavs = new Map(), nativeAiff = !!A.canPlayType('audio/aiff');
+async function source(id, f, onPct) {
+  if (!isAiff(f) || nativeAiff) return f.cdnUrl;
+  if (!wavs.has(id)) {
+    const p = (async () => {
+      const res = await fetch(f.cdnUrl); if (!res.ok) throw new Error('fetch'); const tot = +res.headers.get('content-length') || f.size || 0, rd = res.body.getReader(), parts = []; let got = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (tot) wavPct.get(id)?.(got / tot); }
+      const buf = new Uint8Array(got); let o = 0; for (const x of parts) { buf.set(x, o); o += x.length; } return URL.createObjectURL(aiffToWav(buf.buffer));
+    })();
+    wavs.set(id, p); p.catch(() => wavs.delete(id)); if (wavs.size > 4) { const k = [...wavs.keys()].find(x => x !== cur && x !== id); const old = wavs.get(k); wavs.delete(k); old?.then(u => URL.revokeObjectURL(u), () => {}); }
+  }
+  if (onPct) wavPct.set(id, onPct); return wavs.get(id);
+}
+const wavPct = new Map();
+function aiffToWav(ab) {
+  const d = new DataView(ab), tag = o => String.fromCharCode(d.getUint8(o), d.getUint8(o + 1), d.getUint8(o + 2), d.getUint8(o + 3)); if (tag(0) !== 'FORM') throw new Error('not aiff');
+  let ch, bits, rate, comp = 'NONE', from = 0, len = 0;
+  for (let o = 12; o + 8 <= ab.byteLength;) { const k = tag(o), n = d.getUint32(o + 4), b = o + 8; if (k === 'COMM') { ch = d.getUint16(b); bits = d.getUint16(b + 6); rate = Math.round(d.getUint32(b + 10) * 2 ** ((d.getUint16(b + 8) & 0x7fff) - 16383 - 31)); if (tag(8) === 'AIFC') comp = tag(b + 18); } else if (k === 'SSND') { from = b + 8 + d.getUint32(b); len = Math.min(n - 8, ab.byteLength - from); } o = b + n + (n & 1); }
+  const by = Math.ceil(bits / 8), fl = /^fl(32|64)$/i.test(comp); if (!from || !ch || !(fl || ['NONE', 'twos', 'sowt'].includes(comp))) throw new Error('unsupported aiff');
+  len -= len % (by * ch); const u = new Uint8Array(ab, from, len);
+  if (comp !== 'sowt') { if (by === 2) for (let i = 0; i < len; i += 2) { const t = u[i]; u[i] = u[i + 1]; u[i + 1] = t; } else if (by === 3) for (let i = 0; i < len; i += 3) { const t = u[i]; u[i] = u[i + 2]; u[i + 2] = t; } else if (by === 1) for (let i = 0; i < len; i++) u[i] ^= 128; else for (let i = 0; i < len; i += by) u.subarray(i, i + by).reverse(); }
+  const h = new DataView(new ArrayBuffer(44)), S = (o, t) => [...t].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)));
+  S(0, 'RIFF'); h.setUint32(4, 36 + len, true); S(8, 'WAVEfmt '); h.setUint32(16, 16, true); h.setUint16(20, fl ? 3 : 1, true); h.setUint16(22, ch, true); h.setUint32(24, rate, true); h.setUint32(28, rate * ch * by, true); h.setUint16(32, ch * by, true); h.setUint16(34, by * 8, true); S(36, 'data'); h.setUint32(40, len, true);
+  return new Blob([h, u], { type: 'audio/wav' });
+}
 const track = id => byId.get(id);
 async function play(id, pos = 0, auto = true) {
   const my = ++tok; cur = id; busy = auto; peaks = null; endCompare(true); A.pause(); ui(); refreshRows(); save();
   const f = await link(id); if (my !== tok) return;
   if (!f || !canPlay(f)) return bad(f ? 'can’t play in a browser' : 'didn’t load from imgur.gg', auto);
-  A.src = f.cdnUrl; A.dataset.id = id; if (pos) A.currentTime = pos;
+  let src; try { src = await source(id, f, p => { if (cur === id && busy) $('#barS').textContent = `Loading a lossless file, ${Math.round(p * 100)}%`; }); } catch { return my === tok && bad('didn’t load from imgur.gg', auto); } if (my !== tok) return; if (isAiff(f)) sub();
+  A.dataset.id = id; A.src = src; if (pos) A.currentTime = pos;
   if (auto) try { await A.play(); } catch (e) { if (my !== tok || e.name === 'AbortError') return; busy = false; ui(); if (e.name !== 'NotAllowedError') return bad('didn’t load from imgur.gg', auto); }
   if (my !== tok) return; busy = false; ui(); meta(); wave(id, f, my);
 }
@@ -140,7 +170,7 @@ function step(d, user) {
   let n = at + d; if (n >= queue.length) { if (rep !== 1) { ui(); if (user) toast('That’s the end of the queue.'); return; } n = 0; } if (n < 0) n = 0;
   at = n; play(queue[at]); if (tab === 'queue') paintNP();
 }
-function toggle() { if (!cur) { const l = listIds(); if (l.length) start(l, 0); return; } if (busy) return; if (!A.src) return void play(cur, resume); A.paused ? A.play().catch(() => {}) : A.pause(); }
+function toggle() { if (!cur) { const l = listIds(); if (l.length) start(l, 0); return; } if (busy) return; if (A.dataset.id !== cur) return void play(cur, resume); A.paused ? A.play().catch(() => {}) : A.pause(); }
 const listIds = () => [...new Set(groups.flatMap(g => g.rows).filter(r => r.ids.length).map(r => r.ids[0]))];
 function add(id) { if (!cur) { start([id], 0); return; } queue.splice(at + 1 + added, 0, id); added++; if (order) order.push(id); toast(`${track(id).r.t} plays ${added === 1 ? 'next' : 'after ' + plural(added - 1, 'song')}.`); save(); if (tab === 'queue') paintNP(); }
 let added = 0, lastAt = -1;
@@ -148,16 +178,17 @@ function wire(a) {
   a.addEventListener('timeupdate', () => a === A && tick()); a.addEventListener('durationchange', () => a === A && tick());
   a.addEventListener('play', () => a === A && ui()); a.addEventListener('pause', () => a === A && ui());
   a.addEventListener('playing', () => { if (a === A) { fails = 0; busy = false; ui(); } }); a.addEventListener('waiting', () => { if (a === A) { busy = true; ui(); } });
-  a.addEventListener('ended', () => { if (a !== A) return; if (rep === 2) { a.currentTime = 0; a.play(); } else step(1); });
+  a.addEventListener('ended', () => { if (a !== A || a.dataset.id !== cur) return; if (rep === 2) { a.currentTime = 0; a.play(); } else step(1); });
   a.addEventListener('error', () => { if (a === A && a.src && a.dataset.id === cur && !busy) bad('stopped loading from imgur.gg', true); });
 }
 wire(A); wire(B);
+addEventListener('click', () => { for (const a of [A, B]) if (!a.src) { a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; a.play().catch(() => {}); } }, { capture: true, once: true });
 let ready = null, saveT = 0, resume = 0;
 function tick() {
   const d = A.duration || secs(track(cur)?.r || {}), t = A.currentTime, p = d ? t / d : 0;
   if (!dragging) { $$('.seek').forEach(s => { s.value = p * 1000; s.style.setProperty('--p', p * 100 + '%'); s.setAttribute('aria-valuetext', `${time(t)} of ${time(d)}`); }); $$('.tCur').forEach(x => x.textContent = time(t)); }
   $$('.tDur').forEach(x => x.textContent = time(d)); drawWave(p);
-  const nx = queue[at + 1]; if (d && d - t < 30 && nx && ready !== nx) { ready = nx; link(nx).then(f => { if (f && canPlay(f) && !cmp) { B.src = f.cdnUrl; B.load(); } }); }
+  const nx = queue[at + 1]; if (d && d - t < 30 && nx && ready !== nx) { ready = nx; link(nx).then(f => { if (!f || !canPlay(f)) return; if (isAiff(f) && !nativeAiff) source(nx, f).catch(() => {}); else if (!cmp) { B.dataset.id = ''; B.src = f.cdnUrl; B.load(); } }); }
   if (Date.now() - saveT > 4000) { saveT = Date.now(); save(); }
 }
 function save() { if (cur) store.set('ytPlayer', { queue: queue.slice(Math.max(0, at - 50), at + 300), at: Math.min(at, 50), cur, t: A.currentTime || 0 }); }
@@ -166,7 +197,8 @@ function save() { if (cur) store.set('ytPlayer', { queue: queue.slice(Math.max(0
 async function compare(id) {
   const a = cur, my = tok; if (!a || a === id) return; toast('Loading the other version…'); const f = await link(id); if (my !== tok) return;
   if (!f || !canPlay(f)) return toast('That version can’t play in a browser.');
-  B.src = f.cdnUrl; B.dataset.id = id; B.load(); cmp = [a, id]; toast('Ready. Switch between them any time.'); paintNP(); $('#npBody').scrollTop = 0;
+  let src; try { src = await source(id, f); } catch { return toast('That version didn’t load from imgur.gg.'); } if (my !== tok) return;
+  B.dataset.id = id; B.src = src; B.load(); cmp = [a, id]; toast('Ready. Switch between them any time.'); paintNP(); $('#npBody').scrollTop = 0;
 }
 function swap(id) {
   if (!cmp || id === cur) return; const t = A.currentTime, was = !A.paused, old = A; [A, B] = [B, A]; cur = id; if (queue[at] !== undefined) queue[at] = id;
@@ -180,7 +212,7 @@ function endCompare(quiet) { if (!cmp) return; cmp = null; B.pause(); B.removeAt
 let peaks = null; const pk = new Map();
 async function wave(id, f, my) {
   if (pk.has(id)) { peaks = pk.get(id); return drawWave(); } drawWave();
-  if (!f.size || f.size > 14e6 || navigator.connection?.saveData || !window.OfflineAudioContext) return;
+  if (!f.size || f.size > 14e6 || isAiff(f) || navigator.connection?.saveData || !window.OfflineAudioContext) return;
   await new Promise(r => setTimeout(r, 1800)); if (cur !== id) return;
   try {
     const buf = await fetch(f.cdnUrl).then(r => r.arrayBuffer()); if (cur !== id) return;
@@ -202,9 +234,10 @@ let tab = 'song', dragging = false, shown = null;
 function ui() {
   const t = track(cur), on = !A.paused && !busy; $('#bar').hidden = !t; if (!t) return; document.body.classList.toggle('paused', !on);
   $$('.bPlay').forEach(b => { const s = busy ? 'b' : on ? 'p' : 's'; if (b.dataset.s !== s) { b.dataset.s = s; b.innerHTML = busy ? '<span class="spin"></span>' : on ? IC.pause : IC.play; b.setAttribute('aria-label', busy ? 'Loading' : on ? 'Pause' : 'Play'); } });
-  if (shown !== cur) { shown = cur; if (at !== lastAt) { added = Math.max(0, added - 1); lastAt = at; } $('#barT').textContent = t.r.t + (t.r.v ? ` ${t.r.v}` : ''); $('#barS').textContent = clean(t.r.c) || ERAS[t.r.e].name; fill($('#barCv'), t.r.e); document.title = `${t.r.t} | Ye Tracker`; tick(); if (!cmp) paintNP(); }
+  if (shown !== cur) { shown = cur; if (at !== lastAt) { added = Math.max(0, added - 1); lastAt = at; } $('#barT').textContent = t.r.t + (t.r.v ? ` ${t.r.v}` : ''); sub(); fill($('#barCv'), t.r.e); document.title = `${t.r.t} | Ye Tracker`; tick(); if (!cmp) paintNP(); }
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
 }
+const sub = () => { const t = track(cur); $('#barS').textContent = clean(t.r.c) || ERAS[t.r.e].name; };
 async function meta() {
   if (!('mediaSession' in navigator) || !cur) return; const { r } = track(cur), id = cur, u = await cover(r.e); if (id !== cur) return;
   navigator.mediaSession.metadata = new MediaMetadata({ title: r.t + (r.v ? ` [${r.v}]` : ''), artist: clean(r.c) || 'Ye', album: ERAS[r.e].name, artwork: u ? [{ src: u, sizes: '400x400', type: 'image/jpeg' }] : [] });
