@@ -66,7 +66,7 @@ function openDay(k){
   const d=fmtKey(k);
   o.querySelector('#cdpTitle').innerHTML=`${esc(new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(d))}<small>${list.length} event${list.length===1?'':'s'}</small>`;
   const L=o.querySelector('#cdpList');
-  L.innerHTML=list.map((e,i)=>`<button type="button" style="--i:${Math.min(i,14)}" class="cdpItem${e.achieved?' achieved':''}${i===0?' on':''}" data-i="${i}">${e.cover?`<img src="${esc(e.cover)}" alt="" onerror="this.outerHTML='<span class=cdpNo></span>'">`:'<span class="cdpNo"></span>'}<div><b>${esc(e.title)}</b><span>${esc(sub(e))}</span></div></button>`).join('')||'<p class="cdpEmpty">Nothing scheduled for this day.</p>';
+  L.innerHTML=list.map((e,i)=>`<button type="button" style="--i:${Math.min(i,14)}" class="cdpItem${e.achieved?' achieved':''}${i===0?' on':''}" data-i="${i}">${e.cover?`<img referrerpolicy="no-referrer" src="${esc(e.cover)}" alt="" onerror="this.outerHTML='<span class=cdpNo></span>'">`:'<span class="cdpNo"></span>'}<div><b>${esc(e.title)}</b><span>${esc(sub(e))}</span></div></button>`).join('')||'<p class="cdpEmpty">Nothing scheduled for this day.</p>';
   L.querySelectorAll('.cdpItem').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
   o.classList.add('on');document.body.classList.add('cdpOpen');L.scrollTop=0;detail();
 }
@@ -86,7 +86,7 @@ function detail(){
   facts.push(['Type',kl]);
   if(e.target){facts.push(['Milestone',shortN(e.target)+' streams']);facts.push(['Status',e.achieved?'Achieved':'Projected from current daily streams'])}
   const al=findAlbum(e.title);
-  D.innerHTML=`<div class="cdpHero"><div class="cdpImg">${e.cover?`<img src="${esc(String(e.cover).replace('ab67616d00001e02','ab67616d0000b273'))}" alt="" onerror="this.replaceWith(document.createElement('i'))">`:'<i>♪</i>'}</div>
+  D.innerHTML=`<div class="cdpHero"><div class="cdpImg">${e.cover?`<img referrerpolicy="no-referrer" src="${esc(String(e.cover).replace('ab67616d00001e02','ab67616d0000b273'))}" alt="" onerror="this.replaceWith(document.createElement('i'))">`:'<i>♪</i>'}</div>
   <div><span class="cdpTag" style="--c:${kc}">${esc(kl)}</span><h3>${esc(e.title)}</h3><p class="muted" style="color:#ffffffb0;margin:0">${esc(sub(e))}</p>
   <div class="cdpFacts">${facts.map(([a,b],i)=>`<div style="--i:${i}"><small>${esc(a)}</small><span>${esc(b)}</span></div>`).join('')}</div>
   <div class="cdpActs">${yr&&window.Eras?`<button type="button" data-a="era">See ${yr} in Eras</button>`:''}${al?`<button type="button" class="ghost" data-a="album">View ${esc(al.name)} album</button>`:''}${e.target?`<button type="button" class="ghost" data-a="streams">Go to Streams</button>`:''}${k==='leak'&&trackerQ(e)?`<button type="button" data-a="tracker">View In YeTracker</button>`:''}</div></div></div>
