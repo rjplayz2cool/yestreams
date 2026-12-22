@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0708">
+<title>Ye Tracker player (demo) | YE Streams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <a class="home" href="../">YE Streams</a>
+    <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="q" type="search" placeholder="Search songs, producers, features" aria-label="Search the tracker" autocomplete="off"></label>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Eras"></nav>
+
+  <main id="main" tabindex="-1">
+    <section class="era" id="era">
+      <button class="eraCover" id="eraPlay" type="button" aria-label="Play this era"><span class="ph"></span></button>
+      <div class="eraText"><h1 id="eraName">Loading</h1><p id="eraInfo"></p>
+        <div class="eraActs"><button class="btn solid" id="playAll" type="button">Play</button><button class="btn" id="shufAll" type="button">Shuffle</button></div></div>
+    </section>
+    <div class="tools">
+      <div class="secs" id="secs" role="group" aria-label="Tracker section"></div>
+      <label class="chk"><input type="checkbox" id="only" checked><span>Only playable</span></label>
+      <label class="sort"><span class="sr">Sort songs</span><select id="sort"><option value="t">Tracker order</option><option value="new">Newest leaks</option><option value="old">Oldest leaks</option><option value="long">Longest</option><option value="az">A to Z</option></select></label>
+    </div>
+    <div id="list" class="list"></div>
+  </main>
+
+  <aside class="np" id="np" aria-label="Now playing" hidden>
+    <div class="npTop"><button class="ico" id="npClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+      <div class="tabs" role="tablist"><button role="tab" data-tab="song" type="button">Song</button><button role="tab" data-tab="vers" type="button">Versions</button><button role="tab" data-tab="queue" type="button">Queue</button></div></div>
+    <div class="npBody" id="npBody"></div>
+    <div class="npCtl">
+      <div class="wave" id="wave"><canvas id="wv" aria-hidden="true"></canvas><input type="range" class="seek" min="0" max="1000" value="0" step="1" aria-label="Seek"></div>
+      <div class="times"><span class="tCur">0:00</span><span class="tDur">0:00</span></div>
+      <div class="big">
+        <button class="ico bShuf" type="button" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.6 0 2.8-1 3.7-2.3M13.8 9.3C14.7 8 15.900 7 17.500 7H21M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500"/></svg></button>
+        <button class="ico bPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" class="f"><path d="M19 5v14L8 12zM5 5h2v14H5z"/></svg></button>
+        <button class="pp bPlay" type="button" aria-label="Play"></button>
+        <button class="ico bNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" class="f"><path d="M5 5v14l11-7zM17 5h2v14h-2z"/></svg></button>
+        <button class="ico bRep" type="button" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/></svg><i></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="bar" id="bar" hidden>
+    <input type="range" class="seek thin" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    <button class="who" id="who" type="button" aria-label="Open now playing"><span class="cv" id="barCv"></span><span class="wt"><b id="barT"></b><small id="barS"></small></span></button>
+    <div class="ctl">
+      <button class="ico bShuf wide" type="button" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.600 0 2.800-1 3.700-2.300M13.800 9.300C14.700 8 15.900 7 17.500 7H21M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500"/></svg></button>
+      <button class="ico bPrev wide" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" class="f"><path d="M19 5v14L8 12zM5 5h2v14H5z"/></svg></button>
+      <button class="pp bPlay" type="button" aria-label="Play"></button>
+      <button class="ico bNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" class="f"><path d="M5 5v14l11-7zM17 5h2v14h-2z"/></svg></button>
+      <button class="ico bRep wide" type="button" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/></svg><i></i></button>
+    </div>
+    <div class="ext wide"><span class="clock"><span class="tCur">0:00</span> / <span class="tDur">0:00</span></span>
+      <button class="ico" id="mute" type="button" aria-label="Mute"></button><input type="range" id="vol" min="0" max="100" aria-label="Volume">
+      <button class="ico" id="openQ" type="button" aria-label="Open queue"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h9M17 14v6l4-3z"/></svg></button></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="player.js"></script>
+</body>
+</html>
