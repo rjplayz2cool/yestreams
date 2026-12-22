@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+const VER = new URL(document.currentScript.src).searchParams.get('v') || '1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const time = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
@@ -16,7 +17,7 @@ let ERAS = [], SECS = [], ROWS = [], NOTES = null, notesP = null;
 const byId = new Map(), family = new Map();
 const famKey = r => r.t.toLowerCase().replace(/\s*\((demo|remix|alt[^)]*)\)$/, '').trim();
 async function load() {
-  const d = await fetch('../data/tracker-index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const d = await fetch('../data/tracker-index.json?v=' + VER).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   SECS = d.sections; ERAS = d.eras.map(([name, bg, fg]) => ({ name, bg: bg || '#222', fg: fg || '#fff', slug: slug(name) }));
   d.rows.forEach((x, i) => {
     if (typeof x === 'number') { ROWS.push({ ...ROWS[x], s: SECS.indexOf('Recent'), i, n: x }); return; }
@@ -29,7 +30,7 @@ async function load() {
     if (r.ids.length && r.s === 0 && !/^[?\s-]+$/.test(r.t)) { const k = famKey(r); (family.get(k) || family.set(k, []).get(k)).push(r); }
   }
 }
-const loadNotes = () => notesP ||= fetch('../data/tracker-notes.json').then(r => r.json()).then(n => NOTES = n).catch(() => { notesP = null; });
+const loadNotes = () => notesP ||= fetch('../data/tracker-notes.json?v=' + VER).then(r => r.json()).then(n => NOTES = n).catch(() => { notesP = null; });
 const slug = e => e === '¥$' ? 'ys' : e.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const when = r => { const t = Date.parse(r.leak || r.file); return isNaN(t) ? null : t; };
 const secs = r => { const p = String(r.len).split(':').map(Number); return p.some(isNaN) ? 0 : p.reduce((a, b) => a * 60 + b, 0); };
