@@ -74,18 +74,18 @@ root.innerHTML=`<div class="eyebrow">STYLE</div><h1 class="title">CLOTHING</h1><
 <section class="clPane" data-p="arch"></section><section class="clPane" data-p="tour" hidden></section><section class="clPane clYz" data-p="yz" hidden></section><section class="clPane clS01" data-p="s01" hidden></section><section class="clPane clS01" data-p="dal" hidden></section>`;
 const P=k=>root.querySelector('[data-p="'+k+'"]'),done={};
 let yzG='All',storeP=null;
-const SW='https://cdn.swell.store/yzy-prod/';
-const loadStore=()=>window.YEEZY_STORE?Promise.resolve(window.YEEZY_STORE):storeP||(storeP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='data/yeezy-store.js?v=3';sc.onload=()=>res(window.YEEZY_STORE);sc.onerror=()=>{storeP=null;rej()};document.head.appendChild(sc)}));
+const SW='https://cdn.swell.store/yzy-prod/',yzImg=u=>u.startsWith('assets/')?u:SW+u,yzP=x=>x[4]===2?(x[7]||'COMING SOON'):'$'+x[3];
+const loadStore=()=>window.YEEZY_STORE?Promise.resolve(window.YEEZY_STORE):storeP||(storeP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='data/yeezy-store.js?v=4';sc.onload=()=>res(window.YEEZY_STORE);sc.onerror=()=>{storeP=null;rej()};document.head.appendChild(sc)}));
 function renderYz(){const el=P('yz'),U=window.__tourUI;
  el.innerHTML='<div class="tHead"><div><h2>Yeezy.com</h2><p>Loading…</p></div></div>';
  loadStore().then(L=>{
   const fl=L.filter(x=>yzG==='All'||(yzG==='Men'?x[2]==='M'||x[2]==='U':yzG==='Women'?x[2]==='W'||x[2]==='U':true));
-  el.innerHTML=`<div class="tHead"><div><h2>Yeezy.com</h2><p>${fl.length} products on the store now</p></div></div>
+  el.innerHTML=`<div class="tHead"><div><h2>Yeezy.com</h2><p>${fl.length} products on the store</p></div></div>
   <div class="tChips">${['All','Men','Women'].map(g=>`<button type="button" data-g="${g}" class="${g===yzG?'on':''}">${g}</button>`).join('')}</div>
-  <p class="clNote">Current lineup from <a href="https://yeezy.com/" target="_blank" rel="noopener noreferrer">yeezy.com</a>, as of 31 Oct 2026. Buy at yeezy.com.</p>
-  <div class="mGrid">${fl.map(x=>`<button type="button" class="yaT mc" data-k="${L.indexOf(x)}" aria-label="${esc(x[0]+' '+x[1])}"><div class="mcI"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(SW+x[6][0])}"></div><div class="mcN">${esc(x[0])} · ${esc(x[1])}<small>${x[4]===2?'COMING SOON':'$'+x[3]+(x[4]?' · Sold out':'')}</small></div></button>`).join('')}</div>`;
+  <p class="clNote">Current lineup from <a href="https://yeezy.com/" target="_blank" rel="noopener noreferrer">yeezy.com</a>. New arrivals added 22 Dec 2026, the rest as of 31 Oct 2026. Buy at yeezy.com.</p>
+  <div class="mGrid">${fl.map(x=>`<button type="button" class="yaT mc" data-k="${L.indexOf(x)}" aria-label="${esc(x[0]+' '+x[1])}"><div class="mcI"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(yzImg(x[6][0]))}"></div><div class="mcN">${esc(x[0])} · ${esc(x[1])}<small>${esc(yzP(x))+(x[4]===1?' · Sold out':'')}</small></div></button>`).join('')}</div>`;
   el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{yzG=b.dataset.g;renderYz()});
-  el.querySelectorAll('.yaT').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.k];U.openViewer({n:x[0],p:x[4]===2?'COMING SOON':'$'+x[3]},x[6].map(u=>SW+u))})
+  el.querySelectorAll('.yaT').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.k];U.openViewer({n:x[0],p:yzP(x)},x[6].map(yzImg))})
  }).catch(()=>{el.innerHTML='<div class="tEmpty">Could not load. Refresh and try again.</div>'})}
 const S01=Array.from({length:36},(_,i)=>'assets/season-01/look-'+String(i+1).padStart(2,'0')+'.jpg');
 function renderS01(){const el=P('s01'),U=window.__tourUI;
