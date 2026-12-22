@@ -1,14 +1,17 @@
 {
- "checked": "2026-12-22 07:41:36 UTC",
+ "checked": "2026-12-22 14:18:58 UTC",
  "ok": true,
- "checked_songs": 471,
- "updated_from_spotify": 145,
+ "checked_songs": 470,
+ "updated_from_spotify": 144,
  "kworb_already_current": 326,
  "methods": {
-  "api": 471,
+  "api": 470,
   "page": 0
  },
- "errors": [],
+ "errors": [
+  "api ae85b52a no playcount: {\"data\": null, \"errors\": [{\"message\": \"Exception while fetching data (/trackUnion/otherArtists/items[0]/discography/popularReleasesAlbums) : Server error\", \"loc",
+  "page 1vi9adPJiD4d22ybGp25hy no playcount (190781 bytes)"
+ ],
  "bumped": [
   {
    "name": "Back Like That - Remix",
@@ -531,11 +534,6 @@
    "spotify": 181453260
   },
   {
-   "name": "Cops Shot The Kid",
-   "kworb": 24931570,
-   "spotify": 24942116
-  },
-  {
    "name": "everything",
    "kworb": 19377218,
    "spotify": 19386814
@@ -736,5 +734,5 @@
    "spotify": 145763
   }
  ],
- "seconds": 253
+ "seconds": 254
 }
