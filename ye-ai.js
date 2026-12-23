@@ -9,7 +9,8 @@ let sb=null;try{if(LIVE)sb=window.supabase.createClient(CFG.url,CFG.anonKey)}cat
 let docs=null,loading=null,hosted=null,sending=false,built=false,live='';
 let chats=[],cur=null,uid=null,useLocal=false,editing=null;
 const STOP=new Set('a an the is are was were be been of to in on at for from by with and or but not do does did what whats which who whom when where why how tell me about any all that this these those it its i you your my can could would should have has had get got give list some more most song songs ye kanye west send share show play listen download link links file files please can u'.split(' '));
-const strip=h=>String(h??'').replace(/<br\s*\/?>/gi,' | ').replace(/<[^>]+>/g,'').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const strip=h=>{h=String(h??'');return /[<&]/.test(h)?strip0(h):h.replace(/\s+/g,' ').trim()};
+const strip0=h=>h.replace(/<br\s*\/?>/gi,' | ').replace(/<[^>]+>/g,'').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 const LSK='yeai:chats:v2';
 const now=()=>new Date().toISOString();
 const fold=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -26,7 +27,7 @@ async function load(){
       const data=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
       for(const cat of data){
         const H=cat.headers||[];const li=H.map((h,i)=>/link/i.test(h)?i:-1).filter(i=>i>=0);
-        for(const row of cat.rows){
+        for(const row of cat.rows){if(window.yeBusy&&yeBusy())await yeBreath();
           const c=row.cells.map(x=>strip(x[0]));
           const name=c[1]||'',era=row.era?strip(row.era):c[0];
           if(!name)continue;

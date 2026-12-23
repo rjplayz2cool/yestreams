@@ -10,7 +10,7 @@ const SECS=['Unreleased','Recent','Best Of','Special','Worst Of','Grails/Wanted'
 const LISTEN=['Special','Best Of','Worst Of','Grails/Wanted','Unreleased','Recent'];
 const keyOf=v=>String(v||'').replace(/\([^)]*\)/g,m=>/^\(\d{4}\)$/.test(m)?m:'').replace(/\s+/g,' ').trim().toLowerCase();
 const tpl=document.createElement('template');
-const txt=h=>{tpl.innerHTML=String(h||'').replace(/<br\s*\/?>/gi,'\n');return(tpl.content.textContent||'').replace(/[ \t]+\n/g,'\n').trim()};
+const txt=h=>{let t=String(h||'').replace(/<br\s*\/?>/gi,'\n');if(/[<&]/.test(t)){tpl.innerHTML=t;t=tpl.content.textContent||''}return t.replace(/[ \t]+\n/g,'\n').trim()};
 const MONTHS={Jan:'Jan',Feb:'Feb',Mar:'Mar'};
 const fmtDate=s=>{if(!s)return'';const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m)return s;return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
 const num=n=>n==null?'':Number(n).toLocaleString('en-US');
@@ -156,14 +156,14 @@ async function loadArchive(){
     const data=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
     let h={};try{const hr=await fetch('data/hosted-audio.json');if(hr.ok)h=(await hr.json()).files||{}}catch{}
     try{const ar=await fetch('data/art-links.json');if(ar.ok)artLinks=await ar.json()}catch{}
-    hosted=h;archive=data;buildIndex();return archive;
+    hosted=h;await buildIndex(data);archive=data;return archive;
   })().catch(e=>{archiveP=null;throw e});return archiveP;
 }
-function buildIndex(){
-  idx={};
-  archive.forEach((sec,si)=>{const hd=sec.headers,col=n=>hd.indexOf(n);
-    sec.rows.forEach(r=>{
-      const k=({'pusha t - daytona':'daytona','teyana taylor - k.t.s.e.':'k.t.s.e.'})[keyOf(r.era)]||keyOf(r.era);if(!k)return;
+async function buildIndex(archive){
+  const out={};let si=-1;
+  for(const sec of archive){si++;const hd=sec.headers,col=n=>hd.indexOf(n);
+    for(const r of sec.rows){if(yeBusy())await yeBreath();
+      const k=({'pusha t - daytona':'daytona','teyana taylor - k.t.s.e.':'k.t.s.e.'})[keyOf(r.era)]||keyOf(r.era);if(!k)continue;
       const c=r.cells,get=n=>{const i=col(n);return i<0?'':txt(c[i]?.[0])};
       const nameRaw=txt((c[1]?.[0]||'').replace(/<span[^>]*>/g,'').replace(/<\/span>/g,''));
       const lines=nameRaw.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -171,8 +171,9 @@ function buildIndex(){
       const rec={sec:sec.name,si,era:k,title:(lines[0]||'').replace(/^✨\s*/,''),sub:lines.slice(1).join(' '),notes:get('Notes'),len:get('Length')||get('Track Length')||get('Full Length')||get('Copy Length'),
         fileDate:get('File Date'),leak:get('Leak Date'),avail:get('Available Length')||get('Quality Length'),quality:get('Quality'),rel:get('Release Date'),type:get('Type'),links,
         star:/^✨/.test(lines[0]||''),raw:r,cells:c,hosted:links.map(l=>hosted[l]).find(Boolean)||null};
-      (idx[k]||(idx[k]={}))[sec.name]=(idx[k][sec.name]||[]).concat(rec);
-    })});
+      const o=out[k]||(out[k]={});(o[sec.name]||(o[sec.name]=[])).push(rec);
+    }}
+  idx=out;
 }
 const erasOf=a=>(a.eras&&a.eras.length?a.eras:[a.era]).map(keyOf);
 const rowsFor=(a,sec)=>idx?erasOf(a).flatMap(k=>(idx[k]&&idx[k][sec])||[]):[];
