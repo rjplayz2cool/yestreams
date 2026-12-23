@@ -789,7 +789,7 @@ select:disabled{opacity:.5;cursor:not-allowed}
 }
 @media(prefers-reduced-motion:reduce){.aiOrb,.aiMsg,.aiTyping i,.aiSide{animation:none;transition:none}}
 </style>
-<link rel="stylesheet" href="motion.css?v=3"><script src="smooth.js?v=1"></script><script defer src="motion.js?v=3"></script>
+<link rel="stylesheet" href="motion.css?v=3"><script src="smooth.js?v=2"></script><script defer src="motion.js?v=3"></script>
 </head>
 <body>
 <div class="scrim" id="scrim"></div>
@@ -1387,6 +1387,7 @@ function open(x,kind){
 
 function chart(){
   const x=cur.x,box=$('dChart'),read=$('dRead'),gain=$('dGain');
+  if(!window.KWORB_HISTORY&&!yeHistory.failed){box.innerHTML='<div class="dnote">Loading stream history…</div>';read.textContent='';gain.textContent='';pts=[];yeHistory().then(()=>{HX=null;if(el.classList.contains('on')&&cur)chart()});return}
   loadArc();let all=(hist().get(idOf(x))||[]).slice();
   if(cur.kind==='song'&&all.length){const rel=Date.parse((info(x,'song')||{}).rel||'');if(Number.isFinite(rel)&&rel>=Date.UTC(2012,0,1)&&rel<all[0].t&&all[0].t-rel<400*864e5)all.unshift({t:rel,v:0})}
   if(x.streams!=null){const now=Date.parse(window.KWORB_DB&&(window.KWORB_DB.spotifyChecked||window.KWORB_DB.updated))||Date.now();if(!all.length||now>all[all.length-1].t)all.push({t:now,v:x.streams})}
@@ -3176,7 +3177,7 @@ async function viewFriend(id){
 window.Acct={toggle:open,paintProfile,get me(){return me}};
 paintBtn();
 })();
-</script><script src="data/history.js"></script><script id="calendarJs">(()=>{
+</script><script id="calendarJs">(()=>{
 const DB=window.KWORB_DB,C=window.Catalog,esc=window.esc||(s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
 const displayTitle=C.displayTitle,localCover=C.localCover,nextM=C.nextM,marks=[1e7,5e7,1e8,5e8];
 const fmt=n=>n==null?'N/A':Number(n).toLocaleString(),short=n=>n>=1e9?(n/1e9)+'B':n>=1e6?(n/1e6)+'M':fmt(n);
@@ -3355,7 +3356,7 @@ function milestoneCalendarEvents(){let now=Date.now(),out={};const imageFor=x=>{
 function calMix(a){const A=a.filter(e=>!e.prod),B=a.filter(e=>e.prod);if(!A.length||!B.length)return a;const o=[];for(let i=0;i<Math.max(A.length,B.length);i++){if(i<A.length)o.push(A[i]);if(i<B.length)o.push(B[i])}return o}
 /* one year's events, worked out once per day and data update */
 let _cal={key:'',base:null,years:{}};
-function calYear(y){const t=etTodayParts(),key=[t.year,t.month,t.day,(window.__PRODCAL||[]).length,DB.updated,DB.spotifyChecked].join('|');
+function calYear(y){const t=etTodayParts(),key=[t.year,t.month,t.day,(window.__PRODCAL||[]).length,DB.updated,DB.spotifyChecked,(window.KWORB_HISTORY||[]).length].join('|');
  if(_cal.key!==key)_cal={key,base:milestoneCalendarEvents(),years:{}};
  if(!_cal.years[y]){const out={},pre=y+'-';for(const k in _cal.base)if(k.startsWith(pre))out[k]=[..._cal.base[k]];addCalendarFixedEvents(out,y);_cal.years[y]=out}
  return _cal.years[y]}
@@ -4483,7 +4484,7 @@ window.PH=window.PH||{};
 function paintPill(){const p=$('nextShowPill');if(!p)return;const up=nextShow();if(!up){p.hidden=true;return}p.hidden=false;p.innerHTML='<small>Next show</small><b>'+esc(up.flag)+' '+esc(up.city)+'</b><i></i>';tickCount()}
 paintPill();setInterval(()=>{if($('tcS'))tickCount()},1000);setInterval(paintPill,36e5);
 PH.tours={show(){$('toursScreen').classList.add('activeScreen');if(!built){built=true;wire()}paint();clearInterval(timer);timer=setInterval(()=>{paintNext();paintLists();paintPins();setHL(hl)},60000)},hide(){$('toursScreen').classList.remove('activeScreen');clearInterval(timer)}};
-})();</script><script src="tours-archive-ui.js?v=1795669476" defer></script><script src="tours-yz.js?v=1794068192" defer></script><script src="data/eras-extra.js?v=1793748819" defer></script><script src="eras.js?v=1793676599" defer></script><script src="data/albums-meta.js?v=1794952295" defer></script><script src="albums.js?v=1798000000" defer></script><script src="tweets.js?v=1794967622" defer></script><script src="instagram.js?v=1794967958" defer></script><script src="calendar.js?v=1" defer></script><script src="clothing.js?v=1797980700" defer></script><script>(()=>{
+})();</script><script src="tours-archive-ui.js?v=1795669476" defer></script><script src="tours-yz.js?v=1794068192" defer></script><script src="data/eras-extra.js?v=1793748819" defer></script><script src="eras.js?v=1793676599" defer></script><script src="data/albums-meta.js?v=1794952295" defer></script><script src="albums.js?v=1798000000" defer></script><script src="tweets.js?v=1794967622" defer></script><script src="instagram.js?v=1794967958" defer></script><script src="calendar.js?v=2" defer></script><script src="clothing.js?v=1797980700" defer></script><script>(()=>{
 const CLS='ddW';let open=null;
 const lbl=s=>{const o=s.options[s.selectedIndex];return o?o.textContent:''};
 function close(){if(!open)return;open.menu.remove();open.btn.setAttribute('aria-expanded','false');open.wrap.classList.remove('open');open=null}

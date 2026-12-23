@@ -78,7 +78,7 @@ function day(){
 function pick(n){d=n;$('clGrid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===n));day()}
 function to(yy,mm,dd,dir){y=yy;m=mm;d=dd;grid(dir);day()}
 function move(n){const x=new Date(y,m-1+n,1),t=C().today(),Y=x.getFullYear(),M=x.getMonth()+1;to(Y,M,Y===t.year&&M===t.month?t.day:1,n)}
-function render(){if(!C()||!$('clGrid'))return;if(!y){const t=C().today();y=t.year;m=t.month;d=t.day}grid();day()}
+function render(quiet){if(!C()||!$('clGrid'))return;if(quiet===true&&y){const n=evs(y,m,d).length;if(n===items.length)return}if(!y){const t=C().today();y=t.year;m=t.month;d=t.day}grid();day()}
 
 function findAlbum(title){if(!window.ALBUMS_META)return null;const t=title.toLowerCase();return ALBUMS_META.filter(a=>a.name.length>3).sort((x,y)=>y.name.length-x.name.length).find(a=>t.includes(a.name.toLowerCase().replace(/\s*\[v\d\]/,'')))||null}
 let S;
