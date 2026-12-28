@@ -34,15 +34,16 @@ function fromRow(row,record){
   let year='';for(const h of ['Release Date','File Date']){const i=heads.indexOf(h),m=i>=0&&/\b(19|20)\d\d\b/.exec(row.cells?.[i]?.textContent||'');if(m){year=m[0];break}}
   return{name:(L[0]||record.title||'Untitled').replace(LEAD,''),credits:L.slice(1).join(' ').slice(0,500),era,section:document.querySelector('#yeTrackerTabs [aria-selected=true]')?.textContent.trim()||'',year}}
 function build(info){
-  let name=info.name,ver='';name=name.replace(/\s*\[(V[\d?.]+[^\]]*)\]/i,(_,v)=>{ver=v;return''}).trim();
+  let name=info.name,ver='';name=name.replace(/\s*\[(V[\d?.]+[^\]]*)\]/gi,(_,v)=>{ver=ver||v;return''}).trim();
   let credits=info.credits||'';name=name.replace(/\s*\((?:feat|ft|with|prod|ref)\.?\s+(?:[^()]|\([^()]*\))*\)/gi,m=>{credits=m.trim()+' '+credits;return''}).trim();
   const main=mainOf(info.era);let lead=main;const s=name.indexOf(' - ');
   if(s>0&&!/^(\w+ )?(version|mix|acapella|instrumental)$/i.test(name.slice(s+3).trim())){lead=cleanName(name.slice(0,s));name=name.slice(s+3).trim()}
-  const known=x=>x&&!/^\?+$/.test(x),withA=credit(credits,'with'),feat=credit(credits,'feat|ft'),prod=credit(credits,'prod'),ref=credit(credits,'ref');
-  let artist=lead;if(known(withA))artist+=(/[,&]/.test(withA)?', ':' & ')+withA;
-  if(known(feat))artist+=' feat. '+feat;
-  const title=name+(ver?` [${ver}]`:'')+(info.section==='Stems'?' (Stems)':'');
-  return{title,artist,albumArtist:lead===main?main:lead,lead,album:info.era,year:info.year||'',comment:[prod&&'Produced by '+prod,ref&&'Reference vocals by '+ref,info.section&&'Ye Tracker: '+info.section,'yestreams.com'].filter(Boolean).join('. ')}}
+  /* plain list: main artist first, then everyone credited. Names the tracker doesn't know (???) are left out. */
+  const withA=credit(credits,'with'),feat=credit(credits,'feat|ft'),prod=credit(credits,'prod'),ref=credit(credits,'ref'),list=[];
+  const add=s=>s.replace(/Tyler, The Creator/gi,'Tyler\u0001 The Creator').split(/\s*,\s*(?:(?:and|&)\s+)?|\s+&\s+/).forEach(x=>{x=x.replace(/\u0001/g,',').trim();if(x&&!/^\?+$/.test(x)&&!list.some(y=>y.toLowerCase()===x.toLowerCase()))list.push(x)});
+  add(lead);if(!list.length)add(main);lead=list.join(', ');[withA,feat].forEach(add);const artist=list.join(', ');
+  const title=name+(info.section==='Stems'?' (Stems)':''),shown=name+(ver?` [${ver}]`:'');
+  return{title,shown,artist,albumArtist:lead,lead,album:info.era,year:info.year||'',comment:[prod&&'Produced by '+prod,ref&&'Reference vocals by '+ref,info.section&&'Ye Tracker: '+info.section,'yestreams.com'].filter(Boolean).join('. ')}}
 
 /* ---------- writing tags ---------- */
 const u8=s=>new TextEncoder().encode(s),cat=a=>{let n=0;for(const x of a)n+=x.length;const o=new Uint8Array(n);n=0;for(const x of a){o.set(x,n);n+=x.length}return o};
@@ -102,6 +103,14 @@ async function coverJpeg(P,row,record,album){
     x.fillStyle='#000';x.fillRect(0,0,DIM,DIM);x.drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,0,0,DIM,DIM);return await out()}catch(_){}}
   try{const td=row.cells?.[0],cs=td&&getComputedStyle(td);x.fillStyle=cs&&!/, 0\)$/.test(cs.backgroundColor)?cs.backgroundColor:'#1c1c22';x.fillRect(0,0,DIM,DIM);x.fillStyle=cs?cs.color:'#fff';x.textAlign='center';x.textBaseline='middle';let z=150;do x.font=`900 ${z-=6}px Impact,sans-serif`;while(z>30&&x.measureText(album).width>DIM*.86);x.fillText(album,DIM/2,DIM/2);return await out()}catch(_){return null}}
 
+/* WAV → 320 kbps MP3. Sample rates MP3 can't hold (88.2k, 96k and up) come down to 44.1k or 48k. */
+async function wavToMp3(b,onPc){
+  let rate=44100;for(let i=12;i+16<b.length;){const n=rl(b,i+4);if(at(b,i,4)==='fmt '){rate=rl(b,i+12);break}i+=8+n+(n&1)}
+  if(![22050,24000,32000,44100,48000].includes(rate))rate=rate%48000===0?48000:44100;
+  const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext,buf=await new AC(2,1,rate).decodeAudioData(b.slice().buffer);
+  const ch=[];for(let k=0;k<Math.min(2,buf.numberOfChannels);k++)ch.push(buf.getChannelData(k).slice());
+  const w=new Worker('mp3-worker.js?v=1');try{return await new Promise((ok,no)=>{w.onmessage=({data:d})=>d.mp3?ok(d.mp3):d.error?no(Error(d.error)):onPc(d.pc);w.onerror=()=>no(Error('worker'));w.postMessage({ch,rate},ch.map(c=>c.buffer))})}finally{w.terminate()}}
+
 let toastT;function toast(h,ms=4200){let t=document.querySelector('.yfToast');if(!t){t=document.createElement('div');t.className='yfToast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=h;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),ms);return t}
 const infoOf=(row,record)=>record.info||fromRow(row,record);
 async function download(row,record,btn){
@@ -113,9 +122,10 @@ async function download(row,record,btn){
     const url=new URL(src,document.baseURI).href,r=await fetch(url);if(!r.ok||!r.body)throw Error('fetch');
     const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
     for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;put(total?Math.min(99,Math.round(got/total*100))+'%':(got/1048576).toFixed(0)+'M')}
-    const o=tag(cat(parts),t,await pic,DIM),ext=o.ext||((name||url).match(/\.([a-z0-9]{2,5})(?:$|\?)/i)||[])[1]||'mp3';
+    let bytes=cat(parts),conv=false;parts.length=0;if(kind(bytes)==='wav'){toast('This one is a WAV. Turning it into an MP3…',60000);put('0%');try{bytes=await wavToMp3(bytes,pc=>put(pc+'%'));conv=true}catch(e){console.warn('MP3 conversion skipped:',e.message)}}
+    const o=tag(bytes,t,await pic,DIM),ext=o.ext||((name||url).match(/\.([a-z0-9]{2,5})(?:$|\?)/i)||[])[1]||'mp3';
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(o.parts,{type:'application/octet-stream'}));a.download=(t.lead+' - '+t.title).replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim().slice(0,140)+'.'+ext.toLowerCase();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
-    toast(o.tagged?`Saved <b>${esc(t.title)}</b> with its artist, album and cover.`:`Saved <b>${esc(t.title)}</b>. This file type can't hold tags, so it's the original file.`)}
+    toast(o.tagged?`Saved <b>${esc(t.title)}</b> ${conv?'as an MP3 ':''}with its artist, album and cover.${kind(bytes)==='wav'?' It could not be converted, so it is still a WAV.':''}`:`Saved <b>${esc(t.title)}</b>. This file type can't hold tags, so it's the original file.`)}
   catch(e){const link=id?'https://imgur.gg/f/'+id:record.source||record.src;toast((e.message==='not audio'?'This link isn\'t an audio file.':'The download didn\'t start.')+` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open the file page</a>`,7000)}
   finally{btn.innerHTML=label;btn.disabled=false}}
 
@@ -161,7 +171,7 @@ async function profile(box,user,own){
   box.innerHTML=`<div class="pfBlock"><h3>Files</h3><div class="yfChips">${MARKS.map(m=>`<button type="button" data-c="${m[0]}">${m[1]} ${m[3]}<small>${list.filter(x=>x.m===m[0]).length}</small></button>`).join('')}</div><div class="yfGrid"></div><p style="text-align:center;margin-top:18px"><button class="acctGo ghost" type="button" data-more hidden>Show more</button></p></div>`;
   const grid=box.querySelector('.yfGrid'),more=box.querySelector('[data-more]');let turn=0;
   const draw=async()=>{const me=++turn;box.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===sel));const a=list.filter(x=>x.m===sel),els=[];
-    for(const x of a.slice(0,n)){const info={name:x.title,credits:x.credits,era:x.era,section:x.section,year:x.year},t=build(info),d=document.createElement('div');d.className='yfItem';d.append(await YePlayer.card({id:x.f,title:t.title,era:x.era,info}));const p=document.createElement('p');p.textContent=t.artist+' • '+x.era;d.append(p);els.push(d)}
+    for(const x of a.slice(0,n)){const info={name:x.title,credits:x.credits,era:x.era,section:x.section,year:x.year},t=build(info),d=document.createElement('div');d.className='yfItem';d.append(await YePlayer.card({id:x.f,title:t.shown,era:x.era,info}));const p=document.createElement('p');p.textContent=t.artist+' • '+x.era;d.append(p);els.push(d)}
     if(me!==turn)return;grid.replaceChildren(...els);if(!els.length)grid.innerHTML=`<p class="pfHint">Nothing in ${BY[sel][3]} yet.</p>`;more.hidden=a.length<=n};
   box.querySelector('.yfChips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){sel=b.dataset.c;n=24;draw()}};more.onclick=()=>{n+=24;draw()};draw()}
 window.YeFiles={wrap,download,profile,build,tag,marks:MARKS};
