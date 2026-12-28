@@ -815,7 +815,7 @@ select:disabled{opacity:.5;cursor:not-allowed}
 }
 @media(prefers-reduced-motion:reduce){.aiOrb,.aiMsg,.aiTyping i,.aiSide{animation:none;transition:none}}
 </style>
-<link rel="stylesheet" href="motion.css?v=3"><script src="smooth.js?v=2"></script><script defer src="motion.js?v=3"></script>
+<link rel="stylesheet" href="motion.css?v=3"><script src="smooth.js?v=2"></script><script defer src="tracker-files.js?v=1"></script><script defer src="motion.js?v=3"></script>
 </head>
 <body>
 <div class="scrim" id="scrim"></div>
@@ -1552,19 +1552,6 @@ function css(){if($('rlCss'))return;const s=document.createElement('style');s.id
 .rlAuthC input{padding:14px;border-radius:12px;border:2px solid #fff3;background:#000;color:#fff;font:inherit}
 @media(max-width:820px){.rlStage{grid-template-columns:1fr}.rlCard{grid-template-columns:1fr}.rlCov{max-width:220px}}
 .advH{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 12px}.advH h2{font:900 clamp(26px,5vw,40px)/1 'Hanken Grotesk',sans-serif;letter-spacing:-.04em;margin:0}.advH span{color:#9a96a0;font-weight:600}
-.advG{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;perspective:1100px}
-@media(max-width:700px){.advG{grid-template-columns:repeat(2,1fr)}}
-.door{position:relative;aspect-ratio:3/4;border-radius:16px;cursor:pointer;border:0;padding:0;background:none;color:#fff;font:inherit;transform-style:preserve-3d}
-.door .dIn{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 50% 40%,#2a2234,#0e0b12);display:grid;place-items:center;text-align:center;padding:12px;overflow:hidden;border:1px solid #ffffff22}
-.door .dIn b{display:block;font:900 22px 'Hanken Grotesk',sans-serif;letter-spacing:-.03em}.door .dIn small{display:block;color:#bdb8c6;margin-top:6px;font-weight:700;line-height:1.25}.door .dIn i{font-style:normal;font-size:44px;display:block;filter:drop-shadow(0 6px 14px #0008)}
-.door .dFr{position:absolute;inset:0;border-radius:16px;background:linear-gradient(155deg,#b51217,#6e0a0e);display:grid;place-items:center;transform-origin:left center;transition:transform 1s cubic-bezier(.34,1.2,.5,1);box-shadow:inset 0 0 0 3px #ffffff30,0 14px 30px #0008;backface-visibility:hidden}
-.door .dFr:after{content:"";position:absolute;right:14px;top:50%;width:10px;height:10px;border-radius:50%;background:#ffd86b;box-shadow:0 0 10px #ffd86b}
-.door .dFr b{font:900 clamp(40px,8vw,64px)/1 'Hanken Grotesk',sans-serif;letter-spacing:-.06em;text-shadow:0 4px 18px #0007}
-.door.ready .dFr{animation:dGlow 1.6s ease-in-out infinite alternate}@keyframes dGlow{to{box-shadow:inset 0 0 0 3px #ffd86b99,0 0 34px #ffd86b66,0 14px 30px #0008;transform:translateY(-3px)}}
-.door:not(.open):hover .dFr{transform:rotateY(-18deg)}
-.door.open .dFr{transform:rotateY(-122deg);pointer-events:none}
-.door.open{cursor:default}
-.door.busy .dFr{animation:dShake .4s infinite}@keyframes dShake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 .packG{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:22px}
 .pkC{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 10px;border-radius:16px;background:linear-gradient(160deg,#17151c,#0d0c11);border:1px solid #ffffff1c;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
 .pkC:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 40px #000a,0 0 30px var(--pc,#fff)33}
@@ -1618,17 +1605,6 @@ function css(){if($('rlCss'))return;const s=document.createElement('style');s.id
 .advCard small{display:block;margin-top:8px;color:#cfc8d8;font:800 13px 'Hanken Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .advCard b{display:block;margin-top:6px;font:900 clamp(24px,6vw,32px)/1.1 'Hanken Grotesk',sans-serif;letter-spacing:-.04em;color:#ffd86b;text-shadow:0 0 24px #ffd86b88}
 /* v2 overrides */
-.advG{grid-template-columns:repeat(5,1fr);gap:9px}
-@media(max-width:760px){.advG{grid-template-columns:repeat(4,1fr);gap:7px}}
-@media(max-width:480px){.advG{grid-template-columns:repeat(3,1fr)}}
-.door{aspect-ratio:1/1.1}
-.door .dIn{padding:6px;border-radius:12px}.door .dFr{border-radius:12px}
-.door .dIn i{font-size:clamp(22px,3.6vw,32px)}.door .dIn b{font-size:clamp(14px,2vw,18px)}.door .dIn small{font-size:clamp(9px,1.2vw,11px);margin-top:3px}
-.door .dFr b{font-size:clamp(24px,4.2vw,38px)}.door .dFr:after{right:9px;width:7px;height:7px}
-.door.locked{cursor:not-allowed}.door.locked .dFr{background:linear-gradient(155deg,#2d2b35,#17161b);box-shadow:inset 0 0 0 2px #ffffff18}
-.door.locked .dFr b{opacity:.35}.door.locked .dFr:after{background:#777;box-shadow:none}
-.door.locked .dFr em{position:absolute;inset:auto 0 8px 0;font-style:normal;font-size:clamp(14px,2.2vw,20px);text-align:center;line-height:1.1}.door.locked .dFr em small{display:block;font:800 clamp(8px,1.1vw,10px) 'Hanken Grotesk',sans-serif;color:#bdb8c6;letter-spacing:.08em;text-transform:uppercase}
-.door.locked:hover .dFr{transform:none}.door.nope{animation:shk .45s}
 .advH span{max-width:62ch}
 .pkC{text-align:center}.pkC h4,.pkC small{width:100%;text-align:center}.pkC small{min-height:2.6em}
 .pk b{width:100%;text-align:center;text-indent:.14em;display:block}
@@ -1649,12 +1625,12 @@ function css(){if($('rlCss'))return;const s=document.createElement('style');s.id
 function shell(){
   root.innerHTML=`<div class="rl">
   <div class="rlTop"><h1 class="era long" id="rlTitle"></h1><div class="rlWho"><span id="rlXpCard"></span><span class="rlPill" id="rlBal"></span><button class="chip" id="rlAcct" type="button"></button></div></div>
-  <div class="rlTabs" role="group" aria-label="Daily Roll sections"><button class="chip" data-t="roll" aria-pressed="true">Roll</button><button class="chip" data-t="hist" aria-pressed="false">My Rolls</button><button class="chip" data-t="col" aria-pressed="false">Collections</button><button class="chip" data-t="shop" aria-pressed="false">Shop</button><button class="chip" data-t="mkt" aria-pressed="false">Market</button><button class="chip" data-t="trd" aria-pressed="false">Trades</button><button class="chip" data-t="sets" aria-pressed="false">Sets</button><button class="chip" data-t="adv" aria-pressed="false">Advent</button><button class="chip" data-t="adm" id="rlAdmTab" aria-pressed="false" hidden>Admin</button><button class="chip" data-t="log" id="rlLogTab" aria-pressed="false" hidden>Logs</button></div>
+  <div class="rlTabs" role="group" aria-label="Daily Roll sections"><button class="chip" data-t="roll" aria-pressed="true">Roll</button><button class="chip" data-t="hist" aria-pressed="false">My Rolls</button><button class="chip" data-t="col" aria-pressed="false">Collections</button><button class="chip" data-t="shop" aria-pressed="false">Shop</button><button class="chip" data-t="mkt" aria-pressed="false">Market</button><button class="chip" data-t="trd" aria-pressed="false">Trades</button><button class="chip" data-t="sets" aria-pressed="false">Sets</button><button class="chip" data-t="adm" id="rlAdmTab" aria-pressed="false" hidden>Admin</button><button class="chip" data-t="log" id="rlLogTab" aria-pressed="false" hidden>Logs</button></div>
   <section class="rlPane on" id="rl-roll"><div class="rlStage"><div>
     <div class="rlCab" id="rlCab"><div class="rlWin"><div class="rlStrip" id="rlStrip"></div><div class="rlLine"></div></div>
     <button class="rlBtn" id="rlBtn" type="button"></button></div><div class="rlSay" id="rlSay" aria-live="polite"></div></div>
     <div id="rlShow"></div></div></section>
-  <section class="rlPane" id="rl-hist"></section><section class="rlPane" id="rl-col"></section><section class="rlPane" id="rl-shop"></section><section class="rlPane" id="rl-mkt"></section><section class="rlPane" id="rl-trd"></section><section class="rlPane" id="rl-sets"></section><section class="rlPane" id="rl-adv"></section><section class="rlPane" id="rl-adm"></section><section class="rlPane" id="rl-log"></section>
+  <section class="rlPane" id="rl-hist"></section><section class="rlPane" id="rl-col"></section><section class="rlPane" id="rl-shop"></section><section class="rlPane" id="rl-mkt"></section><section class="rlPane" id="rl-trd"></section><section class="rlPane" id="rl-sets"></section><section class="rlPane" id="rl-adm"></section><section class="rlPane" id="rl-log"></section>
   <div class="rlAuth" id="rlAuth"><div class="rlAuthC"><h3 id="aT">WELCOME BACK</h3><input id="aE" type="email" placeholder="Email" autocomplete="email"><input id="aN" placeholder="Username" style="display:none"><input id="aP" type="password" placeholder="Password" autocomplete="current-password"><button class="chip" id="aS" type="button">Sign in</button><button class="chip" id="aW" type="button">Need an account? Create one</button><button class="chip" id="aO" type="button" style="display:none">Sign out</button><button class="chip" id="aX" type="button">Close</button><div id="aM" aria-live="polite"></div></div></div></div>`;
   $('rlTitle').innerHTML=window.wordsHTML?window.wordsHTML('Daily Roll'):'Daily Roll';
   root.querySelector('.rlTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
@@ -1673,8 +1649,8 @@ function shell(){
 function openAuth(){if(!LIVE){$('rlAuth').classList.add('open');$('aM').textContent='Demo mode has no accounts.';return}
   const on=!!user;$('aE').style.display=$('aP').style.display=$('aS').style.display=$('aW').style.display=on?'none':'';$('aO').style.display=on?'':'none';$('aT').textContent=on?(profile?.username||'ACCOUNT').toUpperCase():'WELCOME BACK';$('aM').textContent='';$('rlAuth').classList.add('open')}
 function setTab(t){tab=t;root.querySelectorAll('.rlTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
-  for(const k of ['roll','hist','col','shop','mkt','trd','sets','adv','adm','log'])$('rl-'+k).classList.toggle('on',k===t);
-  if(t==='col')paintCol();if(t==='adm')paintAdm();if(t==='hist')paintHist();if(t==='shop')paintShop();if(t==='mkt')paintMkt();if(t==='trd')paintTrd();if(t==='sets')paintSets();if(t==='adv')paintAdv();if(t==='log')paintLog()}
+  for(const k of ['roll','hist','col','shop','mkt','trd','sets','adm','log'])$('rl-'+k).classList.toggle('on',k===t);
+  if(t==='col')paintCol();if(t==='adm')paintAdm();if(t==='hist')paintHist();if(t==='shop')paintShop();if(t==='mkt')paintMkt();if(t==='trd')paintTrd();if(t==='sets')paintSets();if(t==='log')paintLog()}
 
 const itemHTML=it=>`<div class="rlItem">${it.cover?`<img src="${esc(it.cover)}" alt="" onerror="this.outerHTML='<div class=rlArt>${esc((it.title||'?')[0])}</div>'">`:`<div class="rlArt">${esc((it.title||'?')[0])}</div>`}<span>${esc(it.title)}</span></div>`;
 function seed(){const s=$('rlStrip');s.style.transition='none';s.style.transform='translateY(0)';s.innerHTML=Array.from({length:5},rnd).map(itemHTML).join('')}
@@ -2128,12 +2104,7 @@ async function loadInv(){
   box.onclick=async e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('Permanently remove '+b.dataset.t+" from "+b.dataset.u+"'s inventory?"))return;
     const {error}=await sb.rpc('admin_delete_inventory',{p_inventory_id:b.dataset.del});if(error)return alert(error.message);loadInv()}}
 
-/* ---------- Advent calendar + packs ---------- */
-const DOORS=[['💰','500 YZYMNY'],['🎟️','1 extra roll'],['💰','1,000 YZYMNY'],['🎟️','1 extra roll'],['💰','2,000 YZYMNY'],['🎟️','1 extra roll'],['💰','3,000 YZYMNY'],['🎁','Fantasy Pack'],
- ['💰','2,500 YZYMNY'],['🎟️','1 extra roll'],['💰','3,000 YZYMNY'],['🎟️','1 extra roll'],['🎁','Epic Pack'],['🎟️','1 extra roll'],['💰','4,000 YZYMNY'],['🎟️','1 extra roll'],
- ['🎁','Opportunity Pack'],['🎟️','1 extra roll'],['💰','5,000 YZYMNY'],['🎟️','1 extra roll'],['🎁','Flea Flicker Pack'],['🎟️','1 extra roll'],['💰','7,500 YZYMNY'],['🎟️','1 extra roll'],['🎁','Mythic Pack']];
-const nyNow=()=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return p};
-const doorLocked=n=>{const t=nyNow();return t.year<2026||(t.year===2026&&(t.month<12||(t.month===12&&t.day<n)))};
+/* ---------- packs ---------- */
 const PACKS=[
  {id:'Common',kind:'rarity',rarity:'Common',price:1000,name:'Common Pack',desc:'1 Common song · tiny shot at Unreleased or EBK',col:RC.Common},
  {id:'Uncommon',kind:'rarity',rarity:'Uncommon',price:1500,name:'Uncommon Pack',desc:'1 Uncommon song · tiny shot at Unreleased or EBK',col:RC.Uncommon},
@@ -2226,31 +2197,6 @@ function setReveal(s){return new Promise(res=>{
   const c=ov.querySelector('.rvC');setTimeout(()=>c.classList.add('flip'),500);if(t>=3)setTimeout(()=>packFx(rcol(s.rarity),t),1200);
   ov.querySelector('#pkDone').onclick=()=>{ov.style.transition='opacity .35s';ov.style.opacity=0;setTimeout(()=>{ov.remove();res()},350)}})}
 
-async function paintAdv(){
-  const box=$('rl-adv'),k=tok('adv');
-  if(!LIVE||!user){box.innerHTML='<p class="rlEmpty">Sign in to open the Advent Calendar.</p>';return}
-  const a=await sb.rpc('advent_status');if(k!==lTok.adv)return;
-  if(a.error)return lerr(box,a.error);
-  const got=new Set((a.data&&a.data.claimed)||[]);
-  box.innerHTML=`<div class="advH"><h2>Advent Calendar</h2><span>25 days until Christmas. Missed a day? Doors stay open once they unlock. Packs you win go to <b>Shop → Your Packs</b>.</span></div>
-  <div class="advG">${DOORS.map((d,i)=>{const n=i+1,o=got.has(n),lk=!o&&doorLocked(n);
-   return `<button class="door${o?' open':lk?' locked':' ready'}" data-d="${n}" type="button" aria-label="Door ${n}${lk?' (locked)':''}"><div class="dIn"><div><i>${d[0]}</i><b>${n}</b><small>${esc(d[1])}</small></div></div><div class="dFr"><b>${n}</b>${lk?'<em>🔒<small>Dec '+n+'</small></em>':''}</div></button>`}).join('')}</div>`;
-  box.onclick=async e=>{
-    const d=e.target.closest('.door.ready');
-    if(!d){const l=e.target.closest('.door.locked');if(l){l.classList.remove('nope');void l.offsetWidth;l.classList.add('nope')}return}
-    if(d.dataset.b)return;d.dataset.b='1';d.classList.remove('ready');d.classList.add('busy');
-    const n=+d.dataset.d,{data,error}=await sb.rpc('claim_advent_door',{p_door:n});d.classList.remove('busy');
-    if(error){alert(error.message);d.dataset.b='';d.classList.add('ready');return}
-    await advPop(d,n,data);load()}}
-function advPop(door,n,data){return new Promise(res=>{
-  const ic=DOORS[n-1][0],txt=DOORS[n-1][1],r=door.getBoundingClientRect(),isPk=ic==='🎁';
-  const ov=document.createElement('div');ov.className='advOv';ov.innerHTML='<div class="advCard"><i>'+ic+'</i><small>Door '+n+'</small><b>'+esc(txt)+'</b>'+(isPk?'<em>Added to Shop → Your Packs</em>':'')+'</div>';document.body.appendChild(ov);
-  const c=ov.querySelector('.advCard');
-  if(window.rlConfetti)setTimeout(()=>rlConfetti(isPk?'Mythic':'Legendary'),300);
-  setTimeout(()=>{const cr=c.getBoundingClientRect(),dx=(r.left+r.width/2)-(cr.left+cr.width/2),dy=(r.top+r.height/2)-(cr.top+cr.height/2),sc=Math.min(r.width/cr.width,r.height/cr.height);
-    ov.classList.add('out');c.style.transition='transform .75s cubic-bezier(.6,0,.3,1),opacity .75s ease-in';c.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';c.style.opacity='.1';
-    setTimeout(()=>{ov.remove();door.classList.add('open');setTimeout(()=>{if(tab==='adv')paintAdv();res()},900)},760)},2300)})}
-
 /* ---------- packs (live in the Shop tab) ---------- */
 async function paintPacks(){
   const box=$('shopPacks');if(!box)return;const k=tok('packs');
@@ -2259,7 +2205,7 @@ async function paintPacks(){
   box.innerHTML=`<div class="advH" style="margin-top:30px"><h2>Pack Store</h2><span>Balance: ${num(balance())} YZYMNY</span></div>
   <div class="packG">${PACKS.map(x=>`<div class="pkC" style="--pc:${x.col}">${pkArt(x)}<h4>${x.name}</h4><small>${esc(x.desc)}</small><button class="chip" data-buy="${x.id}" ${balance()<x.price?'disabled':''}>${num(x.price)} YZYMNY</button></div>`).join('')}</div>
   <div class="advH"><h2>Your Packs</h2><span>${mine.length?mine.length+' unopened':'None yet'}</span></div>
-  <div class="pkO">${mine.map(x=>{const q=packOf(x.kind,x.rarity);return `<div class="pkC" style="--pc:${q.col}">${pkArt(q)}<h4>${q.name}</h4><button class="chip" data-open="${x.id}" data-pk="${q.id}">Open</button></div>`}).join('')||'<p class="rlEmpty" style="margin:0">Buy a pack above or win one from the Advent Calendar.</p>'}</div>`;
+  <div class="pkO">${mine.map(x=>{const q=packOf(x.kind,x.rarity);return `<div class="pkC" style="--pc:${q.col}">${pkArt(q)}<h4>${q.name}</h4><button class="chip" data-open="${x.id}" data-pk="${q.id}">Open</button></div>`}).join('')||'<p class="rlEmpty" style="margin:0">Buy a pack above to get started.</p>'}</div>`;
   box.onclick=async e=>{
     const b=e.target.closest('[data-buy]');if(b){b.disabled=true;const q=PACKS.find(z=>z.id===b.dataset.buy),{data,error}=await sb.rpc('buy_pack',q.kind==='rarity'?{p_kind:'rarity',p_rarity:q.rarity}:{p_kind:q.kind});
       if(error){alert(error.message);b.disabled=false;return}await load();paintPacks();const go=await buyPop(q);if(go){await openPackFx(data.pack,q);await load()}paintPacks();return}
@@ -2574,7 +2520,7 @@ window.yeArcadeRewards={begin(g){const id='demo-'+Math.random().toString(36).sli
  progress(id,sc,b,c,end){const g=runs.get(id);if(!g)return;note(g,'This run: '+est(g,Math.floor(sc||0),b||0,!!c)+' YZYMNY (demo, not paid)');if(end)runs.delete(id)}};
 for(const g of Object.keys(RULES)){const h=document.getElementById(g+'Game');if(!h)continue;const t=document.createElement('p');t.className='snakeNote';t.textContent=RULES[g];h.append(t);const p=document.createElement('p');p.id='rewardStatus-'+g;p.className='snakeNote';p.setAttribute('role','status');p.textContent='Play to see what you would earn. Demo rewards are not paid.';h.append(p)}
 })();
-</script><script src="badges.js?v=1"></script><script>if(window.__YE_LIVE)document.write('<script src="xp.js?v=1"><\/script><script src="arcade/rewards.js?v=2"><\/script>')</script><script>if(window.__YE_LIVE){(() => {
+</script><script src="badges.js?v=2"></script><script>if(window.__YE_LIVE)document.write('<script src="xp.js?v=1"><\/script><script src="arcade/rewards.js?v=2"><\/script>')</script><script>if(window.__YE_LIVE){(() => {
 const games=['snake','clicker','runner','pacman'],labels={snake:'Ye Snake',clicker:'Ye Clicker · Beats',runner:'Ye Runner',pacman:'Ye Pac-Man'};
 let uid=null,epoch=0,ready=false,rows={},pending={},busy=false,loading=false;
 const adapters={},$=id=>document.getElementById(id);
@@ -2809,7 +2755,7 @@ window.yeArcadeSync.register('pacman',row=>{running=false;paused=false;cancelAni
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CFG=window.YE_SUPABASE||{};
 const LIVE=!!(window.supabase&&CFG.url&&CFG.anonKey&&!String(CFG.url).includes('YOUR_'));
-const sb=LIVE?window.supabase.createClient(CFG.url,CFG.anonKey):null;
+const sb=LIVE?window.supabase.createClient(CFG.url,CFG.anonKey):null;window.supabaseClient=sb;
 if(LIVE){supa=sb}
 const DAY=864e5,COOL=14*DAY,GAMES=[['snake','Ye Snake'],['clicker','Ye Clicker'],['runner','Ye Runner'],['pacman','Ye Pac-Man']];
 let me=null;const demoUsers=new Map();
@@ -2848,7 +2794,7 @@ async function fetchProfile(user){
   let p=null;try{const r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();p=r.data}catch(e){}
   const name=p?.username||user.user_metadata?.username||(user.email||'player').split('@')[0];
   return {id:user.id,email:user.email,username:name,avatar:p?.avatar_url||'',banner:p?.banner||'era:0',changed:p?.username_changed_at?new Date(p.username_changed_at):null,lastfm:p?.lastfm_username||null,custom:(p&&p.custom&&typeof p.custom==='object')?p.custom:{},created:new Date(p?.created_at||user.created_at||Date.now())}}
-function setMe(m){me=m;window.currentUser=m?{id:m.id,username:m.username}:null;paintBtn();if(!$('pg-profile').hidden)paintProfile()}
+function setMe(m){me=m;window.currentUser=m?{id:m.id,username:m.username}:null;dispatchEvent(new Event('ye-user'));paintBtn();if(!$('pg-profile').hidden)paintProfile()}
 $('suF').onsubmit=async e=>{e.preventDefault();const m=$('suM'),u=$('suU').value.trim(),em=$('suE').value.trim(),pw=$('suP').value;
   if(!validName(u))return say(m,'Usernames are 3-20 letters, numbers or underscores.');
   if(!nameOk(u))return say(m,NAME_BAD);
@@ -2990,7 +2936,7 @@ async function saveCustom(patch){
   else{const r=demoUsers.get(me.email.toLowerCase());if(r)r.custom=next}
   me.custom=next}
 let pfTabNow='overview';
-function pfTab(name){pfTabNow=name;if(name==='ratings')pfRatings();const r=$('pfRoot');if(!r)return;r.querySelectorAll('[data-pftab]').forEach(b=>{const on=b.dataset.pftab===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});r.querySelectorAll('[data-pfpane]').forEach(p=>p.hidden=p.dataset.pfpane!==name);
+function pfTab(name){pfTabNow=name;if(name==='ratings')pfRatings();if(name==='files'&&window.YeFiles&&$('pfFiles'))YeFiles.profile($('pfFiles'),null,true);const r=$('pfRoot');if(!r)return;r.querySelectorAll('[data-pftab]').forEach(b=>{const on=b.dataset.pftab===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});r.querySelectorAll('[data-pfpane]').forEach(p=>p.hidden=p.dataset.pfpane!==name);
   if(name==='stats'&&!r._lb){r._lb=1;loadLb()}if(name==='friends')paintFr()}
 function paintProfile(){
   const root=$('pfRoot');if(!me){root.innerHTML='<p class="rlEmpty">Log in from the Account button to see your profile.</p>';return}
@@ -2999,7 +2945,7 @@ function paintProfile(){
   pfApply(root,c);root._lb=0;
   const badges=pfBadges(me,c),alb=AL.find(a=>a.name===c.favAlbum);
   root.innerHTML=`<div id="pfHeroBox">${pfHero(me,c,true)}</div>
-  <div class="pfTabs" role="tablist">${[['overview','Overview'],['badges','Badges'],['ratings','Album Ratings'],['customize','Customize'],['stats','Stats'],['friends','Friends'],['account','Account']].map(t=>`<button type="button" role="tab" class="pfTab" data-pftab="${t[0]}" aria-selected="false">${t[1]}<span class="frBadge" data-fb hidden></span></button>`).join('')}</div>
+  <div class="pfTabs" role="tablist">${[['overview','Overview'],['badges','Badges'],['ratings','Album Ratings'],['files','Files'],['customize','Customize'],['stats','Stats'],['friends','Friends'],['account','Account']].map(t=>`<button type="button" role="tab" class="pfTab" data-pftab="${t[0]}" aria-selected="false">${t[1]}<span class="frBadge" data-fb hidden></span></button>`).join('')}</div>
 
   <section class="pfPane" data-pfpane="overview">
     ${show('showBadges')?`<div class="pfBlock"><h3>Recent badges</h3><div id="pfRecent"><p class="pfHint">Loading…</p></div></div>`:''}
@@ -3010,6 +2956,8 @@ function paintProfile(){
   <section class="pfPane" data-pfpane="badges" hidden><div id="pfBdg"><p class="pfHint">Loading badges…</p></div></section>
 
   <section class="pfPane" data-pfpane="ratings" hidden><div id="pfRates"><p class="pfHint">Loading your album ratings…</p></div></section>
+
+  <section class="pfPane" data-pfpane="files" hidden><div id="pfFiles"><p class="pfHint">Loading your files…</p></div></section>
 
   <section class="pfPane" data-pfpane="customize" hidden>
     <div class="pfBlock"><h3>About you</h3>
@@ -3028,7 +2976,7 @@ function paintProfile(){
       <div class="pfLbl">Banner<div class="pfBans">${E.map((e,i)=>`<button type="button" class="pfBan ${me.banner==='era:'+i?'on':''}" data-ban="era:${i}" title="${esc(e[0])}" style="background:linear-gradient(110deg,${e[2]},${e[3]})"><span>${esc(e[0])}</span></button>`).join('')}</div>
       <div class="pfRow" style="margin-top:10px"><label class="acctGo ghost fileBtn">Upload your own<input id="pfBnIn" type="file" accept="image/*" hidden></label><button type="button" class="acctGo ghost" id="pfBnCrop">Crop current banner</button></div><div id="pfBnM" class="acctMsg"></div></div></div>
     <div class="pfBlock"><h3>What others see</h3>
-      ${[['showBadges','Show badges'],['showLastfm','Show my Last.fm listening'],['showScores','Show my game scores to friends'],['showFriends','Show my friends count']].map(x=>`<label class="pfTog"><input type="checkbox" data-k="${x[0]}" ${c[x[0]]===false?'':'checked'}><span>${x[1]}</span></label>`).join('')}</div>
+      ${[['showBadges','Show badges'],['showMarks','Show my favorites, grails and other files to friends'],['showLastfm','Show my Last.fm listening'],['showScores','Show my game scores to friends'],['showFriends','Show my friends count']].map(x=>`<label class="pfTog"><input type="checkbox" data-k="${x[0]}" ${c[x[0]]===false?'':'checked'}><span>${x[1]}</span></label>`).join('')}</div>
     <div class="pfSave"><button class="acctGo" id="cuSave" type="button">Save changes</button><button class="acctGo ghost" id="cuReset" type="button">Reset to default</button><div id="cuM" class="acctMsg" aria-live="polite"></div></div>
   </section>
 
@@ -3052,7 +3000,7 @@ function paintProfile(){
   $('cuCol').addEventListener('input',()=>{$('cuAcc').querySelectorAll('button').forEach(x=>x.classList.remove('on'))});
   ['cuShape','cuTheme'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));preview()});
   $('cuSave').onclick=async()=>{const m=$('cuM'),d=draft();if(d.link&&!/^https?:\/\//i.test(d.link))return say(m,'The link must start with http:// or https://');say(m,'Saving…',true);
-    try{await saveCustom({bio:d.bio,status:d.status,link:d.link,favEra:d.favEra,favAlbum:d.favAlbum,favSong:d.favSong,accent:d.accent,shape:d.shape,theme:d.theme,showBadges:d.showBadges,showLastfm:d.showLastfm,showScores:d.showScores,showFriends:d.showFriends});paintProfile();pfTab('customize');say($('cuM'),'Saved.',true)}catch(x){say(m,x.message||'Could not save your changes.')}};
+    try{await saveCustom({bio:d.bio,status:d.status,link:d.link,favEra:d.favEra,favAlbum:d.favAlbum,favSong:d.favSong,accent:d.accent,shape:d.shape,theme:d.theme,showBadges:d.showBadges,showLastfm:d.showLastfm,showScores:d.showScores,showFriends:d.showFriends,showMarks:d.showMarks});paintProfile();pfTab('customize');say($('cuM'),'Saved.',true)}catch(x){say(m,x.message||'Could not save your changes.')}};
   $('cuReset').onclick=async()=>{const m=$('cuM');say(m,'Resetting…',true);try{me.custom={};await saveCustom({});paintProfile();pfTab('customize')}catch(x){say(m,x.message||'Could not reset.')}};
   $('pfUBtn').onclick=changeName;
   $('pfAvIn').onchange=async e=>{const f=e.target.files[0],m=$('pfAvM');if(!f)return;say(m,'Uploading…',true);try{const d=await toData(f,256,256);me.avatar=await saveMedia('avatar',d);if(!LIVE){const r=demoUsers.get(me.email.toLowerCase());if(r)r.avatar=me.avatar}paintBtn();paintProfile();pfTab('customize')}catch(x){say(m,x.message||'Could not upload that picture.')}};
@@ -3194,9 +3142,11 @@ async function viewFriend(id){
   pfApply(root,p.custom||{});root.innerHTML=`<button class="acctGo ghost" id="frBack" type="button" style="margin-bottom:10px">← Back to my profile</button>
    ${pfHero(p,p.custom||{},false)}
    ${(p.custom||{}).showBadges===false?'':`<div class="pfBlock"><h3>Badges</h3><div id="pfBdg"></div></div>`}
+   ${(p.custom||{}).showMarks===false?'':'<div id="frFiles"><p class="pfHint">Loading files…</p></div>'}
    ${(p.custom||{}).showScores===false?'':`<details class="pfSec" open><summary>Best scores</summary><div class="pfBody"><table class="pfTbl"><tr><th>Game</th><th>Best score</th></tr>${sc}</table></div></details>`}
    ${(p.custom||{}).showLastfm===false?'':`<details class="pfSec" open><summary>Last.fm</summary><div class="pfBody" id="frLf"><p class="pfHint">${p.lastfm?'Loading…':'This friend has not connected Last.fm.'}</p></div></details>`}`;
   $('frBack').onclick=()=>{paintProfile();pfTab('friends')};
+  if($('frFiles')&&window.YeFiles)YeFiles.profile($('frFiles'),id,false);
   if((p.custom||{}).showBadges===false){BD.list=[];BD.feat=[];const f=$('pfFeat');if(f)f.innerHTML=''}else bdLoad(id,false).then(()=>{const b=$('pfBdg');if(b&&BD.st){const l=BD.list.filter(x=>x.earned);b.innerHTML=l.length?`<div class="bdgGrid" style="justify-content:start">${l.map(x=>YeBadges.html(x,{cls:'lg'})).join('')}</div>`:'<p class="pfHint">No badges yet.</p>';YeBadges.bind(b,id=>BD.by[id])}});
   if(p.lastfm&&$('frLf')){const b=$('frLf');try{const d=await lfGet(p.lastfm);b.innerHTML=`<div class="lfTop"><div><b>${esc(d.name)}</b><small>${Number(d.scrobbles).toLocaleString()} scrobbles</small></div></div><div class="lfList">${lfRows(d.tracks)}</div>${d.demo?'<p class="pfHint">Preview data, not real Last.fm data.</p>':''}`}catch(x){b.innerHTML=`<p class="pfHint">Could not load Last.fm data (${esc(x.message)}).</p>`}}}
 
@@ -3590,14 +3540,7 @@ function makeCard(row,record){
  });
  pause.addEventListener('click',()=>{if(activeCard===card)activeAudio?.pause();});
  const dl=card.querySelector('.hostedDl');
- dl.addEventListener('click',async()=>{if(dl.disabled)return;dl.disabled=true;error.textContent='';const label=dl.textContent;
-  try{let src=record.src,name=record.name||'';if(record.lazyId){const f=await resolveImgur(record.lazyId);if(!f)throw new Error('lookup');src=f.src;name=f.name}
-   const url=new URL(src,document.baseURI).href,ext=((name||url).match(/\.([a-z0-9]{2,5})(?:$|\?)/i)||[])[1]||'mp3',safe=title.replace(/[\\/:*?"<>|]+/g,'').trim()||'track';
-   const r=await fetch(url);if(!r.ok||!r.body)throw new Error('fetch');const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
-   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;dl.textContent=total?'⤓ '+Math.round(got/total*100)+'%':'⤓ '+(got/1048576).toFixed(1)+' MB'}
-   const blob=new Blob(parts,{type:r.headers.get('content-type')||'audio/mpeg'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=safe+'.'+ext.toLowerCase();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);dl.textContent='✓ Saved'}
-  catch(_){dl.textContent=label;error.innerHTML='Download didn\'t start. <a href="'+escape(record.source||record.src)+'" target="_blank" rel="noopener noreferrer">Open the file page ↗</a>'}
-  finally{dl.disabled=false;setTimeout(()=>{if(/Saved/.test(dl.textContent))dl.textContent=label},2500)}});
+ dl.addEventListener('click',()=>window.YeFiles&&YeFiles.download(row,record,dl));
  const vr=card.querySelector('.hostedVolRange'),mb=card.querySelector('.hostedMute');
  vr.addEventListener('input',()=>{const v=Number(vr.value)/100;setVol(v,v===0)});
  mb.addEventListener('click',()=>setVol(VOL.v||.5,!VOL.m&&VOL.v>0));
@@ -3607,10 +3550,12 @@ function makeCard(row,record){
 }
 async function attach(rows){const copies=await files();for(const row of rows){if(yeBusy())await yeBreath();if(!row.isConnected)continue;for(const link of row.querySelectorAll('a[href]')){if(link.dataset.hostedPlayerAttached)continue;let record=copies[link.href];
   if(!record?.src&&!record?.drivePreview){const m=IMG_RE.exec(link.href.replace(/\\$/,''));if(!m)continue;const id=m[1];if(row.querySelector('[data-img-id="'+id+'"]'))continue;record={source:link.href,lazyId:id,title:(link.textContent||'').trim()};link.dataset.imgId=id}
-  link.dataset.hostedPlayerAttached='true';const cell=link.closest('td');if(cell)cell.style.textDecoration='none';link.after(makeCard(row,record));}}}
+  link.dataset.hostedPlayerAttached='true';const cell=link.closest('td');if(cell)cell.style.textDecoration='none';const card=makeCard(row,record);link.after(window.YeFiles?YeFiles.wrap(card,row,record):card);}}}
 new MutationObserver(records=>{if(activeCard&&!activeCard.isConnected)stop();const rows=records.flatMap(r=>[...r.addedNodes]).filter(n=>n.nodeType===1&&n.tagName==='TR');if(rows.length)attach(rows);}).observe(body,{childList:true});
 new MutationObserver(()=>{if(!screen.classList.contains('activeScreen'))stop();}).observe(screen,{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',event=>{if(event.target.closest('.snippetPlay')&&!event.target.closest('.hostedSongCard'))stop();},true);
+window.YePlayer={eraArt:loadEraArt,eraSlug,coverFor,resolveImgur,async card({id,title,era,info}){const url='https://imgur.gg/f/'+id,copy=(await files())[url],record={...(copy||{source:url,lazyId:id}),title,era,info};return YeFiles.wrap(makeCard({},record),{},record)}};
+{const pg=document.getElementById('pg-profile'),pr=document.getElementById('pfRoot');if(pg)new MutationObserver(()=>{if(activeCard&&(!activeCard.isConnected||(pg.hidden&&pg.contains(activeCard))))stop()}).observe(pg,{attributes:true,attributeFilter:['hidden']});if(pr)new MutationObserver(()=>{if(activeCard&&!activeCard.isConnected)stop()}).observe(pr,{childList:true,subtree:true})}
 window.addEventListener('beforeunload',stop);attach([...body.querySelectorAll('tr')]);
 })();
 </script><script id="pageHooks">(()=>{const el=id=>document.getElementById(id);

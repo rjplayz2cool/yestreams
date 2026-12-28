@@ -71,7 +71,7 @@ function build(st){
   st=st||{};const earned=st.earned||{},stats=st.stats||{},out=[];
   (st.albums||[]).forEach(a=>{const id='alb:'+a.key,at=earned[id];
     out.push({id,group:'Collections',name:a.title+' Collection Completed',short:a.title,desc:'Own every track on '+a.title+(at?'.':'. Then claim it in Daily Roll > Collections.'),tier:'gold',album:true,cover:COV[a.key]?'covers/'+COV[a.key]:(a.cover||''),earned:!!at,at,prog:[Number(a.have)||0,Number(a.total)||0]})});
-  D.forEach(d=>{const at=earned[d.id];out.push({...d,earned:!!at,at,prog:typeof d.prog==='function'?d.prog(stats).map(Number):null})});
+  D.forEach(d=>{const at=earned[d.id];if(d.id.startsWith('adv_')&&!at)return;/* Advent 2026 is over: only people who earned these still see them */out.push({...d,earned:!!at,at,prog:typeof d.prog==='function'?d.prog(stats).map(Number):null})});
   return out}
 const fmtN=n=>Number(n).toLocaleString();
 const dstr=t=>{try{return new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}catch(e){return''}};
