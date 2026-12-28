@@ -815,7 +815,7 @@ select:disabled{opacity:.5;cursor:not-allowed}
 }
 @media(prefers-reduced-motion:reduce){.aiOrb,.aiMsg,.aiTyping i,.aiSide{animation:none;transition:none}}
 </style>
-<link rel="stylesheet" href="motion.css?v=3"><script src="smooth.js?v=2"></script><script defer src="tracker-files.js?v=2"></script><script defer src="motion.js?v=3"></script>
+<link rel="stylesheet" href="motion.css?v=3"><script src="smooth.js?v=2"></script><script defer src="tracker-files.js?v=3"></script><script defer src="motion.js?v=3"></script>
 </head>
 <body>
 <div class="scrim" id="scrim"></div>
@@ -3419,6 +3419,7 @@ function checkScroll(){
 let pendingQ='';
 async function applyPending(){const q=pendingQ;pendingQ='';if(!q)return;await load();const nq=normalizeSongName(q);let pick=-1;for(const i of [0,1,2,3,4,5,6]){if(data[i]&&data[i].rows.some(r=>matchesSongName(r._nameInfo,nq))){pick=i;break}}if(pick<0)pick=0;switchSection(pick);$('yeTrackerSearch').value=q;filter();window.scrollTo({top:0})}
 window.yeTrackerSearch=q=>{pendingQ=String(q||'');if($('yeTrackerScreen').classList.contains('activeScreen'))applyPending()};
+window.yeTrackerData=()=>load();
 window.initYeTracker=async()=>{try{await load();if(!$('yeTrackerHead').children.length)switchSection(section);else if(!shown)appendRows();if(pendingQ)await applyPending();}catch(e){console.error('Ye Tracker:',e);}};
 $('yeTrackerTabs').addEventListener('click',async e=>{const b=e.target.closest('[data-ye-section]');if(b){try{await load();switchSection(+b.dataset.yeSection);}catch(_){}}});
 $('yeTrackerSearch').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{if(data)filter();},180);});

@@ -33,7 +33,7 @@ function fromRow(row,record){
   const L=lines(row.cells?.[1]),era=(lines(row.cells?.[0])[0]||record.era||'').trim(),heads=[...document.querySelectorAll('#yeTrackerHead th')].map(h=>h.textContent.trim());
   let year='';for(const h of ['Release Date','File Date']){const i=heads.indexOf(h),m=i>=0&&/\b(19|20)\d\d\b/.exec(row.cells?.[i]?.textContent||'');if(m){year=m[0];break}}
   return{name:(L[0]||record.title||'Untitled').replace(LEAD,''),credits:L.slice(1).join(' ').slice(0,500),era,section:document.querySelector('#yeTrackerTabs [aria-selected=true]')?.textContent.trim()||'',year}}
-function build(info){
+function build(info,withVer){
   let name=info.name,ver='';name=name.replace(/\s*\[(V[\d?.]+[^\]]*)\]/gi,(_,v)=>{ver=ver||v;return''}).trim();
   let credits=info.credits||'';name=name.replace(/\s*\((?:feat|ft|with|prod|ref)\.?\s+(?:[^()]|\([^()]*\))*\)/gi,m=>{credits=m.trim()+' '+credits;return''}).trim();
   const main=mainOf(info.era);let lead=main;const s=name.indexOf(' - ');
@@ -42,8 +42,21 @@ function build(info){
   const withA=credit(credits,'with'),feat=credit(credits,'feat|ft'),prod=credit(credits,'prod'),ref=credit(credits,'ref'),list=[];
   const add=s=>s.replace(/Tyler, The Creator/gi,'Tyler\u0001 The Creator').split(/\s*,\s*(?:(?:and|&)\s+)?|\s+&\s+/).forEach(x=>{x=x.replace(/\u0001/g,',').trim();if(x&&!/^\?+$/.test(x)&&!list.some(y=>y.toLowerCase()===x.toLowerCase()))list.push(x)});
   add(lead);if(!list.length)add(main);lead=list.join(', ');[withA,feat].forEach(add);const artist=list.join(', ');
-  const title=name+(info.section==='Stems'?' (Stems)':''),shown=name+(ver?` [${ver}]`:'');
-  return{title,shown,artist,albumArtist:lead,lead,album:info.era,year:info.year||'',comment:[prod&&'Produced by '+prod,ref&&'Reference vocals by '+ref,info.section&&'Ye Tracker: '+info.section,'yestreams.com'].filter(Boolean).join('. ')}}
+  const title=name+(withVer&&ver?` [${ver}]`:'')+(info.section==='Stems'?' (Stems)':''),shown=name+(ver?` [${ver}]`:'');
+  return{title,shown,ver,key:[info.era,name,list.slice().sort().join(','),info.section==='Stems'].join('|').toLowerCase(),artist,albumArtist:lead,lead,album:info.era.replace(/\s*\[V[\d.]+\]/gi,'').trim(),year:info.year||'',comment:[prod&&'Produced by '+prod,ref&&'Reference vocals by '+ref,info.section&&'Ye Tracker: '+info.section,'yestreams.com'].filter(Boolean).join('. ')}}
+
+/* Versions you can download that would otherwise end up identical (same era, name and artists) keep their number: "PAID [V7]", "PAID [V8]". */
+let twinP=null;
+function twins(){return twinP||(twinP=(async()=>{
+  const d=await window.yeTrackerData(),seen=new Map(),ta=document.createElement('textarea');
+  const text=h=>{h=String(h||'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<[^>]+>/g,'');if(h.includes('&')){ta.innerHTML=h;h=ta.value}return h.replace(/\ufe0f/g,'').split('\n').map(x=>x.trim()).filter(Boolean)};
+  for(const sec of d){if(/^(art|tracklists|album copies|groupbuys)$/i.test(sec.name))continue;
+    for(const r of sec.rows){if(window.yeBusy&&yeBusy())await yeBreath();const c=r.cells;if(!/imgur\.gg\/f\//.test(c[c.length-1]?.[0]||''))continue;
+      const L=text(c[1]?.[0]);if(!L.length)continue;
+      const b=build({name:L[0].replace(LEAD,''),credits:L.slice(1).join(' ').slice(0,500),era:text(c[0]?.[0])[0]||'',section:sec.name});
+      const s=seen.get(b.key);s?s.add(b.ver.toUpperCase()):seen.set(b.key,new Set([b.ver.toUpperCase()]))}}
+  return seen})().catch(e=>{twinP=null;console.warn('Version check skipped:',e);return new Map()}))}
+async function buildFile(info){const b=build(info);return b.ver&&((await twins()).get(b.key)?.size||0)>1?build(info,true):b}
 
 /* ---------- writing tags ---------- */
 const u8=s=>new TextEncoder().encode(s),cat=a=>{let n=0;for(const x of a)n+=x.length;const o=new Uint8Array(n);n=0;for(const x of a){o.set(x,n);n+=x.length}return o};
@@ -115,7 +128,7 @@ let toastT;function toast(h,ms=4200){let t=document.querySelector('.yfToast');if
 const infoOf=(row,record)=>record.info||fromRow(row,record);
 async function download(row,record,btn){
   const P=window.YePlayer,id=fileId(record);if(btn.disabled)return;btn.disabled=true;const label=btn.innerHTML,put=s=>btn.textContent=(btn.classList.contains('yfDl')?'':'⤓ ')+s;put('…');
-  try{const info=infoOf(row,record),t=build(info),pic=coverJpeg(P,row,record,info.era);
+  try{const info=infoOf(row,record),t=await buildFile(info),pic=coverJpeg(P,row,record,info.era);
     let src=record.src,name=record.name||'';const f=id&&await P.resolveImgur(id);if(f){src=f.src;name=f.name}
     if(!src||/drive\.google\.com/.test(src))throw Error('source');
     if(f&&f.type&&!/^(audio|video|application\/octet)/.test(f.type)&&!/\.(mp3|m4a|aac|wav|flac|ogg|opus|aiff?|mp4)$/i.test(name))throw Error('not audio');
@@ -174,5 +187,5 @@ async function profile(box,user,own){
     for(const x of a.slice(0,n)){const info={name:x.title,credits:x.credits,era:x.era,section:x.section,year:x.year},t=build(info),d=document.createElement('div');d.className='yfItem';d.append(await YePlayer.card({id:x.f,title:t.shown,era:x.era,info}));const p=document.createElement('p');p.textContent=t.artist+' • '+x.era;d.append(p);els.push(d)}
     if(me!==turn)return;grid.replaceChildren(...els);if(!els.length)grid.innerHTML=`<p class="pfHint">Nothing in ${BY[sel][3]} yet.</p>`;more.hidden=a.length<=n};
   box.querySelector('.yfChips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){sel=b.dataset.c;n=24;draw()}};more.onclick=()=>{n+=24;draw()};draw()}
-window.YeFiles={wrap,download,profile,build,tag,marks:MARKS};
+window.YeFiles={wrap,download,profile,build,buildFile,twins,tag,marks:MARKS};
 })();
