@@ -71,7 +71,7 @@ yzydean:{pic:1,sell:[1000,3800],c:'#c77f8f',earn:5500,hi:'yo it\'s dean. been wa
 emilyineed2pee:{pic:1,sell:[1500,5400],c:'#c2558f',earn:9000,hi:'hiii people keep telling me about you. want to see my folder?'},
 crave:{pic:1,sell:[2600,7700],c:'#6b6f86',earn:15000,hi:'heard you\'re the one buying everything. i got a few you haven\'t seen'},
 menace:{pic:1,sell:[3500,10000],c:'#444b57',earn:25000,hi:'No lowballs. These are real.'},
-Orpheus:{sell:[8500,26000],c:'#2c7a6b',earn:70000,hi:'I keep the ones nobody believes exist. Let\'s talk.'}};
+Orpheus:{pic:1,tag:'Every Young Moose reference',sell:[8500,26000],c:'#2c7a6b',earn:70000,hi:'I keep the ones nobody believes exist. Let\'s talk.|I also own every Young Moose reference. All of them.'}};
 /* yedits: real fan edits found online. emerald-318 sells them as original files.
    [id, what he calls it, era, what he says it's worth, what it really is, who made it] */
 const YED=[
