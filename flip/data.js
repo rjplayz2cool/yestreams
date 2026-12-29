@@ -65,6 +65,7 @@ kan:{pic:'kan2',buy:1,c:'#7a55c7',budget:5200,likes:['Yeezus','Yandhi','LOVE EVE
 'emerald-318':{pic:1,sell:[80,1500],c:'#1f8f63',sales:2,hi:'saw you in the zoo. i got og files for cheap, all real|check the prices, nobody else is this low'},
 stone:{pic:1,sell:[60,1500],eras:['CUCK','Yandhi','Yeezus'],c:'#5b3fc4',sales:3,hi:'saw you in the zoo. i do cuck, yandhi and yeezus, nothing else|everything i have is clean'},
 fart10554:{pic:1,sell:[80,1400],c:'#5f8f3a',sales:1,hi:'got a few cheap ones if you want to stock up'},
+lukedajager:{pic:1,sell:[1700,12000],grail:1,tag:'HYJGRAILER',c:'#3f6fd1',earn:3000,hi:'luke. i only sell grails. peace and quiet, petch, that level|if it leaked already i don\'t want to hear about it'},
 Eddie:{pic:1,sell:[600,2800],c:'#3d6fb5',earn:2500,hi:'You move files fast. I have better stuff than what you\'re selling.'},
 yzydean:{pic:1,sell:[1000,3800],c:'#c77f8f',earn:5500,hi:'yo it\'s dean. been watching you sell, i got some you\'ll want'},
 emilyineed2pee:{pic:1,sell:[1500,5400],c:'#c2558f',earn:9000,hi:'hiii people keep telling me about you. want to see my folder?'},
