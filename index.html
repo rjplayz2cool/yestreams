@@ -29,7 +29,7 @@ body:has(#worldTourScreen.activeScreen) {
   background: #080d19 !important;
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script>window.__YE_LIVE=!!(window.supabase&&window.YE_SUPABASE&&YE_SUPABASE.url&&YE_SUPABASE.anonKey&&!String(YE_SUPABASE.url).includes("YOUR_"))</script><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script>/* arriving from a password reset email. Read before supabase clears the address. */window.__YE_REC=/[#&]type=recovery/.test(location.hash)?"ok":/[?&]reset=1/.test(location.search)&&/error(_code)?=/.test(location.hash+location.search)?"old":"";window.__YE_LIVE=!!(window.supabase&&window.YE_SUPABASE&&YE_SUPABASE.url&&YE_SUPABASE.anonKey&&!String(YE_SUPABASE.url).includes("YOUR_"))</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YE Streams</title>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YE Streams"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -456,6 +456,7 @@ header{position:relative;z-index:auto}
 .acctGo.ghost{background:transparent;color:#fff;border:1px solid #ffffff40}.acctGo.ghost:hover{border-color:var(--b1,#fff)}
 .fileBtn{cursor:pointer}
 .acctMsg{min-height:1.2em;margin-top:8px;font-size:13px}.acctMsg.bad{color:#ff8a8a}.acctMsg.ok{color:#8affb0}
+.fpLink{display:inline-block;background:none;border:0;padding:12px 4px;margin-left:12px;color:#fffc;font:600 13px 'Hanken Grotesk',inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.fpLink:hover{color:#fff}.fpLink:disabled{opacity:.5;cursor:default}.bcBox.rpBox{width:min(420px,100%)}.rpBox .pfLbl{margin:0}.rpBox label input{width:100%;box-sizing:border-box}
 .acctNote{margin:16px 0 0;font-size:12px;opacity:.65;line-height:1.4}
 .pfWrap{max-width:900px;margin:0 auto;padding:6px clamp(16px,4vw,48px) 90px}
 .pfCard{border-radius:22px;overflow:hidden;background:#0009;border:1px solid #ffffff1f;margin-bottom:14px}
@@ -2774,7 +2775,7 @@ menu.innerHTML=`<form id="suF" autocomplete="on"><h3>Don't Have An Account? Sign
 <form id="liF" autocomplete="on"><h3>Already Have An Account? Log In!</h3>
   <input id="liE" type="email" placeholder="Email" autocomplete="email" required>
   <input id="liP" type="password" placeholder="Password" autocomplete="current-password" required>
-  <button class="acctGo" type="submit">Log In</button><div id="liM" aria-live="polite"></div></form>
+  <button class="acctGo" type="submit">Log In</button><button class="fpLink" id="fpBtn" type="button">Forgot your password?</button><div id="liM" aria-live="polite"></div></form>
 ${LIVE?'':'<p class="acctNote">Preview mode: accounts only last for this browser tab. On the live site these forms create and sign in real Supabase accounts.</p>'}`;
 const open=v=>{const o=v===undefined?menu.hidden:v;menu.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o)setTimeout(()=>($('suU')||{}).focus&&$('suU').focus(),30)};
 btn.onclick=e=>{e.stopPropagation();if(me){open(false);go('profile')}else open()};
@@ -2817,6 +2818,36 @@ $('liF').onsubmit=async e=>{e.preventDefault();const m=$('liM'),em=$('liE').valu
     if(LIVE){const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return say(m,error.message);setMe(await fetchProfile(data.user));say(m,'');open(false)}
     else{const r=demoUsers.get(em.toLowerCase());if(!r||r.pw!==pw)return say(m,'Wrong email or password.');setMe(r);say(m,'');$('liF').reset();open(false)}
   }catch(x){say(m,x.message||'Something went wrong.')}};
+/* forgot password: email a link, then let them pick a new one when they come back through it */
+$('fpBtn').onclick=async()=>{const m=$('liM'),b=$('fpBtn'),em=$('liE').value.trim();
+  if(!em||!$('liE').checkValidity()){$('liE').focus();return say(m,'Type your email above first, then press it again.')}
+  if(!LIVE)return say(m,'Reset emails only work on the live site.');
+  say(m,'Sending…',true);b.disabled=true;
+  try{const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'?reset=1'});
+    if(error){const t=(error.code||'')+' '+error.message;return say(m,/not.authorized/i.test(t)?"Reset emails aren't turned on yet. Message YE Streams and we'll get you back in.":/rate.limit|security purposes/i.test(t)?'Too many reset emails right now. Try again in a little while.':error.message)}
+    say(m,'If that email has an account, a reset link is on its way. Check your spam folder too.',true)
+  }catch(x){say(m,x.message||'Something went wrong.')}finally{setTimeout(()=>b.disabled=false,3000)}};
+async function resetPw(){
+  const clean=()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}};
+  const old=()=>{clean();open(true);say($('liM'),'That reset link is old or was already used. Type your email and send a new one.')};
+  if(__YE_REC==='old')return setTimeout(old,900);
+  const {data}=await sb.auth.getSession();if(!data.session)return old();clean();
+  const k=document.createElement('div');k.className='bcBack';
+  k.innerHTML=`<form class="bcBox rpBox" role="dialog" aria-modal="true" aria-label="Pick a new password"><h3>Pick a new password</h3><p>For ${esc(data.session.user.email||'your account')}</p>
+    <input type="email" value="${esc(data.session.user.email||'')}" autocomplete="username" style="display:none" tabindex="-1" aria-hidden="true">
+    <label class="pfLbl">New password<input id="rpN" type="password" autocomplete="new-password" minlength="6" maxlength="72" placeholder="6+ characters" required></label>
+    <label class="pfLbl">New password again<input id="rpA" type="password" autocomplete="new-password" minlength="6" maxlength="72" required></label>
+    <button class="acctGo" type="submit">Save password</button><div id="rpM" class="acctMsg" aria-live="polite"></div></form>`;
+  document.body.append(k);$('rpN').focus();
+  k.firstChild.onsubmit=async e=>{e.preventDefault();const m=$('rpM'),b=k.querySelector('button'),nw=$('rpN').value;
+    if(nw.length<6)return say(m,'Password must be at least 6 characters.');
+    if(nw!==$('rpA').value)return say(m,"The passwords don't match.");
+    say(m,'Saving…',true);b.disabled=true;
+    try{const {error}=await sb.auth.updateUser({password:nw});if(error)return say(m,/different/i.test(error.message)?'That is already your password. Pick a different one.':error.message);
+      try{await sb.auth.signOut({scope:'others'})}catch(x){}
+      k.firstChild.innerHTML='<h3>Password changed</h3><p>You are logged in. Use the new one next time.</p><button class="acctGo" type="button">Done</button>';const d=k.querySelector('button');d.onclick=()=>k.remove();d.focus()
+    }catch(x){say(m,x.message||'Something went wrong.')}finally{b.disabled=false}}}
+if(LIVE&&window.__YE_REC)resetPw();
 if(LIVE){sb.auth.getSession().then(async({data})=>{if(data.session)setMe(await fetchProfile(data.session.user))});
   sb.auth.onAuthStateChange(async(ev,s)=>{if(ev==='SIGNED_OUT')setMe(null);else if(s&&!me)setMe(await fetchProfile(s.user))});
   /* sent here from Grail Flip to make an account: open the form, then go back to the game */
