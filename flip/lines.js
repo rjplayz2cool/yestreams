@@ -120,6 +120,8 @@ roomq:['good question','no idea','ask the tracker, not me','i think so? don\'t q
 roomhi:['yo','heyy','look who it is','welcome to the zoo','hi hi'],
 'roomhi:Super Kind Hogan 1.1':['everybody say hi!! we\'re so happy you\'re here'],
 vaulted:['{t}? that\'s vaulted. somebody paid a stupid amount to make sure nobody hears it','forget it, {t} is in a vault','{t} got bought privately and vaulted|it\'s never coming out'],
+notmebuy:['yo that was NOT me|somebody copied my pfp','bro i never bought {t} from you|check the username','wait who paid you?? i\'ve been asleep','that\'s a fake account, i got like 3 of them|report it','somebody is going around as me again','i\'m so sorry that wasn\'t me|i would never reverse a payment'],
+notmesell:['that wasn\'t me, i still have {t}|well the real one','bro who did you send money to','somebody made an account with my name|check the username next time','nooo you fell for the fake one','i never even offered you {t} today','that sucks man|that account got my friend last week too'],
 novault:['wait you vaulted it??|ok nevermind then','you put it in the vault while we were talking'],
 madleak:['bro i PAID for {t} and you leaked it??','so i bought {t} for nothing. cool.','you leaked {t}|i\'m paying less next time','not cool. i had {t} and now everyone does'],
 'madleak:kan':['You leaked {t}. I won\'t forget that.'],
