@@ -2819,14 +2819,16 @@ $('liF').onsubmit=async e=>{e.preventDefault();const m=$('liM'),em=$('liE').valu
     else{const r=demoUsers.get(em.toLowerCase());if(!r||r.pw!==pw)return say(m,'Wrong email or password.');setMe(r);say(m,'');$('liF').reset();open(false)}
   }catch(x){say(m,x.message||'Something went wrong.')}};
 /* forgot password: email a link, then let them pick a new one when they come back through it */
-$('fpBtn').onclick=async()=>{const m=$('liM'),b=$('fpBtn'),em=$('liE').value.trim();
+$('fpBtn').onclick=()=>{const m=$('liM'),em=$('liE').value.trim();
   if(!em||!$('liE').checkValidity()){$('liE').focus();return say(m,'Type your email above first, then press it again.')}
+  sendReset(em,m,$('fpBtn'),'If that email has an account, a reset link is on its way. Check your spam folder too.')};
+async function sendReset(em,m,b,done){
   if(!LIVE)return say(m,'Reset emails only work on the live site.');
   say(m,'Sending…',true);b.disabled=true;
   try{const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'?reset=1'});
     if(error){const t=(error.code||'')+' '+error.message;return say(m,/not.authorized/i.test(t)?"Reset emails aren't turned on yet. Message YE Streams and we'll get you back in.":/rate.limit|security purposes/i.test(t)?'Too many reset emails right now. Try again in a little while.':error.message)}
-    say(m,'If that email has an account, a reset link is on its way. Check your spam folder too.',true)
-  }catch(x){say(m,x.message||'Something went wrong.')}finally{setTimeout(()=>b.disabled=false,3000)}};
+    say(m,done,true)
+  }catch(x){say(m,x.message||'Something went wrong.')}finally{setTimeout(()=>b.disabled=false,3000)}}
 async function resetPw(){
   const clean=()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}};
   const old=()=>{clean();open(true);say($('liM'),'That reset link is old or was already used. Type your email and send a new one.')};
@@ -3025,7 +3027,7 @@ function paintProfile(){
       <label class="pfLbl">Current password<input id="pwC" type="password" autocomplete="current-password" required></label>
       <label class="pfLbl">New password<input id="pwN" type="password" autocomplete="new-password" minlength="6" maxlength="72" placeholder="6+ characters" required></label>
       <label class="pfLbl">New password again<input id="pwA" type="password" autocomplete="new-password" minlength="6" maxlength="72" required></label>
-      <button class="acctGo" id="pwBtn" type="submit">Change password</button>
+      <button class="acctGo" id="pwBtn" type="submit">Change password</button><button class="fpLink" id="pwFp" type="button">Forgot your password?</button>
       <p class="pfHint">You stay logged in here and get logged out everywhere else.</p><div id="pwM" class="acctMsg" aria-live="polite"></div></form></div>
     <div class="pfBlock"><h3>Session</h3><button class="acctGo ghost" id="pfOut2" type="button">Sign out</button></div></section>`;
   bdLoad(null,true);
@@ -3042,7 +3044,7 @@ function paintProfile(){
   $('cuSave').onclick=async()=>{const m=$('cuM'),d=draft();if(d.link&&!/^https?:\/\//i.test(d.link))return say(m,'The link must start with http:// or https://');say(m,'Saving…',true);
     try{await saveCustom({bio:d.bio,status:d.status,link:d.link,favEra:d.favEra,favAlbum:d.favAlbum,favSong:d.favSong,accent:d.accent,shape:d.shape,theme:d.theme,showBadges:d.showBadges,showLastfm:d.showLastfm,showScores:d.showScores,showFriends:d.showFriends,showMarks:d.showMarks});paintProfile();pfTab('customize');say($('cuM'),'Saved.',true)}catch(x){say(m,x.message||'Could not save your changes.')}};
   $('cuReset').onclick=async()=>{const m=$('cuM');say(m,'Resetting…',true);try{me.custom={};await saveCustom({});paintProfile();pfTab('customize')}catch(x){say(m,x.message||'Could not reset.')}};
-  $('pfUBtn').onclick=changeName;$('pwF').onsubmit=changePw;
+  $('pfUBtn').onclick=changeName;$('pwF').onsubmit=changePw;$('pwFp').onclick=()=>sendReset(me.email,$('pwM'),$('pwFp'),`Reset link sent to ${me.email}. Check your spam folder too.`);
   $('pfAvIn').onchange=async e=>{const f=e.target.files[0],m=$('pfAvM');if(!f)return;say(m,'Uploading…',true);try{const d=await toData(f,256,256);me.avatar=await saveMedia('avatar',d);if(!LIVE){const r=demoUsers.get(me.email.toLowerCase());if(r)r.avatar=me.avatar}paintBtn();paintProfile();pfTab('customize')}catch(x){say(m,x.message||'Could not upload that picture.')}};
   const applyBanner=async d=>{const m=$('pfBnM');say(m,'Saving…',true);try{const url=await saveMedia('banner',d);me.banner=url;if(!LIVE){const r=demoUsers.get(me.email.toLowerCase());if(r)r.banner=url}paintProfile();pfTab('customize')}catch(x){say(m,x.message||'Could not save that banner.')}};
   const openCrop=src=>{const bn=$('pfBanner'),asp=Math.max(2,Math.min(6,(bn?bn.clientWidth/bn.clientHeight:3.5))),OW=1400,OH=Math.round(OW/asp);
