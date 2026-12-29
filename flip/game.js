@@ -145,6 +145,21 @@ function ask(n,r){const p=DM(n),[a,b]=span(n),shop=S.stock[n]||(S.stock[n]=[]),f
   reply(n,()=>{talk(n,'browse');reply(n,()=>{const o=IDS.filter(i=>free(i)&&(!r.e||F[i].e===r.e)&&(!r.k||F[i].k===r.k)&&(!r.lim||F[i].p<=r.lim*1.05)&&F[i].p>=Math.min(a*.5,r.lim||1e9)&&F[i].p<=b*1.1&&!shop.some(x=>x.id===i)).sort(()=>Math.random()-.5);
     if(!o.length||Math.random()<(Q[n].zoo?.35:.15))return talk(n,r.e&&!r.k?'nothinge':'nothing',{e:r.e});p.look=S.t+90;for(const i of o.slice(0,Math.random()<.5?1:2))put(n,i,1.04)},R(3500,8000))},R(900,2200))}
 function put(n,id,m){const k=nice(F[id].p*R(.78,.95)*m);S.stock[n]=(S.stock[n]||[]).concat({id,ask:k,low:k*R(.8,.93),r:S.t+240}).slice(-8);DM(n).last=id;talk(n,'found',{c:usd(k)},{f:id,p:k});if(cur===n&&vis('chat'))dock()}
+/* ---- talking ----
+   Signed in, whoever you message reads the conversation and answers in their own words. Otherwise (or if that fails) fb() uses the lines in lines.js.
+   Trades never go through here. */
+const TQ={},when0=()=>new Date().toLocaleString('en-US',{weekday:'long',hour:'numeric',minute:'2-digit'}),brainy=()=>!!(window.FLIP?.user&&FLIP.ai);
+function facts(n){const p=DM(n),q=Q[n],st=S.stock[n]||[],x=S.xf.find(x=>x.n===n);return[st.length?`${n} has these for sale: ${st.slice(-4).map(s=>`${F[s.id].t} for ${usd(s.ask)}`).join('; ')}`:q.sell?`${n} has nothing for sale right now`:'',p.deal?`${n} already offered ${usd(p.deal.c)} for ${F[p.deal.id].t} and is waiting for an answer`:p.want?`${n} wants ${F[p.want].t}`:p.wantE?`${n} is looking for ${p.wantE} files`:'',x?`${n} is sending the Player ${F[x.id].t}, ${Math.floor(xp(x)*100)}% done`:'',`they have done ${p.deals||0} deals together`].filter(Boolean).join('. ')}
+function think(n,fb){if(!brainy())return reply(n,fb,R(1000,2600));const id=TQ[n]=(TQ[n]||0)+1,up=d=>{T[n]=(T[n]||0)+d;if(cur===n&&vis('chat'))log()};up(1);
+  setTimeout(async()=>{if(TQ[n]!==id)return up(-1);const l=DM(n).log.filter(x=>x.t),mine=[];while(l.at(-1)?.me)mine.unshift(l.pop());const re=mine.at(-1)?.re;
+    const r=mine.length&&await FLIP.ai({who:[n],text:mine.slice(-4).map(x=>x.t).join(' / '),re:re&&{n:re.n,t:re.t},log:l.slice(-12).map(x=>({n:x.me?'You':n,t:x.t})),facts:facts(n),time:when0()});
+    if(TQ[n]!==id||!DM(n))return up(-1);if(!r){up(-1);return fb()}
+    const go=i=>{T[n]--;say(n,r[i].t);if(r[i+1]){up(1);setTimeout(()=>go(i+1),600+r[i+1].t.length*32)}else if(cur===n&&vis('chat')){dock();log()}};setTimeout(()=>go(0),Math.min(1800,250+r[0].t.length*14))},850)}
+function thinkRoom(k,t,q,z,fb){if(!brainy())return fb();const id=TQ['#'+k]=(TQ['#'+k]||0)+1,src=(k==='general'?S.gen:(CHS[k]||[]).slice(-4).concat(S.cl[k]||[])).slice(-14),l=src.map(g=>({n:g[0],t:g[1]}));l.pop();
+  const names=q&&ZOO[q.n]?[q.n]:[...new Set(src.slice(-7).reverse().map(g=>g[0]).filter(n=>ZOO[n]).concat(Object.keys(ZOO).sort(()=>Math.random()-.5)))].slice(0,4);
+  FLIP.ai({who:names,room:chn(k).replace('#',''),text:t,re:q&&{n:q.n,t:q.t},log:l,time:when0()}).then(r=>{if(!r)return fb();if(TQ['#'+k]!==id&&!q)return;let w=R(700,1500);r.forEach((m,i)=>{w+=400+m.t.length*28;setTimeout(()=>drop(k,m.n,m.t,i===0&&(q||Math.random()<.5)?{n:'You',t:t.slice(0,90)}:undefined),w)})})}
+/* a song or era name in ordinary conversation isn't an order */
+const shopping=(l,r)=>!brainy()||/\b(got|have|has|need|want|wanna|looking|buy|buying|sell|selling|send|find|get|any|anything|anyone|price|how much|cost|for sale|cop|trade)\b|\$/.test(l)||!!r?.hit&&bare(l).split(' ').length<=r.hit.split(' ').length+2;
 /* typing in chat */
 function typed(n,t,about){const p=DM(n),q=Q[n],l=t.toLowerCase(),r=wants(t),amt=said(t,r?.hit),pool=q.buy?sellable(n):(S.stock[n]||[]).map(x=>x.id),hit=r?.ids?.filter(i=>pool.includes(i))[0],yes=/\b(deal|ok|okay|yes|yeah|yep|bet|sure|fine|sold|take it|ill take|i'll take|send it|buy)\b/.test(l);
   /* replying to a message with a file in it means that file */
@@ -155,18 +170,19 @@ function typed(n,t,about){const p=DM(n),q=Q[n],l=t.toLowerCase(),r=wants(t),amt=
   if(hit&&amt&&!r.lim&&q.buy)return offer(n,hit,amt);say(n,t,{me:1});if(TALK[0][0].test(l))return reply(n,()=>talk(n,'care'));
   if(q.buy){if(p.deal){if(yes&&!amt){const d=p.deal;return reply(n,()=>done(n,d.id,d.c))}if(amt){const d=p.deal;return offerQuiet(n,d.id,amt)}}}
   else{const id=hit||(!r?.ids&&pool.includes(p.last)?p.last:null),x=id&&S.stock[n].find(s=>s.id===id);if(x&&!r?.lim&&!(r&&!r.ids)){if(amt)return bid(n,id,amt,1);if(yes&&!/\?|\b(have|got)\b/.test(l))return bid(n,id,x.ask,1);if(/how much|price|cost|still (got|have)|available/.test(l))return reply(n,()=>talk(n,'have',{c:usd(x.ask)},{f:x.id,p:x.ask}));if(/can'?t|lower|cheaper|less|discount|too much/.test(l)){return reply(n,()=>talk(n,'offer',{c:usd(x.ask)}))}}}
-  const op=/\b(think (of|about)|thoughts on|overrated|underrated|do you like|you like)\b/.test(l)&&!r?.ids&&ERAS.find(x=>(' '+bare(t)+' ').includes(' '+x[0]+' '));if(op)return reply(n,()=>talk(n,'opinionera',{t:op[1]}));
-  if(r?.ids?.length&&/\b(think (of|about)|thoughts on|rate|do you like|you like|favorite|overrated|underrated)\b/.test(l))return reply(n,()=>talk(n,'opinion',{t:noV(F[r.ids[0]].t)}));
-  if(r&&!(q.buy&&hit)&&!(q.buy&&!r.ids&&/you (want|like|need|looking)|what/.test(l)))return ask(n,r);
+  const op=/\b(think (of|about)|thoughts on|overrated|underrated|do you like|you like)\b/.test(l)&&!r?.ids&&ERAS.find(x=>(' '+bare(t)+' ').includes(' '+x[0]+' '));if(op&&!brainy())return reply(n,()=>talk(n,'opinionera',{t:op[1]}));
+  const talky=/\b(think (of|about)|thoughts on|rate|do you like|you like|favorite|overrated|underrated)\b/.test(l);if(!brainy()&&r?.ids?.length&&/\b(think (of|about)|thoughts on|rate|do you like|you like|favorite|overrated|underrated)\b/.test(l))return reply(n,()=>talk(n,'opinion',{t:noV(F[r.ids[0]].t)}));
+  if(r&&!(q.buy&&hit)&&!(q.buy&&!r.ids&&/you (want|like|need|looking)|what/.test(l))&&!(brainy()&&talky)&&shopping(l,r))return ask(n,r);
   /* nothing to trade, so just talk */
   const E=q.likes?rnd(q.likes):rnd(['SWISH','Yandhi','So Help Me God','Graduation','DONDA 2','KIDS SEE GHOSTS','BULLY']),kd=q.buy?'':q.zoo?'z':'s',v={e:E,c:usd(nice(p.budget||0))},has=k=>LINES[k+kd]||LINES[k+kd+':'+n]?k+kd:k,m=TALK.find(x=>x[0].test(l));
-  reply(n,()=>{if(hit)return talk(n,'howmuch');
+  const fb=()=>{if(hit)return talk(n,'howmuch');
     if(m?.[1]==='eta'){const x=S.xf.find(x=>x.n===n);return x?talk(n,'etago',{p:Math.floor(xp(x)*100)}):talk(n,'etanone')}
     if(q.buy&&m?.[1]!=='fav'&&/\b(want|looking|need|like|era|into|buying)\b/.test(l))return talk(n,'likes',{...v,e:q.likes.slice(0,3).join(', ')});
     if(!q.buy&&/\b(got|have|stock|sell|selling|files?)\b/.test(l))return pool.length?say(n,'here\'s what i have: '+S.stock[n].map(x=>`${F[x.id].t} (${usd(x.ask)})`).join(', ')):talk(n,q.zoo?'stockzoo':'stockempty');
     if(m)return talk(n,m[1]==='legit'&&q.buy?'legitb':has(m[1]),v);
     if(/\?/.test(t)&&/\b(got|have|song|file|heard)\b/.test(l))return talk(n,'never');
-    talk(n,has('misc'),v)},R(1000,2600))}
+    talk(n,has('misc'),v)};
+  if(hit&&!talky&&shopping(l,r)||m?.[1]==='eta'||!q.buy&&!talky&&/\b(what.{0,12}(got|have|selling)|for sale|your (files|stock))\b/.test(l))return reply(n,fb,R(1000,2600));think(n,fb)}
 function offerQuiet(n,id,amt){const p=DM(n),d=p.deal;reply(n,()=>{if(amt<=d.c*1.06){done(n,id,Math.min(amt,p.budget))}else{talk(n,'take',{c:usd(d.c)})}})}
 /* ---- YZYCORD channels ---- */
 /* the imgur.gg address is invented from the file's id. It only opens inside the game's own browser. */
@@ -190,7 +206,8 @@ function post(k,t,q){drop(k,'You',t,q&&{n:q.n,t:q.t});const to=q&&ZOO[q.n],z=to?
   if(k==='bots'){let a='I know !price, !balance, !rank, !hot and !who.';if(/^!price/.test(l)){const i=r?.ids?.slice().sort((x,y)=>mkt(y)-mkt(x)).slice(0,3)||[];a=i.length?i.map(x=>`${F[x].t}: about ${usd(nice(mkt(x)))}`).join(', '):'I can\'t find that song.'}else if(/^!bal/.test(l))a=`You have ${usd(S.cash)}.`;else if(/^!rank/.test(l))a=`Your rank is ${RANK()}. ${GOAL()}`;else if(/^!hot/.test(l))a=S.hype?`${S.hype.e} is hot right now.`:'Nothing is hot right now.';else if(/^!who/.test(l))a=`You know ${Object.keys(S.ppl).filter(n=>Q[n].sell).join(', ')||'no sellers yet'}.`;return setTimeout(()=>drop(k,'zoobot',a,me),700)}
   /* asking the room for a file: somebody may DM you about it */
   if(r&&(r.ids?.length||r.e||r.k)&&/\b(got|have|has|need|want|looking|buy|anyone|sell|where)\b/.test(l)){setTimeout(()=>{if(Math.random()<.6){drop(k,z,'dm me',me);know(z);const id=(r.ids||IDS.filter(i=>(!r.e||F[i].e===r.e)&&(!r.k||F[i].k===r.k))).filter(i=>!own(i)&&!shut(i)&&!S.leaked.includes(i)&&F[i].p<=1500);if(id.length)setTimeout(()=>{if(!own(id[0]))put(z,rnd(id),1.05)},R(2500,6000));else setTimeout(()=>talk(z,'nvm'),R(2500,5000))}else drop(k,z,line(z,'roomgot').split('|')[0],me)},R(2500,6000));return}
-  setTimeout(()=>drop(k,z,line(z,/\b(hi|hey|hello|yo|gm)\b/.test(l)?'roomhi':/\?/.test(t)?'roomq':to?(TALK.find(x=>x[0].test(l)&&['laugh','nice','rude','thanks','sorry','why','no','yes'].includes(x[1]))?.[1]||(Math.random()<.5?'miscz':'room')):'room').split('|')[0],to||Math.random()<.5?me:undefined),R(2200,6000))}
+  const m=TALK.find(x=>x[0].test(l)&&!['care','eta','legit','pricey','source'].includes(x[1]))?.[1],has=m&&(LINES[m+'z']||LINES[m+'z:'+z]?m+'z':m),lk=m==='hi'?'roomhi':has?has:/\?/.test(t)?'roomq':'room';
+  thinkRoom(k,t,q,z,()=>{const E=rnd(['SWISH','Yandhi','So Help Me God','Graduation','DONDA 2','BULLY']);setTimeout(()=>drop(k,z,line(z,lk,{e:E}).split('|')[0],to||Math.random()<.5?me:undefined),R(1500,4000))})}
 /* ---- the vault ----
    A vaulted file can't be played, sold or leaked by you, and you can't take it out. The only way back is paying far too much. */
 const vcost=id=>nice(F[id].p*(F[id].k==='Grail'?9:F[id].k==='Wanted'?10:12)*Math.max(1,mkt(id)/F[id].p||1));
@@ -304,7 +321,7 @@ GOOD TO KNOW
 - Vault a file to lock it away. It can't leak from you, but you can't use it either. Buying it back costs way too much.
 - Host a groupbuy in #ye-groupbuys to sell to the whole server at once. If it's funded, the file leaks.
 - Leaking your own file makes that era hot for a while.
-- Now and then a buyer or seller is a fake account using somebody's name. Fewer fakes come from people you deal with a lot.
+${brainy()?'- Say anything you want in Dizcord. People read it and answer you.\n':window.FLIP?'- Sign in on YE Streams and the people in Dizcord will really read what you say and answer it.\n':''}- Now and then a buyer or seller is a fake account using somebody's name. Fewer fakes come from people you deal with a lot.
 - You can get hacked. Your files get leaked or vaulted, but your cash and your own vault are safe.
 
 GOAL: own 5 grails that haven't leaked.</div>`},

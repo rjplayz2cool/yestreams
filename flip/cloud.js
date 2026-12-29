@@ -46,7 +46,12 @@ async function flush(){
 }
 F.push=f=>{state=f;if(F.stop)return;if(!get(M)?.dirty)put(M,{rev,dirty:1});if(busy)again=true;else if(!timer)timer=setTimeout(flush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)flush()});addEventListener('pagehide',()=>{if(timer)flush()});addEventListener('online',()=>{if(state)flush()});
-F.data=F.data||get(K);if(F.data?.ppl&&get(M)?.dirty){state=()=>F.data;timer=setTimeout(flush,1000)}
+/* opening the game claims the save, so the device you just opened wins over one you left running */
+F.data=F.data||get(K);if(F.data?.ppl){state=()=>F.data;timer=setTimeout(flush,300)}
+/* what the characters say back. Null means the game uses its own lines instead. */
+let quiet=0;F.ai=async b=>{if(!sb||Date.now()<quiet)return null;try{const t=(await sb.auth.getSession()).data.session?.access_token;if(!t)return null;
+  const r=await slow(fetch(CFG.url+'/functions/v1/flip-chat',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.anonKey,Authorization:'Bearer '+t},body:JSON.stringify(b)}),12500);
+  if(r.status===429)quiet=Date.now()+20000;if(!r.ok)return null;const l=(await r.json()).reply;return Array.isArray(l)&&l.length?l:null}catch{return null}};
 start();watch();
 /* signing in or out in another tab switches to that account's save */
 function watch(){if(sb)sb.auth.onAuthStateChange((ev,s)=>{const n=s?.user?.id||null;if(ev!=='INITIAL_SESSION'&&ev!=='TOKEN_REFRESHED'&&n!==uid){F.stop=true;setTimeout(()=>location.reload(),50)}})}
