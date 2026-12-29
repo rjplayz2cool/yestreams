@@ -2989,6 +2989,13 @@ function paintProfile(){
   <section class="pfPane" data-pfpane="account" hidden><div class="pfBlock"><h3>Username</h3>
     <div class="pfRow"><input id="pfU" value="${esc(me.username)}" maxlength="20" aria-label="New username"><button class="acctGo" id="pfUBtn" type="button" ${locked?'disabled':''}>Change username</button></div>
     <p class="pfHint">${locked?`You changed your username recently. You can change it again on <b>${when(nc)}</b>.`:'You can change your username once every 14 days.'}</p><div id="pfUM" class="acctMsg" aria-live="polite"></div></div>
+    <div class="pfBlock"><h3>Password</h3><form id="pwF">
+      <input type="email" value="${esc(me.email||'')}" autocomplete="username" style="display:none" tabindex="-1" aria-hidden="true">
+      <label class="pfLbl">Current password<input id="pwC" type="password" autocomplete="current-password" required></label>
+      <label class="pfLbl">New password<input id="pwN" type="password" autocomplete="new-password" minlength="6" maxlength="72" placeholder="6+ characters" required></label>
+      <label class="pfLbl">New password again<input id="pwA" type="password" autocomplete="new-password" minlength="6" maxlength="72" required></label>
+      <button class="acctGo" id="pwBtn" type="submit">Change password</button>
+      <p class="pfHint">You stay logged in here and get logged out everywhere else.</p><div id="pwM" class="acctMsg" aria-live="polite"></div></form></div>
     <div class="pfBlock"><h3>Session</h3><button class="acctGo ghost" id="pfOut2" type="button">Sign out</button></div></section>`;
   bdLoad(null,true);
   const out=async()=>{if(LIVE)await sb.auth.signOut();setMe(null);go('streams')};
@@ -3004,7 +3011,7 @@ function paintProfile(){
   $('cuSave').onclick=async()=>{const m=$('cuM'),d=draft();if(d.link&&!/^https?:\/\//i.test(d.link))return say(m,'The link must start with http:// or https://');say(m,'Saving…',true);
     try{await saveCustom({bio:d.bio,status:d.status,link:d.link,favEra:d.favEra,favAlbum:d.favAlbum,favSong:d.favSong,accent:d.accent,shape:d.shape,theme:d.theme,showBadges:d.showBadges,showLastfm:d.showLastfm,showScores:d.showScores,showFriends:d.showFriends,showMarks:d.showMarks});paintProfile();pfTab('customize');say($('cuM'),'Saved.',true)}catch(x){say(m,x.message||'Could not save your changes.')}};
   $('cuReset').onclick=async()=>{const m=$('cuM');say(m,'Resetting…',true);try{me.custom={};await saveCustom({});paintProfile();pfTab('customize')}catch(x){say(m,x.message||'Could not reset.')}};
-  $('pfUBtn').onclick=changeName;
+  $('pfUBtn').onclick=changeName;$('pwF').onsubmit=changePw;
   $('pfAvIn').onchange=async e=>{const f=e.target.files[0],m=$('pfAvM');if(!f)return;say(m,'Uploading…',true);try{const d=await toData(f,256,256);me.avatar=await saveMedia('avatar',d);if(!LIVE){const r=demoUsers.get(me.email.toLowerCase());if(r)r.avatar=me.avatar}paintBtn();paintProfile();pfTab('customize')}catch(x){say(m,x.message||'Could not upload that picture.')}};
   const applyBanner=async d=>{const m=$('pfBnM');say(m,'Saving…',true);try{const url=await saveMedia('banner',d);me.banner=url;if(!LIVE){const r=demoUsers.get(me.email.toLowerCase());if(r)r.banner=url}paintProfile();pfTab('customize')}catch(x){say(m,x.message||'Could not save that banner.')}};
   const openCrop=src=>{const bn=$('pfBanner'),asp=Math.max(2,Math.min(6,(bn?bn.clientWidth/bn.clientHeight:3.5))),OW=1400,OH=Math.round(OW/asp);
@@ -3028,6 +3035,21 @@ function paintProfile(){
   pfTab(pfTabNow);
   FR.list().then(l=>{frData=l;frBadge()}).catch(()=>{});
 }
+async function changePw(e){
+  e.preventDefault();const m=$('pwM'),b=$('pwBtn'),cur=$('pwC').value,nw=$('pwN').value;
+  if(nw.length<6)return say(m,'Password must be at least 6 characters.');
+  if(nw!==$('pwA').value)return say(m,"The new passwords don't match.");
+  if(nw===cur)return say(m,'Pick a password that is different from your current one.');
+  say(m,'Saving…',true);b.disabled=true;
+  try{
+    if(LIVE){
+      const a=await sb.auth.signInWithPassword({email:me.email,password:cur});
+      if(a.error)return say(m,/invalid/i.test(a.error.message)?'Your current password is wrong.':a.error.message);
+      const u=await sb.auth.updateUser({password:nw,current_password:cur});if(u.error)return say(m,u.error.message);
+      try{await sb.auth.signOut({scope:'others'})}catch(x){}
+    }else{const r=demoUsers.get(me.email.toLowerCase());if(!r||r.pw!==cur)return say(m,'Your current password is wrong.');r.pw=nw}
+    $('pwF').reset();say(m,'Password changed. Use the new one next time you log in.',true)
+  }catch(x){say(m,x.message||'Something went wrong.')}finally{b.disabled=false}}
 async function changeName(){
   const m=$('pfUM'),u=$('pfU').value.trim();if(u===me.username)return say(m,'That is already your username.');
   if(!validName(u))return say(m,'Usernames are 3-20 letters, numbers or underscores.');
