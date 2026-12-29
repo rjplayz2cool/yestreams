@@ -57,8 +57,8 @@ const FILES=[
 const ERA={'¥$':'#3b3b44','DONDA 2':'#22314f','Graduation':'#7b3fa6','BULLY':'#8f8a80','IN A PERFECT WORLD':'#3f7d86','YEBU':'#5c6b3a','Before The College Dropout':'#8a5a2b','JESUS IS KING':'#2746c7','Donda':'#26262b','SWISH':'#c77b4a','Yandhi':'#5a3fb0','KIDS SEE GHOSTS':'#c2477f','808s & Heartbreak':'#6f8fae','MBDTF':'#b3202c','LOVE EVERYONE':'#3f7d57','VULTURES 2':'#4a4a4f','Yeezus':'#b9322d','Cruel Winter':'#4f6f94','So Help Me God':'#8c7440','The Life Of Pablo':'#e08a4f','Watch The Throne':'#b08d2f','Good Ass Job':'#9c4a34'};
 /* people. Buyers: budget and favorite eras. Sellers: price range they carry. When = what it takes to meet them. */
 const PEOPLE={
-sam:{pic:1,buy:1,c:'#5865a8',budget:700,likes:['DONDA 2','Graduation','BULLY','¥$'],sales:0,hi:"yo, heard you got files. i'm not picky, send me what you have"},
-fish:{pic:1,buy:1,c:'#2f8f9d',budget:950,likes:['Yandhi','YEBU','JESUS IS KING','Graduation'],sales:0,hi:'hey. looking for stuff that never leaked. what do you got?'},
+sam:{pic:1,buy:1,c:'#5865a8',budget:700,likes:['CUCK','IN A PERFECT WORLD','DONDA 2'],sales:0,hi:"yo, heard you got files. i'm not picky, send me what you have"},
+fish:{pic:1,buy:1,c:'#2f8f9d',budget:950,likes:['BULLY','YEBU','DONDA 2','IN A PERFECT WORLD'],sales:0,hi:'hey. looking for stuff that never leaked. what do you got?'},
 spider:{pic:1,buy:1,c:'#a33b3b',budget:1900,likes:['Yeezus','SWISH','Donda','So Help Me God'],sales:2,hi:'sam said you\'re legit. i pay more for yeezus and swish era'},
 kan:{pic:1,buy:1,c:'#7a55c7',budget:5200,likes:['LOVE EVERYONE','Watch The Throne','MBDTF','Good Ass Job','The Life Of Pablo'],earn:2500,hi:'I only want the big ones. Show me something worth my time.'},
 'el gusto':{sell:[80,750],c:'#c08a2d',sales:1,hi:'saw you made a sale in the server. i sell too, take a look'},
