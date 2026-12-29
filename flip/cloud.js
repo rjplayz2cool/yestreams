@@ -52,6 +52,8 @@ F.data=F.data||get(K);if(F.data?.ppl){state=()=>F.data;timer=setTimeout(flush,30
 let quiet=0;F.ai=async b=>{if(!sb||Date.now()<quiet)return null;try{const t=(await sb.auth.getSession()).data.session?.access_token;if(!t)return null;
   const r=await slow(fetch(CFG.url+'/functions/v1/flip-chat',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.anonKey,Authorization:'Bearer '+t},body:JSON.stringify(b)}),12500);
   if(r.status===429)quiet=Date.now()+20000;if(!r.ok)return null;const l=(await r.json()).reply;return Array.isArray(l)&&l.length?l:null}catch{return null}};
+/* for ScamHub: a direct line to the database, and "make sure my save is up there before we trade" */
+F.rpc=(f,a)=>slow(sb.rpc(f,a),12000);F.sync=async()=>{for(let i=0;i<40;i++){if(F.stop)return false;if(!busy){await flush();if(!busy&&!timer&&F.state==='saved')return true}await new Promise(r=>setTimeout(r,200))}return F.state==='saved'};
 start();watch();
 /* signing in or out in another tab switches to that account's save */
 function watch(){if(sb)sb.auth.onAuthStateChange((ev,s)=>{const n=s?.user?.id||null;if(ev!=='INITIAL_SESSION'&&ev!=='TOKEN_REFRESHED'&&n!==uid){F.stop=true;setTimeout(()=>location.reload(),50)}})}
