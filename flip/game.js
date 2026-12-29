@@ -4,7 +4,7 @@ const F=Object.fromEntries(FILES.map(f=>[f[0],{id:f[0],t:f[1],w:f[2],e:f[3],k:f[
 const KEY='grailflip1';let S;
 /* everyone starts with three different files: one sam likes, one fish likes and a surprise. Worth about $500 together. */
 const starter=()=>{const ok=IDS.filter(i=>{const f=F[i];return f.p>=95&&f.p<=290&&AUD[i]&&!/\?\?\?|\[(Film|Album)/.test(f.t)});for(let k=0;k<200;k++){const s=rnd(ok.filter(i=>PEOPLE.sam.likes.includes(F[i].e))),f=rnd(ok.filter(i=>PEOPLE.fish.likes.includes(F[i].e))),x=rnd(ok),l=[s,f,x],sum=l.reduce((a,i)=>a+F[i].p,0);if(new Set(l.map(i=>F[i].e)).size===3&&sum>=430&&sum<=570)return l}return['witl','again','atl']};
-const fresh=()=>({cash:1000,files:starter(),sold:{},leaked:[],ppl:{},stock:{},sales:0,earn:0,spent:0,hype:null,gen:CHAT.slice(0,4),gi:4,news:[],wall:0,vol:.5,won:0,t:0,xf:[],cl:{},lt:{},pg:0,ps:0,vault:[],nv:[],vo:null,gb:null,gh:[],lb:{}});
+const fresh=()=>({cash:1000,files:starter(),sold:{},leaked:[],ppl:{},stock:{},sales:0,earn:0,spent:0,hype:null,gen:CHAT.slice(0,4),gi:4,news:[],wall:0,vol:.5,won:0,t:0,xf:[],cl:{},lt:{},pg:0,ps:0,vault:[],nv:[],vo:null,gb:null,gh:[],lb:{},sc:[],ls:0,dl:0,hk:null,hl:0,lost:0});
 try{S=JSON.parse(localStorage.getItem(KEY))}catch{}if(!S||!S.ppl)S=fresh();
 if(!S.sales&&!S.spent&&S.files.join()==='witl,gskit,again')S.files=starter();
 S.xf=S.xf||[];S.cl=S.cl||{};S.lt=S.lt||{};S.pg=S.pg||0;S.ps=S.ps||0;S.vault=S.vault||[];S.nv=S.nv||[];S.gh=S.gh||[];S.lb=S.lb||{};S.vo=S.vo||null;S.gb=S.gb||null;S.sc=S.sc||[];S.ls=S.ls||0;S.hk=S.hk||null;S.hl=S.hl||0;
@@ -93,7 +93,7 @@ function bid(n,id,amt,quiet){const x=(S.stock[n]||[]).find(s=>s.id===id),f=F[id]
 /* a file takes a while to arrive: they find it first, then it uploads. Bigger files take longer. Runs on real time, so it survives a reload. */
 function send(n,id,z){const k=F[id].k,s=k==='Grail'?R(38,60):k==='Wanted'?R(22,36):R(9,20),x={k:Date.now().toString(36)+(Math.random()*999|0),n,id,s:Date.now()+R(3,Q[n].zoo?14:9)*1e3,d:s*1e3};if(z)x.z=z;S.xf.push(x);
   talk(n,k==='Grail'?'sendbig':'send',{},{x:x.k,xi:id});save();ui()}
-const xp=x=>Math.max(0,Math.min(1,(Date.now()-x.s)/x.d)),xt=x=>{const now=Date.now();return now<x.s?'Finding the file':`${Math.floor(xp(x)*100)}%, ${Math.max(1,Math.ceil((x.s+x.d-now)/1e3))}s left`},xb=x=>`<span class="xb" data-xf="${x.k}"><u><i style="width:${xp(x)*100}%"></i></u><small>${xt(x)}</small></span>`;
+const xp=x=>Math.max(0,Math.min(1,(Date.now()-x.s)/x.d)),xt=x=>{const now=Date.now();return now<x.s?'Finding the file':now>=x.s+x.d?'Saving':`${Math.floor(xp(x)*100)}%, ${Math.max(1,Math.ceil((x.s+x.d-now)/1e3))}s left`},xb=x=>`<span class="xb" data-xf="${x.k}"><u><i style="width:${xp(x)*100}%"></i></u><small>${xt(x)}</small></span>`;
 /* ---- scams ----
    Somebody copies a friend's name and picture, so it's never really them. About 1 deal in 22, less with people you've dealt with a lot,
    never in the first few deals and never twice in a row. */
@@ -112,10 +112,10 @@ function hack(){if(S.hk||S.gb||S.files.filter(i=>!S.leaked.includes(i)).length<4
 function hacked(){const r=S.hk;if(!r)return;let d=$('.hk',scr);if(!d){d=document.createElement('div');d.className='hk';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','You got hacked');scr.append(d)}const row=(id,w)=>`<li>${esc(F[id].t)}<em>${w}</em></li>`;
   d.innerHTML=`<div class="hb"><h2>You got hacked.</h2><p>Somebody got into your files. Your ${usd(S.cash)} is safe${S.vault.length?', and so is everything in your vault':''}.</p><div class="hs"><b>${r.l.length} leaked</b><b>${r.v.length} vaulted by them</b></div><ul>${r.v.map(i=>row(i,'Vaulted')).join('')}${r.l.map(i=>row(i,'Leaked')).join('')}</ul><div class="hx"><button data-hk="ok">Start rebuilding</button><button data-hk="v">See their vault</button></div></div>`;
   d.onclick=e=>{const b=e.target.closest('[data-hk]');if(!b)return;S.hk=null;save();d.remove();if(b.dataset.hk==='v'){app('vault');W.vault.tab='them';draw.vault()}};$('[data-hk]',d).focus({preventScroll:true})}
-function transfers(){if(S.sc.length)bounce();for(const x of S.xf.slice()){const now=Date.now();if(!x.j&&x.d>2e4&&now>x.s+x.d*.55&&now<x.s+x.d*.8){x.j=1;if(Math.random()<.3){x.d+=R(6,12)*1e3;talk(x.n,'stall')}}
+function transfers(){if(S.sc?.length)try{bounce()}catch(e){console.error(e)}for(const x of S.xf.slice()){const now=Date.now();if(!x.j&&x.d>2e4&&now>x.s+x.d*.55&&now<x.s+x.d*.8){x.j=1;if(Math.random()<.3){x.d+=R(6,12)*1e3;talk(x.n,'stall')}}
     if(now>=x.s+x.d){S.xf.splice(S.xf.indexOf(x),1);if(x.z){junk(x);continue}if(!S.files.includes(x.id))S.files.unshift(x.id);talk(x.n,'arrived',{},{f:x.id});DM(x.n).log.push({sys:'Saved to File Explorer.'});blip(0);save();ui();win_()}}
   for(const e of $$('[data-xf]',scr)){const x=S.xf.find(y=>y.k===e.dataset.xf);if(x){$('u i',e).style.width=xp(x)*100+'%';$('small',e).textContent=xt(x)}}}
-setInterval(transfers,500);
+setInterval(()=>{try{transfers()}catch(e){console.error(e)}},500);
 function win_(){if(!S.won&&S.earn>=70000&&grails()>=5){S.won=1;save();win('end','You did it',I.files,420,300,1).bd.innerHTML=`<div class="st"><h2 style="margin:0">Five grails, none leaked.</h2><p style="margin:0">You turned $1,000 into ${usd(S.cash)} and a vault people argue about. Keep trading, or start over in Settings.</p></div>`}}
 const bare=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\$/g,'s').replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim(),noV=s=>s.replace(/\s*\[(V[^\]]*)\]/g,''),name1=s=>bare(noV(s).replace(/^.+? - /,'').replace(/\((?!Remix|Skit).*?\)/g,''));
 let IX;const index=()=>{if(IX)return IX;IX=new Map;const add=(k,i)=>{if(k.length<2)return;(IX.get(k)||IX.set(k,[]).get(k)).push(i)};for(const i of IDS){const f=F[i],ks=new Set([name1(f.t)]);const a=/Also called (.+?)\.(?: |$)/.exec(f.n);if(a)ks.add(name1(a[1]));ks.forEach(k=>add(k,i))}return IX};
