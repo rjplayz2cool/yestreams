@@ -1,0 +1,53 @@
+/* Grail Flip saves. Signed in: the save belongs to the YE Streams account and follows it to any device. Signed out: it stays in this browser.
+   Runs before game.js, picks the right save, then starts the game. */
+(async()=>{
+const me=document.currentScript,GUEST='grailflip1',CFG=window.YE_SUPABASE||{};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch{}},del=k=>{try{localStorage.removeItem(k)}catch{}};
+const box=document.createElement('div');box.className='gfc';box.setAttribute('role','status');box.innerHTML='<div><p>Loading your save</p></div>';
+const show=(h,p,btns)=>new Promise(r=>{box.innerHTML=`<div role="alertdialog" aria-label="${h}"><h2>${h}</h2><p>${p}</p><span>${btns.map((b,i)=>`<button data-i="${i}">${b}</button>`).join('')}</span></div>`;document.body.append(box);box.querySelector('button')?.focus();box.onclick=e=>{const b=e.target.closest('[data-i]');if(b)r(+b.dataset.i)}});
+const start=()=>{box.remove();const s=document.createElement('script');s.src=me.dataset.game;document.body.append(s)};
+const played=s=>s&&s.ppl&&(s.sales||s.spent),sum=s=>`${(s.sales||0).toLocaleString('en-US')} ${s.sales===1?'sale':'sales'}, $${Math.round(s.cash||0).toLocaleString('en-US')} in cash, ${(s.files||[]).length} files`;
+const F=window.FLIP={key:GUEST,user:null,state:'guest',push(){},stop:false};
+const slow=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('timeout')),ms))]);
+const sb=window.supabase&&CFG.url?window.supabase.createClient(CFG.url,CFG.anonKey):null;
+let uid=null;const tm=setTimeout(()=>document.body.append(box),350);
+try{if(sb)uid=(await slow(sb.auth.getSession(),8000)).data.session?.user?.id||null;else throw 0}
+catch{try{uid=get(`sb-${new URL(CFG.url).hostname.split('.')[0]}-auth-token`)?.user?.id||null}catch{}}
+clearTimeout(tm);
+if(!uid){start();watch();return}
+const K=F.key=GUEST+':'+uid,M=K+':m';F.user=uid;F.state='saved';
+let row,ok=false;
+while(!ok){
+  try{const r=await slow(sb.from('flip_saves').select('data,rev').eq('user_id',uid).maybeSingle(),12000);if(r.error)throw r.error;row=r.data;ok=true}
+  catch{if(get(K)?.ppl){const m=get(M)||{rev:0};put(M,{rev:m.rev,dirty:1});F.state='offline';break}
+    await show('Your save didn\'t load','Check your connection and try again. Nothing has been lost.',['Try again']);box.innerHTML='<div><p>Loading your save</p></div>'}
+}
+const G=get(GUEST);
+if(ok){
+  const L=get(K),m=get(M);
+  if(row){
+    let use=L;if(!(L?.ppl&&m?.dirty&&m.rev===row.rev)){use=row.data;put(K,row.data);put(M,{rev:row.rev,dirty:0})}F.data=use;
+    if(played(G)){const c=await show('You have two saves',`Your account has ${sum(use)}. This device has ${sum(G)}. Which one do you want to keep playing?`,['Use my account\'s save','Use this device\'s save']);
+      if(c===1){put(GUEST+':old',use);put(K,G);F.data=G;put(M,{rev:row.rev,dirty:1})}else put(GUEST+':old',G);del(GUEST)}
+  }else{if(!L?.ppl){if(played(G)){put(K,G);F.data=G;del(GUEST)}else del(K)}put(M,{rev:0,dirty:1})}
+}
+const ID=Math.random().toString(36).slice(2);let state=null,rev=(get(M)||{rev:0}).rev,busy=false,again=false,timer=0;
+async function flush(){
+  clearTimeout(timer);timer=0;if(!state||F.stop||!sb)return;if(busy){again=true;return}busy=true;const sent={...state(),_d:ID};let bad=false;
+  try{const r=await slow(sb.rpc('flip_save',{p_data:sent,p_rev:rev}),15000);if(r.error)throw r.error;
+    if(r.data.ok){rev=r.data.rev;put(M,{rev,dirty:again||timer?1:0});F.state='saved'}
+    else{
+      /* our own last save can land without us hearing back; that isn't another device */
+      const n=(await slow(sb.from('flip_saves').select('rev,d:data->>_d').eq('user_id',uid).maybeSingle(),12000)).data;
+      if(!n||n.d===ID){rev=n?n.rev:0;busy=false;again=false;return flush()}
+      F.stop=true;await show('This game is open somewhere else','Your newest save was made in another tab or on another device. Continue here to pick it up from there.',['Play here']);put(M,{rev:0,dirty:0});location.reload();return}}
+  catch{F.state='offline';bad=true}
+  busy=false;if(again||bad){again=false;timer=setTimeout(flush,bad?15000:4000)}
+}
+F.push=f=>{state=f;if(F.stop)return;if(!get(M)?.dirty)put(M,{rev,dirty:1});if(busy)again=true;else if(!timer)timer=setTimeout(flush,4000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)flush()});addEventListener('pagehide',()=>{if(timer)flush()});addEventListener('online',()=>{if(state)flush()});
+F.data=F.data||get(K);if(F.data?.ppl&&get(M)?.dirty){state=()=>F.data;timer=setTimeout(flush,1000)}
+start();watch();
+/* signing in or out in another tab switches to that account's save */
+function watch(){if(sb)sb.auth.onAuthStateChange((ev,s)=>{const n=s?.user?.id||null;if(ev!=='INITIAL_SESSION'&&ev!=='TOKEN_REFRESHED'&&n!==uid){F.stop=true;setTimeout(()=>location.reload(),50)}})}
+})();
