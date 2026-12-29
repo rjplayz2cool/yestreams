@@ -191,6 +191,9 @@ function fallback(q,why){
   const body=hits.length?`<p>${esc(why)} Here's what the tracker has on that:</p><ul>${hits.map(d=>`<li><b>${esc(d.name)}</b> <span class="aiDim">${esc(d.cat+(d.era?' · '+d.era:''))}</span>${d.notes?'<br>'+esc(d.notes.slice(0,160)):''}</li>`).join('')}</ul>`:`<p>${esc(why)} I couldn't find matching entries in the tracker either. Try a song or era name.</p>`;
   return {role:'assistant',content:why,html:body};
 }
+/* fixed answers about YZYCORD members */
+const MEMBERS=[{re:/\bfish\b/i,not:/fish ?sticks?|gay fish|south park|\b(songs?|track|lyrics?|snippets?|albums?|demo|sample[sd]?|beat|tweet(ed|s)?|eat|eats|food|fishing)\b/i,a:"He's the one who promotes Groupbuys with sam. #OPENTOWORK"}];
+function canned(q){const about=/\b(who|whos|who's|about|know|member|yzycord|discord|server|sam|group ?buys?|guy|person|user|describe|explain|opinion|think|thoughts|what'?s? (is|does|do|up with))\b/i,m=MEMBERS.find(m=>m.re.test(q)&&!m.not.test(q)&&(about.test(q)||q.trim().split(/\s+/).length<=2));return m?m.a:''}
 async function send(text){
   text=String(text||'').trim();if(!text||sending)return;
   if(!(await authed())){gate();return}
@@ -199,6 +202,8 @@ async function send(text){
   const first=!cur.messages.length;
   cur.messages.push({role:'user',content:text});
   if(first){cur.title=text.replace(/\s+/g,' ').slice(0,48)+(text.length>48?'…':'');if(!chats.includes(cur))chats.unshift(cur)}
+  const set=canned(text);
+  if(set){cur.messages.push({role:'assistant',content:set});paintAll();await saveChat(cur);paintList();return}
   sending=true;paintAll();
   await load();
   const msgs=cur.messages;
