@@ -17,7 +17,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Stream numbers refresh on the schedule and on manual runs. A push only deploys, so site changes go live faster.
   update:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -52,6 +54,7 @@ jobs:
 
   deploy:
     needs: update
+    if: ${{ !cancelled() && (needs.update.result == 'success' || needs.update.result == 'skipped') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
