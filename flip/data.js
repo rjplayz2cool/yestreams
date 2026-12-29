@@ -62,6 +62,7 @@ fish:{pic:1,buy:1,c:'#2f8f9d',budget:950,likes:['BULLY','YEBU','DONDA 2','IN A P
 spider:{pic:1,buy:1,c:'#a33b3b',budget:1900,likes:['Yeezus','SWISH','Donda','So Help Me God'],sales:2,hi:'sam said you\'re legit. i pay more for yeezus and swish era'},
 kan:{pic:1,buy:1,c:'#7a55c7',budget:5200,likes:['LOVE EVERYONE','Watch The Throne','MBDTF','Good Ass Job','The Life Of Pablo'],earn:2500,hi:'I only want the big ones. Show me something worth my time.'},
 'el gusto':{sell:[2200,8200],c:'#c08a2d',earn:7000,hi:'been watching you move files. i only keep the good ones, so bring real money'},
+'emerald-318':{pic:1,sell:[80,1500],c:'#1f8f63',sales:2,hi:'saw you in the zoo. i got og files for cheap, all real|check the prices, nobody else is this low'},
 fart10554:{pic:1,sell:[80,1400],c:'#5f8f3a',sales:1,hi:'got a few cheap ones if you want to stock up'},
 Eddie:{pic:1,sell:[600,2800],c:'#3d6fb5',earn:2500,hi:'You move files fast. I have better stuff than what you\'re selling.'},
 yzydean:{pic:1,sell:[1000,3800],c:'#c77f8f',earn:5500,hi:'yo it\'s dean. been watching you sell, i got some you\'ll want'},
@@ -69,6 +70,26 @@ emilyineed2pee:{pic:1,sell:[1500,5400],c:'#c2558f',earn:9000,hi:'hiii people kee
 crave:{pic:1,sell:[2600,7700],c:'#6b6f86',earn:15000,hi:'heard you\'re the one buying everything. i got a few you haven\'t seen'},
 menace:{pic:1,sell:[3500,10000],c:'#444b57',earn:25000,hi:'No lowballs. These are real.'},
 Orpheus:{sell:[8500,26000],c:'#2c7a6b',earn:70000,hi:'I keep the ones nobody believes exist. Let\'s talk.'}};
+/* yedits: real fan edits found online. emerald-318 sells them as original files.
+   [id, what he calls it, era, what he says it's worth, what it really is, who made it] */
+const YED=[
+['yd_gospel','Use This Gospel [V9] (feat. Big Sean)','JESUS IS KING',850,'Use This Gospel x The One','toasty digital'],
+['yd_mercy','Mercy [V7]','Cruel Winter',900,"Mama's Boyfriend x Mercy",'toasty digital'],
+['yd_gods','City Of Gods [V6]','DONDA 2',650,'Last Call x City Of Gods','toasty digital'],
+['yd_part','FSMH [V12]','The Life Of Pablo',700,'FSMH x THat Part','toasty digital'],
+['yd_follow','Follow God [V9]','JESUS IS KING',600,'Security x Follow God','toasty digital'],
+['yd_level','God Level [V6] (feat. Pardison Fontaine)','LOVE EVERYONE',750,'God Level x Yikes','toasty digital'],
+['yd_vory','God Breathed [V8] (feat. Vory)','Donda',700,'Freestyle 4 x God Breathed','toasty digital'],
+['yd_imfa','Illest Motherfucker Alive [V4]','Watch The Throne',950,"Heard 'Em Say x Illest Motherfucker Alive",'toasty digital'],
+['yd_kid','We Did It Kid [V8] (feat. Pusha T)','DONDA 2',650,'Tell The Vision x We Did It Kid','toasty digital'],
+['yd_praise','Praise God [V13]','Donda',800,'Cudi Montage x Praise God','toasty digital'],
+['yd_hours','30 Hours [V14]','The Life Of Pablo',850,'I Wonder x 30 Hours','toasty digital'],
+['yd_preach','PREACHER MAN [V16] (feat. Skepta)','BULLY',900,'PREACHER MAN (feat. Skepta)',"toasty's burner account"],
+['yd_run','Runaway [V12] (20 minute version)','MBDTF',1400,'RUNAWAY if it was produced by God','YeReimagined'],
+['yd_love','Find Your Love [V3] (Kanye reference)','Good Ass Job',1100,'Find Your Love Remix, Cowboy Bebop','KaizerRev'],
+['yd_wire','Through The Wire [V5]','Before The College Dropout',1000,'Through The Wire edit','YeFan911'],
+['yd_ghost','Ghost Town [V15]','LOVE EVERYONE',1200,'the Ghost Town edit with millions of views',''],
+['yd_canube','CAN U BE [V24] (final mix)','VULTURES 2',1300,'CAN U BE edit','']];
 /* real groupbuys from the tracker's Groupbuys tab (goal, item, date) */
 const GB=[[25000,'2x Pressure (CAN U BE)','May 2024'],[23000,'Living So Italian','Sep 2026'],[10000,'MELROSE','Jul 2024'],[10000,'Never Let Me Go','Jun 2021'],[10000,'Welcome To My Life','Dec 2022'],[8000,'Skeletons','Jun 2022'],[8000,'Diamonds & Dollars','Jul 2025'],[7000,'God Got Me','Aug 2023'],[7000,'Karate Kid','Dec 2022'],[6000,'Bobby Digital','Nov 2025'],[5000,'Last Name','Oct 2019'],[5000,'24','Apr 2022'],[4500,'Unlock','Oct 2024'],[4500,'FML (Travis Scott)','Feb 2025']];
 /* people who talk in #the-zoo. They don't buy or sell. */
