@@ -63,6 +63,7 @@ spider:{pic:1,buy:1,c:'#a33b3b',budget:1900,likes:['Yeezus','SWISH','Donda','So 
 kan:{pic:1,buy:1,c:'#7a55c7',budget:5200,likes:['LOVE EVERYONE','Watch The Throne','MBDTF','Good Ass Job','The Life Of Pablo'],earn:2500,hi:'I only want the big ones. Show me something worth my time.'},
 'el gusto':{sell:[2200,8200],c:'#c08a2d',earn:7000,hi:'been watching you move files. i only keep the good ones, so bring real money'},
 'emerald-318':{pic:1,sell:[80,1500],c:'#1f8f63',sales:2,hi:'saw you in the zoo. i got og files for cheap, all real|check the prices, nobody else is this low'},
+stone:{pic:1,sell:[60,1500],eras:['CUCK','Yandhi','Yeezus'],c:'#5b3fc4',sales:3,hi:'saw you in the zoo. i do cuck, yandhi and yeezus, nothing else|everything i have is clean'},
 fart10554:{pic:1,sell:[80,1400],c:'#5f8f3a',sales:1,hi:'got a few cheap ones if you want to stock up'},
 Eddie:{pic:1,sell:[600,2800],c:'#3d6fb5',earn:2500,hi:'You move files fast. I have better stuff than what you\'re selling.'},
 yzydean:{pic:1,sell:[1000,3800],c:'#c77f8f',earn:5500,hi:'yo it\'s dean. been watching you sell, i got some you\'ll want'},
