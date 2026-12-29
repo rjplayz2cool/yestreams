@@ -14,7 +14,7 @@ let uid=null;const tm=setTimeout(()=>document.body.append(box),350);
 try{if(sb)uid=(await slow(sb.auth.getSession(),8000)).data.session?.user?.id||null;else throw 0}
 catch{try{uid=get(`sb-${new URL(CFG.url).hostname.split('.')[0]}-auth-token`)?.user?.id||null}catch{}}
 clearTimeout(tm);
-if(!uid){start();watch();return}
+if(!uid){start();watch();nudge();return}
 const K=F.key=GUEST+':'+uid,M=K+':m';F.user=uid;F.state='saved';
 let row,ok=false;
 while(!ok){
@@ -55,6 +55,14 @@ let quiet=0;F.ai=async b=>{if(!sb||Date.now()<quiet)return null;try{const t=(awa
 /* for ScamHub: a direct line to the database, and "make sure my save is up there before we trade" */
 F.rpc=(f,a)=>slow(sb.rpc(f,a),12000);F.sync=async()=>{for(let i=0;i<40;i++){if(F.stop)return false;if(!busy){await flush();if(!busy&&!timer&&F.state==='saved')return true}await new Promise(r=>setTimeout(r,200))}return F.state==='saved'};
 start();watch();
+/* playing without an account: once there's something to lose, say where the save lives and how to keep it. Closing it hides it for a day. */
+function nudge(){
+  if(!sb||Date.now()-(get('grailflip:nudge')||0)<864e5)return;const t0=Date.now();
+  const iv=setInterval(()=>{const s=get(GUEST);if(F.stop||!s?.ppl||!(s.sales>0||s.spent>0||Date.now()-t0>120000))return;clearInterval(iv);
+    const d=document.createElement('div');d.className='gsu';d.setAttribute('role','region');d.setAttribute('aria-label','Keep your save');
+    d.innerHTML='<p><b>Your game only saves in this browser</b>Sign up free to keep your progress on any device.</p><a href="../?signup=flipsave">Sign up</a><button type="button" aria-label="Close">×</button>';
+    const fit=()=>document.body.style.setProperty('--sg',d.offsetHeight+'px');document.body.append(d);document.body.classList.add('gs1');fit();addEventListener('resize',fit);
+    d.querySelector('button').onclick=()=>{put('grailflip:nudge',Date.now());removeEventListener('resize',fit);document.body.classList.remove('gs1');d.remove()}},3000)}
 /* signing in or out in another tab switches to that account's save */
 function watch(){if(sb)sb.auth.onAuthStateChange((ev,s)=>{const n=s?.user?.id||null;if(ev!=='INITIAL_SESSION'&&ev!=='TOKEN_REFRESHED'&&n!==uid){F.stop=true;setTimeout(()=>location.reload(),50)}})}
 })();

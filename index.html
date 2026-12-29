@@ -2820,7 +2820,7 @@ $('liF').onsubmit=async e=>{e.preventDefault();const m=$('liM'),em=$('liE').valu
 if(LIVE){sb.auth.getSession().then(async({data})=>{if(data.session)setMe(await fetchProfile(data.session.user))});
   sb.auth.onAuthStateChange(async(ev,s)=>{if(ev==='SIGNED_OUT')setMe(null);else if(s&&!me)setMe(await fetchProfile(s.user))});
   /* sent here from Grail Flip to make an account: open the form, then go back to the game */
-  if(/[?&]signup=flip/.test(location.search)){let sent=0;const back=()=>{if(me&&!sent){sent=1;location.href='flip/?hub'}};addEventListener('ye-user',back);setTimeout(()=>{if(!me)open(true)},900)}}
+  if(/[?&]signup=flip/.test(location.search)){let sent=0;const back=()=>{if(me&&!sent){sent=1;location.href=/signup=flipsave/.test(location.search)?'flip/':'flip/?hub'}};addEventListener('ye-user',back);setTimeout(()=>{if(!me)open(true)},900)}}
 
 /* ---------- profile page ---------- */
 const bannerHTML=b=>{const E=eras();if(String(b).startsWith('era:')){const e=E[+String(b).slice(4)]||E[0]||['','','#333','#777'];return `<img class="pfBannerImg sharp" src="${esc((window.BANNERS&&BANNERS[e[1]])||'covers/'+e[1])}" alt="">`}return `<img class="pfBannerImg sharp" src="${esc(b)}" alt="">`};
