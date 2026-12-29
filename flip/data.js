@@ -92,6 +92,20 @@ const YED=[
 ['yd_wire','Through The Wire [V5]','Before The College Dropout',1000,'Through The Wire edit','YeFan911'],
 ['yd_ghost','Ghost Town [V15]','LOVE EVERYONE',1200,'the Ghost Town edit with millions of views',''],
 ['yd_canube','CAN U BE [V24] (final mix)','VULTURES 2',1300,'CAN U BE edit','']];
+/* mashups Orpheus slips in with his real files now and then. Every one has UNCLE in it. The version numbers don't exist on the tracker.
+   [id, what he calls it, era, what he says it's worth, the song it really is] */
+const MASH=[['yd_um1','Father Stretch My Hands Pt. 1 [V31]','The Life Of Pablo',5200,'Father Stretch My Hands'],
+['yd_um2','Black Skinhead [V14]','Yeezus',4600,'Black Skinhead'],
+['yd_um3','Devil In A New Dress [V9]','MBDTF',5800,'Devil In A New Dress'],
+['yd_um4','Flashing Lights [V7]','Graduation',4900,'Flashing Lights'],
+['yd_um5','Ultralight Beam [V7]','The Life Of Pablo',5500,'Ultralight Beam'],
+['yd_um6','Bound 2 [V13]','Yeezus',3800,'Bound 2'],
+['yd_um7','CARNIVAL [V27]','VULTURES 1',3200,'CARNIVAL'],
+['yd_um8','Jail [V52]','Donda',3500,'Jail'],
+['yd_um9','Heartless [V5]','808s & Heartbreak',5000,'Heartless'],
+['yd_um10','Hurricane [V146]','Donda',3900,'Hurricane'],
+['yd_um11','POWER [V16]','MBDTF',5600,'POWER'],
+['yd_um12','Violent Crimes [V10]','ye',3000,'Violent Crimes']];
 /* real groupbuys from the tracker's Groupbuys tab (goal, item, date) */
 const GB=[[25000,'2x Pressure (CAN U BE)','May 2024'],[23000,'Living So Italian','Sep 2026'],[10000,'MELROSE','Jul 2024'],[10000,'Never Let Me Go','Jun 2021'],[10000,'Welcome To My Life','Dec 2022'],[8000,'Skeletons','Jun 2022'],[8000,'Diamonds & Dollars','Jul 2025'],[7000,'God Got Me','Aug 2023'],[7000,'Karate Kid','Dec 2022'],[6000,'Bobby Digital','Nov 2025'],[5000,'Last Name','Oct 2019'],[5000,'24','Apr 2022'],[4500,'Unlock','Oct 2024'],[4500,'FML (Travis Scott)','Feb 2025']];
 /* people who talk in #the-zoo. They don't buy or sell. */
