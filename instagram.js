@@ -8,7 +8,7 @@ const FB="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewB
 const FILTERS=[['all','All'],['image','Photos'],['video','Videos'],['carousel','Carousels']];
 const PAGE=60,VID=/\.(mp4|webm|mov)$/i,COV=/_cover\.(jpg|jpeg|png)$/i;
 let MAN=null,POSTS=[],view=[],shown=0,st={sort:'new',filter:'all',year:'all',q:''},loading=null,cur=null,ci=0;
-const mu=p=>MAN.media_root.replace(/\/$/,'')+'/'+String(p).replace(/^yzynsta\//,'');
+const mu=p=>/^https:/.test(p)?p:MAN.media_root.replace(/\/$/,'')+'/'+String(p).replace(/^yzynsta\//,'');
 const fmt=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):''};
 const st0=document.createElement('style');st0.textContent=`
 .igScreen{max-width:935px;margin:0 auto;padding:84px 18px 100px;color:#f5f5f5}
@@ -59,7 +59,8 @@ const st0=document.createElement('style');st0.textContent=`
 .igX{position:absolute;top:12px;right:16px;z-index:2;border:0;background:none;color:#fff;font-size:30px;cursor:pointer}
 .igPN{display:flex;gap:8px;margin-top:auto}
 .igPN button{flex:1;border:0;background:#1a1a1a;color:#f5f5f5;border-radius:8px;padding:9px;cursor:pointer;font:600 13px system-ui,sans-serif}
-@media(max-width:760px){.igBox{grid-template-columns:1fr;overflow-y:auto}.igMed{max-height:60dvh;min-height:200px}.igMed img,.igMed video{max-height:60dvh}.igScreen{padding-top:76px}}
+.igEmb{width:100%;height:min(760px,calc(100dvh - 38px));border:0;background:#fff;display:block}.igTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;overflow:hidden;font:700 clamp(11px,2.4vw,17px)/1.3 system-ui,sans-serif;color:#f5f5f5;background:linear-gradient(145deg,#2b2b2e,#121214)}
+@media(max-width:760px){.igEmb{height:58dvh}.igBox{grid-template-columns:1fr;overflow-y:auto}.igMed{max-height:60dvh;min-height:200px}.igMed img,.igMed video{max-height:60dvh}.igScreen{padding-top:76px}}
 @media(prefers-reduced-motion:reduce){.igCell,.igLb{animation:none}}
 `;document.head.appendChild(st0);
 const mk=r=>{
@@ -72,7 +73,7 @@ const mk=r=>{
 };
 function cell(p,i){
   const badge=p.type==='video'?'▶':p.media.length>1?'❐':'';
-  return`<button class="igCell" type="button" data-i="${i}" style="animation-delay:${(i%12)*15}ms">${p.cover?`<img src="${esc(p.cover)}" loading="lazy" alt="${esc(p.alt||p.cap)}" onerror="this.style.display='none'">`:''}${badge?`<span class="igBadge">${badge}</span>`:''}${p.cap?`<span class="cap">${esc(p.cap)}</span>`:''}</button>`;
+  return`<button class="igCell" type="button" data-i="${i}" style="animation-delay:${(i%12)*15}ms">${p.cover?`<img src="${esc(p.cover)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(p.alt||p.cap)}" onerror="this.style.display='none'">`:p.embed?`<span class="igTxt">${esc(p.cap)}</span>`:''}${badge?`<span class="igBadge">${badge}</span>`:''}${p.cap&&(p.cover||!p.embed)?`<span class="cap">${esc(p.cap)}</span>`:''}</button>`;
 }
 const FIL={all:()=>true,image:p=>p.type==='image',video:p=>p.type==='video',carousel:p=>p.type==='carousel'};
 function compute(){
@@ -93,8 +94,8 @@ function lb(){return document.getElementById('igLb')}
 function openPost(i){cur=view[i];ci=0;paint();lb().hidden=false;document.body.style.overflow='hidden'}
 function closeLb(){const l=lb();if(!l)return;l.hidden=true;document.body.style.overflow='';l.querySelectorAll('video').forEach(v=>v.pause());cur=null}
 function paint(){
-  const p=cur,m=p.media[ci],box=document.getElementById('igMed'),n=p.media.length;
-  box.innerHTML=(m?(m.v?`<video controls autoplay playsinline src="${esc(m.u)}" poster="${esc(p.cover||'')}"></video>`:`<img src="${esc(m.u)}" alt="${esc(p.alt||p.cap)}">`):'')
+  const p=cur,m=p.media[ci]||(p.embed?{e:p.embed}:null),box=document.getElementById('igMed'),n=p.media.length;
+  box.innerHTML=(m?(m.e?`<iframe class="igEmb" src="${esc(m.e)}" title="Instagram video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:m.v?`<video controls autoplay playsinline src="${esc(m.u)}" poster="${esc(p.cover||'')}"></video>`:`<img src="${esc(m.u)}" alt="${esc(p.alt||p.cap)}">`):'')
    +`<button class="igNav p" type="button" ${ci?'':'hidden'} aria-label="Previous">‹</button><button class="igNav n" type="button" ${ci<n-1?'':'hidden'} aria-label="Next">›</button>`
    +(n>1?`<div class="igDots">${p.media.map((_,k)=>`<i class="${k===ci?'on':''}"></i>`).join('')}</div>`:'');
   const idx=view.indexOf(p);
@@ -137,7 +138,7 @@ document.addEventListener('keydown',e=>{
 async function load(){
   if(MAN)return;
   if(!loading)loading=(async()=>{
-    const b64=await fetch('data/instagram.txt').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()});
+    const b64=await fetch('data/instagram.txt?v=1798534500').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()});
     const bin=Uint8Array.from(atob(b64.trim()),c=>c.charCodeAt(0));
     MAN=JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
     POSTS=MAN.posts.map((r,i)=>({...mk(r),ord:i}));
@@ -152,5 +153,7 @@ async function show(){
 }
 window.Instagram={get data(){return POSTS}};
 window.PH=window.PH||{};
-PH.instagram={show,hide(){closeLb();root.classList.remove('activeScreen')}};
+/* X's video host only serves requests without a referrer; keep this to the page's own lifetime so YouTube embeds are unaffected */
+const noRef=on=>{let m=document.getElementById('igRef');if(on&&!m){m=document.createElement('meta');m.id='igRef';m.name='referrer';m.content='no-referrer';document.head.appendChild(m)}else if(!on&&m){m.content='strict-origin-when-cross-origin';m.remove()}};
+PH.instagram={show(){noRef(true);return show()},hide(){noRef(false);closeLb();root.classList.remove('activeScreen')}};
 })();

@@ -38,7 +38,7 @@ async function load(){
         }
       }
     }catch(e){}
-    try{const r=await fetch('data/ye-tweets.json');if(r.ok){for(const [d,t,l,id] of await r.json()){out.push({k:'x',cat:'Tweet',era:d,name:t,notes:'',extra:'',ln:fold(t),le:d,lo:'',id,likes:l})}}}catch(e){}
+    try{const r=await fetch('data/ye-tweets.json?v=1798534500');if(r.ok){for(const [d,t,l,id] of await r.json()){out.push({k:'x',cat:'Tweet',era:d,name:t,notes:'',extra:'',ln:fold(t),le:d,lo:'',id,likes:l})}}}catch(e){}
     try{for(const ev of(window.CALENDAR_ANNUAL_EVENTS||[])){const t=`${ev.title} (${ev.releaseYear||''}, ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][ev.month-1]} ${ev.day})`;out.push({k:'c',cat:'Calendar',era:'',name:t,notes:'',extra:'',ln:fold(t),le:'',lo:''})}}catch(e){}
     try{for(const s of(window.TOUR_SHOWS||[])){const t=`${s.date} ${s.venue||''} ${s.city||''}`.trim();out.push({k:'s',cat:'Tour show',era:s.tour||'',name:t,notes:'',extra:'',ln:fold(t),le:fold(s.tour||''),lo:''})}}catch(e){}
     docs=out;return out;

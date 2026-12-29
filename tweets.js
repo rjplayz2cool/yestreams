@@ -184,7 +184,7 @@ function shell(){
 async function load(){
   if(ALL)return;
   if(!loading)loading=(async()=>{
-    const b64=await fetch('data/tweets.txt').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()});
+    const b64=await fetch('data/tweets.txt?v=1798534500').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()});
     const bin=Uint8Array.from(atob(b64.trim()),c=>c.charCodeAt(0));
     const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     ALL=JSON.parse(txt);
@@ -199,5 +199,7 @@ async function show(){
 }
 window.Tweets={get data(){return ALL}};
 window.PH=window.PH||{};
-PH.tweets={show,hide(){root.classList.remove('activeScreen')}};
+/* X's video host only serves requests without a referrer; keep this to the page's own lifetime so YouTube embeds are unaffected */
+const noRef=on=>{let m=document.getElementById('twRef');if(on&&!m){m=document.createElement('meta');m.id='twRef';m.name='referrer';m.content='no-referrer';document.head.appendChild(m)}else if(!on&&m){m.content='strict-origin-when-cross-origin';m.remove()}};
+PH.tweets={show(){noRef(true);return show()},hide(){noRef(false);root.classList.remove('activeScreen')}};
 })();
