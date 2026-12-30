@@ -36,6 +36,8 @@ yload=()=>{F.df={id:'df',t:'Dead Fresh (Session Files)',w:'',e:'Lil Baby Session
 bust=id=>{if(!F[id]?.y||S.yb[id])return;S.yb[id]=1;yfix(id);for(const n in S.ppl)if(S.ppl[n].want===id)S.ppl[n].want=null;if(F[id].y.s&&S.ppl[OR]&&S.src[id]===OR)setTimeout(()=>talk(OR,'mashout',{t:noV(F[id].y.said)}),6000);save();ui()},
 real=id=>{if(!F[id]?.y)return true;const was=S.yb[id],by=yby(F[id]),m=F[id].y.s;bust(id);toast('Not a real file',was?`It's a ${m?'mashup':'yedit. It\'s already all over YouTube'}.`:m?`That was a mashup the whole time. UNCLE comes in halfway through. ${by} got you.`:`That was a yedit the whole time. ${by} got you.`,()=>openDM(by));return false};
 yload();
+/* fabian changed his name, so old chats follow him */
+{const o='fabian #freee',j=JSON.stringify(S);if(j.includes(o))S=JSON.parse(j.split(o).join('fabian #goodboy'))}
 /* saves from the first demo used other spellings */
 {const N={Sams:'sam',Fish:'fish',emilyineed2top:'emilyineed2pee',Menace:'menace',Kon:'kan'};for(const o in N)for(const k of['ppl','stock'])if(S[k][o]){S[k][N[o]]=S[k][o];delete S[k][o]}for(const i in S.sold)S.sold[i]=S.sold[i].map(n=>N[n]||n);for(const n in S.ppl){if(!PEOPLE[n]&&!ZOO[n]&&n!=='Dizcord')delete S.ppl[n];else S.ppl[n].log.forEach(x=>{if(x.sys)for(const o in N)x.sys=x.sys.replace(o+' paid',N[o]+' paid')})}}
 /* #the-zoo and #doner-discussion are both live. Who talks where: ZOO entries with don, plus these sellers. */
