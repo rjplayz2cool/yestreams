@@ -34,8 +34,9 @@ if(ok){
 const ID=Math.random().toString(36).slice(2);let state=null,rev=(get(M)||{rev:0}).rev,busy=false,again=false,timer=0;
 async function flush(){
   clearTimeout(timer);timer=0;if(!state||F.stop||!sb)return;if(busy){again=true;return}busy=true;const sent={...state(),_d:ID};let bad=false;
-  try{const r=await slow(sb.rpc('flip_save',{p_data:sent,p_rev:rev}),15000);if(r.error)throw r.error;
+  try{const r=await slow(sb.rpc('flip_save',{p_data:sent,p_rev:rev,p_v:2}),15000);if(r.error)throw r.error;
     if(r.data.ok){rev=r.data.rev;put(M,{rev,dirty:again||timer?1:0});F.state='saved'}
+    else if(r.data.bad){F.stop=true;await show('That save doesn\'t add up','Your money or files went up faster than the game allows, so it wasn\'t saved. You\'re going back to your last good save.',['OK']);del(K);put(M,{rev:0,dirty:0});location.reload();return}
     else{
       /* our own last save can land without us hearing back; that isn't another device */
       const n=(await slow(sb.from('flip_saves').select('rev,d:data->>_d').eq('user_id',uid).maybeSingle(),12000)).data;
