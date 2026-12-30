@@ -1,7 +1,7 @@
 /* ScamHub: the server inside Dizcord where the people are real players. Everything that matters (who has what, who picked what, who gets
    paid) is decided by the database functions hub_*; this file shows it and applies the results to your save. */
 window.HUBINIT=X=>{
-const {$,$$,F,esc,usd,nice,mkt,art,ttl,scr}=X,S=X.S,ON=()=>!!window.FLIP?.user;
+const {FLIP,$,$$,F,esc,usd,nice,mkt,art,ttl,scr}=X,S=X.S,ON=()=>!!FLIP?.user;
 const H={joined:null,name:'',people:[],msgs:new Map(),deals:[],me:{},since:null,admin:false,err:0},CH=[['chat','general','Talk to everybody. Type @ to ping someone.'],['sell','for-sale','Files people are selling right now.'],['want','looking-for','Ask if anybody has a file.'],['log','scam-log','Who got who.']];
 const ICO='<svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#173d2c"/><path d="M10 16h19l-5-5M32 26H13l5 5" fill="none" stroke="#5fe39b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let ch='chat',rep=null,timer=0,busy=false,modal=null,sig='',err='';
@@ -40,7 +40,7 @@ const bk='<button class="bk" data-bk aria-label="Back">‹</button>';
 function draw(){const w=X.W.chat,cv=$('.cv',w.bd),c=X.cur();$('.dc',w.bd).classList.toggle('in',!!c);sig='';if(!c){cv.innerHTML='<div class="lg"><div class="sys" style="margin:auto">Pick a channel.</div></div>';return}ch=c.slice(2);
   if(!H.joined){cv.innerHTML=`<div class="chd">${bk}<div><b>ScamHub</b></div></div><div class="hg sc">${gate()}</div>`;if(ON()&&H.joined===null)poll();return}
   const k=CH.find(x=>x[0]===ch);cv.innerHTML=`<div class="chd">${bk}<div><b>${k?'# '+k[1]:'Your deals'}</b><small>${k?k[2]:'Offers, trades waiting on you, and how the last ones went.'}</small></div></div><div class="cl hcl"><div class="lg sc hlg"></div><div class="dk hdk"></div></div>`;dock();render(1);poll()}
-function gate(){if(!window.FLIP)return`${ICO}<h2>ScamHub</h2><p>Trade files with real people playing Grail Flip. It only works on YE Streams, not in this demo.</p><a class="bt p" href="https://yestreams.com/flip/" target="_blank" rel="noopener">Play on YE Streams</a>`;
+function gate(){if(!FLIP)return`${ICO}<h2>ScamHub</h2><p>Trade files with real people playing Grail Flip. It only works on YE Streams, not in this demo.</p><a class="bt p" href="https://yestreams.com/flip/" target="_blank" rel="noopener">Play on YE Streams</a>`;
   if(!ON())return`${ICO}<h2>You need an account for this</h2><p>ScamHub is real people playing Grail Flip. Make a free YE Streams account and your save comes with you.</p><div class="qs"><a class="bt p" href="../?signup=flip">Make an account</a><a class="bt" href="../?signup=flip">Log in</a></div>`;
   if(H.joined===null)return`<p>${H.err?'ScamHub didn\'t load. Trying again.':'Loading ScamHub'}</p>`;
   return`${ICO}<h2>Join ScamHub</h2><p>Everybody in here is a real person playing the game. Buy, sell and ask for files.</p><ul><li><b>Scam or send.</b> When a deal is about to go through, you both secretly pick. Anyone can scam anyone.</li><li><b>Hacking.</b> Other players can try to crack your code and steal one of your files. Your cash and anything in your vault are safe from it.</li><li><b>Selling is for keeps.</b> If you send a file to a player, you don't have it anymore.</li><li>People can see your username and which files you have. Don't share personal info. Slurs and threats get you muted.</li></ul><p class="her" role="alert"></p><div class="qs"><button class="bt p" data-hj>Join as ${esc(H.name||'me')}</button></div>`}
