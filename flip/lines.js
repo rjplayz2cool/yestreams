@@ -288,3 +288,12 @@ chkid:['ok then we\'re just friends. go flip some files','nope, just friends. wh
 chback:['new account. it\'s charon|don\'t make me do this again','it\'s me. new account, new me|same rules','hi. i had to start over because of you|new pfp though. you\'re welcome','i lived in the woods for a bit. there were no files there|i\'m back. behave'],
 chroom:['what did you say to charon','charon just told everybody you\'re banned from talking to her','she blocked you?? lmao','charon said she\'s moving to the woods. what did you DO','you got blocked by charon. do you know how hard that is'],
 chnew:['new account. yes it\'s me. no i\'m not explaining','it\'s charon. new pfp. don\'t ask','i\'m back. the woods had no wifi']});
+
+/* the couples */
+Object.assign(LINES,{"miscz:Adam":["predator would agree with me on this", "ask predator. actually don't, it says do not interact", "i'm only here because predator is here"],
+"roomhi:Adam":["hey. have you seen predator", "hi. predator says hi too. predator did not say hi"],
+"hi:Adam":["hey, it's adam|before you ask, yes. me and predator"],
+"miscz:Jolly Furry Niz #3":["me and #5 were just talking about this", "which niz were you looking for. if it's #5 get in line", "i'm the one that's dating #5"],
+"roomhi:Jolly Furry Niz #3":["hi from both of us", "hey. #5 is asleep so keep it down"],
+"hi:Jolly Furry Niz #3":["hi, #3 here. not #5. #5 is taken|by me"]});
+LINES["miscz:PREDATOR (DNI)"].push("adam gets to interact. you don't","i'm telling adam you said that");LINES["miscz:Jolly Furry Niz #5"].push("me and #3 disagree on this one","#3 said that first");
