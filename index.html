@@ -2773,7 +2773,7 @@ menu.innerHTML=`<form id="suF" autocomplete="on"><h3>Don't Have An Account? Sign
   <button class="acctGo" type="submit">Sign Up</button><div id="suM" aria-live="polite"></div></form>
 <hr>
 <form id="liF" autocomplete="on"><h3>Already Have An Account? Log In!</h3>
-  <input id="liE" type="email" placeholder="Email" autocomplete="email" required>
+  <input id="liE" type="text" placeholder="Email or username" aria-label="Email or username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
   <input id="liP" type="password" placeholder="Password" autocomplete="current-password" required>
   <button class="acctGo" type="submit">Log In</button><button class="fpLink" id="fpBtn" type="button">Forgot your password?</button><div id="liM" aria-live="polite"></div></form>
 ${LIVE?'':'<p class="acctNote">Preview mode: accounts only last for this browser tab. On the live site these forms create and sign in real Supabase accounts.</p>'}`;
@@ -2813,19 +2813,27 @@ $('suF').onsubmit=async e=>{e.preventDefault();const m=$('suM'),u=$('suU').value
       const rec={id:'demo-'+Math.random().toString(36).slice(2),email:em,pw,username:u,avatar:'',banner:'era:0',changed:null,lastfm:null,created:new Date()};
       demoUsers.set(k,rec);setMe({...rec});say(m,'');$('suF').reset();open(false)}
   }catch(x){say(m,x.message||'Something went wrong.')}};
+/* a username goes through a server function that logs in for you, so nobody can look up the email behind a name */
+async function byName(body){
+  const res=await fetch(CFG.url+'/functions/v1/login-name',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.anonKey},body:JSON.stringify(body)});
+  return res.json()}
+const NAME_ERR={wrong:'Wrong username or password.',slow:'Too many tries. Wait 15 minutes or log in with your email.',rate:'Too many reset emails right now. Try again in a little while.',off:"Reset emails aren't turned on yet. Message YE Streams and we'll get you back in."};
 $('liF').onsubmit=async e=>{e.preventDefault();const m=$('liM'),em=$('liE').value.trim(),pw=$('liP').value;say(m,'Logging in…',true);
   try{
-    if(LIVE){const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return say(m,error.message);setMe(await fetchProfile(data.user));say(m,'');open(false)}
-    else{const r=demoUsers.get(em.toLowerCase());if(!r||r.pw!==pw)return say(m,'Wrong email or password.');setMe(r);say(m,'');$('liF').reset();open(false)}
+    if(LIVE&&!em.includes('@')){const j=await byName({name:em,password:pw});if(!j.access_token)return say(m,NAME_ERR[j.error]||'Something went wrong. Try your email instead.');
+      const {data,error}=await sb.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});if(error)return say(m,error.message);setMe(await fetchProfile(data.user));say(m,'');open(false)}
+    else if(LIVE){const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return say(m,error.message);setMe(await fetchProfile(data.user));say(m,'');open(false)}
+    else{const r=demoUsers.get(em.toLowerCase())||[...demoUsers.values()].find(x=>x.username.toLowerCase()===em.toLowerCase());if(!r||r.pw!==pw)return say(m,'Wrong email or password.');setMe(r);say(m,'');$('liF').reset();open(false)}
   }catch(x){say(m,x.message||'Something went wrong.')}};
 /* forgot password: email a link, then let them pick a new one when they come back through it */
 $('fpBtn').onclick=()=>{const m=$('liM'),em=$('liE').value.trim();
-  if(!em||!$('liE').checkValidity()){$('liE').focus();return say(m,'Type your email above first, then press it again.')}
-  sendReset(em,m,$('fpBtn'),'If that email has an account, a reset link is on its way. Check your spam folder too.')};
+  if(!em){$('liE').focus();return say(m,'Type your email or username above first, then press it again.')}
+  sendReset(em,m,$('fpBtn'),`If that ${em.includes('@')?'email':'username'} has an account, a reset link is on its way. Check your spam folder too.`)};
 async function sendReset(em,m,b,done){
   if(!LIVE)return say(m,'Reset emails only work on the live site.');
   say(m,'Sending…',true);b.disabled=true;
-  try{const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'?reset=1'});
+  try{if(!em.includes('@')){const j=await byName({mode:'reset',name:em});return j.ok?say(m,done,true):say(m,NAME_ERR[j.error]||'Something went wrong. Try your email instead.')}
+    const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'?reset=1'});
     if(error){const t=(error.code||'')+' '+error.message;return say(m,/not.authorized/i.test(t)?"Reset emails aren't turned on yet. Message YE Streams and we'll get you back in.":/rate.limit|security purposes/i.test(t)?'Too many reset emails right now. Try again in a little while.':error.message)}
     say(m,done,true)
   }catch(x){say(m,x.message||'Something went wrong.')}finally{setTimeout(()=>b.disabled=false,3000)}}
