@@ -272,3 +272,19 @@ yezoo:['YE posted about you','ye saw your file and said no','imagine getting cal
 yeno:['ye said your files are fake|i\'m good for now','not buying from you right now. ye literally posted about it','let that ye post cool off first','i saw what ye said. come back later'],
 'yeno:kan':['Ye posted about you.|No.'],'yeno:garf':['ye said it\'s fake. i lost my appetite'],
 'miscz:Karadjorde':['agreed, but quietly','i\'m like niz but less'],'roomhi:Karadjorde':['hey. lite hello']});
+
+/* flirting with Charon. Silly and sweet, nothing else. */
+Object.assign(LINES,{
+chflirt:['bold of you to say that to someone who once fought a printer','noted. i\'m writing it on my wall','say that again but with a file attached','i have been told this before. by a pigeon','careful, i bite. files. i bite files','you say that to everybody in the zoo|i\'ve seen you talk to slafkart','ok that was smooth. 6 out of 10','i\'m blushing. or it\'s the hard drive overheating'],
+chwarm:['stop it|ok don\'t stop it','you\'re lucky you\'re funny','i told the bear about you','i\'d trade only ONE of my kidneys for you. that\'s a compliment','you again. good','i saved you a seat in the vc. it\'s next to the screaming','ok 9 out of 10. you\'re getting better at this','if you leaked i\'d download you|forget i typed that'],
+chno:['we have known each other for eleven minutes','buy me a grail first','i\'m married to a 9 second snippet of yandhi|it\'s complicated','slow down romeo. romeo didn\'t even have a hard drive','my lawyer says no. my lawyer is a goose','ask me again when you\'ve got better files'],
+chyes:['fine. one date|we\'re listening to yandhi in a parking lot and you\'re bringing the snacks','yes. but the bear is coming with us','ok but i\'m picking the version|and we are NOT talking during it','i already told the zoo we\'re engaged. slafkart is catering','yes. meet me at the vending machine at 3am. wear a cape'],
+chwarn:['ok that\'s enough now','you\'re doing too much','relax. talk about music or something','i\'m one message away from throwing my phone in a lake','new topic. now'],
+chrude:['wow. ok','say that one more time and see what happens','i\'ve blocked people for less. i blocked a weather app'],
+chsorry:['fine. you get one','ok. forgiven. the bear is still watching you','apology accepted. barely'],
+chmad:['ok no. i\'m done|don\'t look for me','that\'s it. i\'m moving into the woods|no signal there. goodbye','i asked you to chill and you did the opposite of chill|bye'],
+chgross:['ew. no|goodbye forever','absolutely not|i\'m deleting this account and burning the laptop'],
+chkid:['ok then we\'re just friends. go flip some files','nope, just friends. what are you listening to','you\'re a kid, so no. i can recommend you an album though'],
+chback:['new account. it\'s charon|don\'t make me do this again','it\'s me. new account, new me|same rules','hi. i had to start over because of you|new pfp though. you\'re welcome','i lived in the woods for a bit. there were no files there|i\'m back. behave'],
+chroom:['what did you say to charon','charon just told everybody you\'re banned from talking to her','she blocked you?? lmao','charon said she\'s moving to the woods. what did you DO','you got blocked by charon. do you know how hard that is'],
+chnew:['new account. yes it\'s me. no i\'m not explaining','it\'s charon. new pfp. don\'t ask','i\'m back. the woods had no wifi']});
