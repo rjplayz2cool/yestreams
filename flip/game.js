@@ -20,7 +20,7 @@ const starter=()=>{const ok=IDS.filter(i=>{const f=F[i];return f.p>=95&&f.p<=290
 const fresh=()=>({cash:1000,files:starter(),sold:{},leaked:[],ppl:{},stock:{},sales:0,earn:0,spent:0,hype:null,gen:CHAT.slice(0,4),gi:4,dg:DON.slice(0,4),di:4,dp:0,rv:2,news:[],wall:0,vol:.5,won:0,t:0,xf:[],cl:{},lt:{},pg:0,ps:0,vault:[],nv:[],vo:null,gb:null,gh:[],lb:{},sc:[],ls:0,dl:0,hk:null,hl:0,lost:0,yb:{},yk:{},yh:null,ym:{},src:{},cm:0,tz:{},sn:[],jp:[],jf:4210,jw:460,ci:[],cp:0,cn:90,jt:null,seed:Math.random()*2147483647|1});
 try{S=FLIP?.data||JSON.parse(localStorage.getItem(KEY))}catch{}if(!S||!S.ppl)S=fresh();
 if(!S.sales&&!S.spent&&S.files.join()==='witl,gskit,again')S.files=starter();
-S.xf=S.xf||[];S.cl=S.cl||{};S.lt=S.lt||{};S.pg=S.pg||0;S.ps=S.ps||0;S.vault=S.vault||[];S.nv=S.nv||[];S.gh=S.gh||[];S.lb=S.lb||{};S.vo=S.vo||null;S.gb=S.gb||null;S.sc=S.sc||[];S.ls=S.ls||0;S.hk=S.hk||null;S.hl=S.hl||0;S.yb=S.yb||{};S.ym=S.ym||{};S.src=S.src||{};S.cm=S.cm||0;S.tz=S.tz||{};S.yk=S.yk||{};S.yh=S.yh||null;S.sn=S.sn||[];S.jp=S.jp||[];S.jf=S.jf||4210;S.jt=S.jt||null;{const o='fucking'+' aura.',n='fuckin aura.';if(S.ppl[o]){S.ppl[n]=S.ppl[n]||S.ppl[o];S.stock[n]=S.stock[n]||S.stock[o]||[];delete S.ppl[o];delete S.stock[o]}for(const x of S.xf)if(x.n===o)x.n=n;for(const i in S.src)if(S.src[i]===o)S.src[i]=n}
+S.xf=S.xf||[];S.cl=S.cl||{};S.lt=S.lt||{};S.pg=S.pg||0;S.ps=S.ps||0;S.vault=S.vault||[];S.nv=S.nv||[];S.gh=S.gh||[];S.lb=S.lb||{};S.vo=S.vo||null;S.gb=S.gb||null;S.sc=S.sc||[];S.ls=S.ls||0;S.hk=S.hk||null;S.hl=S.hl||0;S.yb=S.yb||{};S.ym=S.ym||{};S.src=S.src||{};S.cm=S.cm||0;S.xf=(S.xf||[]).filter(x=>!/^solo_/.test(x.id));for(const n in S.stock||{})S.stock[n]=S.stock[n].filter(x=>!/^solo_/.test(x.id));S.tz=S.tz||{};S.yk=S.yk||{};S.yh=S.yh||null;S.sn=S.sn||[];S.jp=S.jp||[];S.jf=S.jf||4210;S.jt=S.jt||null;{const o='fucking'+' aura.',n='fuckin aura.';if(S.ppl[o]){S.ppl[n]=S.ppl[n]||S.ppl[o];S.stock[n]=S.stock[n]||S.stock[o]||[];delete S.ppl[o];delete S.stock[o]}for(const x of S.xf)if(x.n===o)x.n=n;for(const i in S.src)if(S.src[i]===o)S.src[i]=n}
 S.jw=S.jw||460;/* one of one files (ids starting solo_) were handed to a single player. No seller has them, hackers can't take them and a reset keeps them. */
 const solo=i=>/^solo_/.test(i);
 S.ci=S.ci||[];S.cp=S.cp||0;S.cn=S.cn||S.t+90;
@@ -56,7 +56,7 @@ const Q={...PEOPLE};for(const n in ZOO)Q[n]={zoo:1,c:ZOO[n].c};
 const ttl=f=>{if(!f.w)return f.t;const[a,b]=f.w.startsWith('ref. ')?['',f.w.slice(5)]:f.w.split('; ref. ');return f.t+(a&&!f.t.includes(a)?` (feat. ${a})`:'')+(b&&!f.t.includes(b)?` (ref. ${b})`:'')};
 /* songs worth $2,000 or more that a real player vaulted. Nobody else's sellers have them. LK: file id to {n: who, me}. */
 let LK=new Map,lkOn=0,lkOff=0;const big=f=>f.p>=2000&&!f.y&&!/^solo_/.test(f.id),lkd=id=>{const l=LK.get(id);return l&&!l.me?l:null},lkN=l=>l.n||'Another player',lkMine=()=>[...LK.values()].filter(l=>l.me).length,LMAX=5;
-const own=id=>S.files.includes(id)||S.xf.some(x=>x.id===id)||S.vault.some(v=>v.id===id),shut=id=>S.nv.some(v=>v.id===id)||!!lkd(id);
+const own=id=>S.files.includes(id)||S.xf.some(x=>x.id===id)||S.vault.some(v=>v.id===id),shut=id=>S.nv.some(v=>v.id===id)||!!lkd(id)||/^solo_/.test(id);
 /* on yestreams.com the game links back to the site */
 /* only a snippet of it exists, so a leak of it belongs in #ye-snippets */
 const part=id=>!!AUD[id]&&PART.has(AUD[id][0]),lroom=id=>part(id)?'snip':'leaks';
