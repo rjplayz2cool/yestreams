@@ -215,3 +215,39 @@ Object.assign(LINES,{'miscz:garf':['one sec, my food is here','ok but have you e
 Object.assign(LINES,{'miscz:ekls':['i was watching, go on','zoom in on that part'],'roomhi:ekls':['i saw you before you typed'],'miscz:polar':['i reckon so','well i\'ll be'],'roomhi:polar':['howdy'],'miscz:hundo':['hundo percent','that\'s a hundo from me'],'roomhi:hundo':['hundo percent hello'],'miscz:Jesebelle':['ok and','you\'re so real for that'],'roomhi:Jesebelle':['heyyy'],'miscz:J':['one sec, coffee','k'],'roomhi:J':['hey. is there coffee'],'miscz:Charon':['i\'d eat a hard drive for less','that\'s nothing, i once yelled at a cloud until it leaked','put me in a room with that file and only one of us leaves'],'roomhi:Charon':['FINALLY. i\'ve been screaming for an hour']});
 Object.assign(LINES,{'miscz:nvm_':['i was gonna say something. nvm','wait actually. nvm'],'roomhi:nvm_':['hey i had a question. nvm'],'hi:nvm_':['hey can i ask you something|nvm']});
 Object.assign(LINES,{'miscz:lolpaleopop':['hold on, opening a drink','lol'],'roomhi:lolpaleopop':['yo. grab a drink','lol hey'],'hi:lolpaleopop':['yo what\'s good','lol hey']});
+/* caught selling a yedit */
+Object.assign(LINES,{
+fkcaught:['hold on. this is a yedit|you KNEW this was a yedit','{t}? no. this is a fan edit and you\'re selling it like it\'s real','i can hear the youtube compression|you\'re selling yedits now? wow','nice try. that\'s not {t}, that\'s somebody\'s laptop','bro. a yedit. for actual money|everybody\'s hearing about this'],
+'fkcaught:kan':['This is a yedit. You knew.|Everyone will know.'],'fkcaught:Nik':['i was half asleep and i still caught it|that\'s a yedit'],'fkcaught:Yebu #1 fan':['this isn\'t real. i\'m telling everyone, including yebu'],
+fklate:['i just played {t} for my friend and he said it\'s on SOUNDCLOUD','i paid you {c} for a yedit|a YEDIT','so i looked up {t}. it\'s got 400 views on youtube','you sold me a fan edit. i\'m telling everybody','i was so happy with {t} until i heard the producer tag'],
+'fklate:kan':['I paid {c} for a fan edit.|Do not speak to me.'],
+fkrat:['sold me a yedit. don\'t buy anything from them','just tried to pass off a yedit as {t}. watch out','is selling fan edits as real files, spread the word'],
+fkzoo:['is that the yedit guy','sold {n} a yedit lmaooo','yedit dealer','don\'t buy files from this one','how do you sell a yedit with a straight face','real files only btw. some of us still have standards','got any more fan edits for sale','the {t} yedit thing is so embarrassing','sells soundcloud links for a living','{n} is still mad about {t}','we check your files twice now'],
+fkdm:['did you really sell {n} a yedit','heard about {t}. don\'t ever try that with me','{n} is telling everybody you sell yedits|is it true','so your files are fake now?','i\'m double checking everything i got from you'],
+fkem:['heard they\'re calling your file a yedit too|happens to me every day. stay strong','people don\'t know a real og file when they hear one. trust me i know','welcome to the club bro'],
+fkside:['{c}, and only if this one\'s real','after the yedit thing? {c}','{c}. i\'m not paying full price to somebody who sells fan edits','how do i know {t} isn\'t a yedit too|{c}, take it or leave it'],
+fkhigh:['that much? from the yedit guy? no','you don\'t get to charge that right now','not at that price. not after the yedit'],
+/* cap */
+capyes:['ok ok. sent it for real this time','my bad i thought it went through','fine. you got me','sending now, don\'t post my name'],
+capno:['i sent it, check again','my card got declined, give me a day','i said i\'d put in, i didn\'t say when','it says pending on my end','i thought my cousin paid for both of us','wasn\'t me, somebody was on my account'],
+capgone:['who is this','new phone','i left the server, sorry','i already have the file so','k'],
+caproom:['{n} capped {c} in the groupbuy btw','somebody check {n}, they didn\'t pay','{n} said they put in {c}. they did not put in {c}','every groupbuy there\'s a {n}'],
+/* GucciTunes */
+gucdouble:['you want {t}? then it\'s {c} now|because you want it','just because you asked, the price doubled. {c}','hm. you seem like you really want this one|{c}','that was the price before i knew it was you. {c}','{c}. i doubled it while you were typing. type faster','i don\'t like how fast you said yes. {c}'],
+gucback:['fine. {t} is {c} again. don\'t thank me','i got bored. {t} is back to {c}','nobody else paid the double price. {c}. hurry up before i change my mind'],
+guclow:['{a}? is that a typo or your whole bank account|it\'s {c} now','{a}. i spend more than that on socks|{c}','no. and it went up for making me read that. {c}','you offered me {a} out loud. {c} now'],
+gucleave:['ok i\'m done with you. come back when you have money','i\'m going to dinner. you\'re not invited','blocked. temporarily. think about what you offered me'],
+gucno:['still not talking to you','did i say you could message me','no. go count your change','i\'m busy with people who can afford me'],
+gucbroke:['still can\'t afford {t}? just checking','{t} is {c}. i know you don\'t have it, i just like saying the number','saw your wallet. are you ok'],
+gucbug:['are you going to buy {t} or just look at it','this isn\'t a museum. {t}, {c}','you have {c}. i can tell. spend it','everybody else in my dms has better taste than you'],
+gucmood:['i\'m in a good mood and i hate it. {t} for {c}|you have one minute','don\'t get used to this. {t}, {c}, right now','somebody complimented my coat. {t} is {c} for the next minute'],
+'hi:GucciTunes':['what','make it quick, i\'m looking at coats','you again','who gave you my username'],
+'newfiles:GucciTunes':['new pieces in. you can\'t afford them but look','i restocked. bring your whole wallet and somebody else\'s','new files. don\'t ask me for a discount, ask me for forgiveness'],
+'arrived:GucciTunes':['there. it\'s wasted on you but enjoy','sent. don\'t play it on laptop speakers','it\'s real, like all of mine. you\'re welcome'],
+'send:GucciTunes':['ugh. fine. sending','sending it. don\'t message me while it uploads'],'sendbig:GucciTunes':['this one\'s big. sit there and be grateful'],
+'look:GucciTunes':['i\'ll look when i feel like it','hold on. you\'re not the only person who wants something'],
+'dont:GucciTunes':['i don\'t have it and i wouldn\'t tell you nicely','no'],'cooldown:GucciTunes':['you just asked me that','i heard you the first time and ignored you'],
+'almost:GucciTunes':['{c}. and that\'s me being nice','no. {c}. i don\'t negotiate, i announce'],'found:GucciTunes':['found it. {c}, and i\'m not wrapping it','{c}. it costs more than your outfit'],
+'have:GucciTunes':['yes i have it. {c}. can you read','it\'s {c}. it says so right there'],'pricey:GucciTunes':['it\'s supposed to be expensive. so you can\'t have it','cheaper files exist. go be with them'],
+'miscs:GucciTunes':['and?','that\'s nice. are you buying something','i stopped reading','cool story. files are at the top'],'hru:GucciTunes':['better than you','busy. rich. annoyed'],
+'legit:GucciTunes':['i\'m rude, i\'m not a liar. it\'s real','every file i sell is real. that\'s why you\'re still here']});
