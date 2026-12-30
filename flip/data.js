@@ -118,7 +118,7 @@ const MASH=[['yd_um1','Father Stretch My Hands Pt. 1 [V31]','The Life Of Pablo',
 /* real groupbuys from the tracker's Groupbuys tab (goal, item, date) */
 const GB=[[25000,'2x Pressure (CAN U BE)','May 2024'],[23000,'Living So Italian','Sep 2026'],[10000,'MELROSE','Jul 2024'],[10000,'Never Let Me Go','Jun 2021'],[10000,'Welcome To My Life','Dec 2022'],[8000,'Skeletons','Jun 2022'],[8000,'Diamonds & Dollars','Jul 2025'],[7000,'God Got Me','Aug 2023'],[7000,'Karate Kid','Dec 2022'],[6000,'Bobby Digital','Nov 2025'],[5000,'Last Name','Oct 2019'],[5000,'24','Apr 2022'],[4500,'Unlock','Oct 2024'],[4500,'FML (Travis Scott)','Feb 2025']];
 /* people who talk in #the-zoo. They don't buy or sell. */
-const ZOO={"Super Kind Hogan 1.1":{"pic":"z-hogan","c":"#2f7be0"},"braingriffer":{"pic":"z-braingriffer","c":"#55555c"},"1hari":{"don":1,"pic":"z-1hari","c":"#a8a02c"},"Jolly Furry Niz #5":{"pic":"z-niz","c":"#77717f"},"Niz":{"pic":"z-niz2","c":"#8a4a24"},"Erick NTRS":{"don":1,"pic":"z-erick","c":"#6b5a48"},"Mateo":{"pic":"z-mateo","c":"#a89878"},"evanspop1":{"pic":"z-evanspop1","c":"#c9737c"},"hqax":{"pic":"z-hqax","c":"#1f9d63"},"fabian #freee":{"pic":"z-fabian","c":"#5b5b60"},"yzyalbo":{"pic":"z-yzyalbo","c":"#8d8a5c"},"slafkart":{"pic":"z-slafkart","c":"#8a8a94"},"bailey":{"don":1,"pic":"z-bailey","c":"#b3121d"},"PREDATOR (DNI)":{"pic":"z-predator","c":"#2f5fd0"},"cane":{"don":1,"pic":"z-cane","c":"#8a7a4a"},"garf":{"don":1,"pic":"z-garf","c":"#d9772b"},"ekls":{"pic":"z-ekls","c":"#7f8c86"},"polar":{"don":1,"pic":"z-polar","c":"#b5552d"},"hundo":{"don":1,"pic":"z-hundo","c":"#8c1d24"},"Jesebelle":{"pic":"z-jesebelle2","c":"#8a5a7d"},"J":{"don":1,"pic":"z-j","c":"#4fb3b0"},"Charon":{"pic":"z-charon","c":"#6d6d74"},"nvm_":{"don":1,"pic":"z-nvm","c":"#c41414"}};
+const ZOO={"Super Kind Hogan 1.1":{"pic":"z-hogan","c":"#2f7be0"},"braingriffer":{"pic":"z-braingriffer","c":"#55555c"},"1hari":{"don":1,"pic":"z-1hari","c":"#a8a02c"},"Jolly Furry Niz #5":{"pic":"z-niz","c":"#77717f"},"Niz":{"pic":"z-niz2","c":"#8a4a24"},"Erick NTRS":{"don":1,"pic":"z-erick","c":"#6b5a48"},"Mateo":{"pic":"z-mateo","c":"#a89878"},"evanspop1":{"pic":"z-evanspop1","c":"#c9737c"},"hqax":{"pic":"z-hqax","c":"#1f9d63"},"fabian #freee":{"pic":"z-fabian","c":"#5b5b60"},"yzyalbo":{"pic":"z-yzyalbo","c":"#8d8a5c"},"slafkart":{"pic":"z-slafkart","c":"#8a8a94"},"bailey":{"don":1,"pic":"z-bailey","c":"#b3121d"},"PREDATOR (DNI)":{"pic":"z-predator","c":"#2f5fd0"},"cane":{"don":1,"pic":"z-cane","c":"#8a7a4a"},"garf":{"don":1,"pic":"z-garf","c":"#d9772b"},"ekls":{"pic":"z-ekls","c":"#7f8c86"},"polar":{"don":1,"pic":"z-polar","c":"#b5552d"},"hundo":{"don":1,"pic":"z-hundo","c":"#8c1d24"},"Jesebelle":{"pic":"z-jesebelle2","c":"#8a5a7d"},"J":{"don":1,"pic":"z-j","c":"#4fb3b0"},"Charon":{"pic":"z-charon","c":"#6d6d74"},"nvm_":{"don":1,"pic":"z-nvm","c":"#c41414"},"lolpaleopop":{"don":1,"pic":"z-lolpaleopop","c":"#8a3f8f"}};
 /* played in order, so replies follow what they answer. CHAT is #the-zoo, DON is #doner-discussion. */
 const CHAT=[["Mateo","anyone awake"],
 ["slafkart","no"],
@@ -331,6 +331,15 @@ const DON=[["1hari","chicken or lamb"],
 ["hundo","this chat is a hundo times better than the zoo"],
 ["bailey","don't let them hear that"],
 ["polar","they heard"],
+["lolpaleopop","what's everybody drinking"],
+["J","coffee"],
+["lolpaleopop","at this hour"],
+["J","yes"],
+["garf","is that a no on soda"],
+["lolpaleopop","never a no on soda"],
+["lolpaleopop","new files taste better with a cold one"],
+["1hari","taste?"],
+["lolpaleopop","you heard me"],
 ["cane","who's still up"],
 ["J","coffee"],
 ["cane","that's not a yes"],
