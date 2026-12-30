@@ -70,7 +70,7 @@ astro:{pic:1,sell:[80,2000],eras:['DONDA 2','¥$','SWISH'],c:'#8a6a4a',sales:3,h
 lyra:{pic:1,sell:[100,2800],eras:['So Help Me God'],c:'#6f7784',sales:4,hi:'i only have so help me god files.|it should have come out. i think about that a lot'},
 yzyjohnny:{pic:1,post:1,c:'#e0a52e',tag:'Posts leaks on X',sales:3,hi:'yo i run the leak page on x. i post what you leak|if you got a groupbuy going, dm me and i\'ll promo it'},
 WifeByHusband:{pic:1,post:1,c:'#5d6b7a',tag:'Posts leaks on X, for less',sales:4,hi:'hey. i post leaks on x too. smaller page than johnny, smaller price|need promo for a groupbuy, i\'m your guy'},
-voulchers:{sell:[80,2900],eras:['WAR'],c:'#4a6a8f',sales:4,hi:'yo. i sell war files. just war|don\'t ask me for anything else, i don\'t have it and i don\'t want it'},
+voulchers:{pic:1,sell:[80,2900],eras:['WAR'],c:'#4a6a8f',sales:4,hi:'yo. i sell war files. just war|don\'t ask me for anything else, i don\'t have it and i don\'t want it'},
 GucciTunes:{pic:1,sell:[2200,6000],eras:['WAR','Donda','VULTURES 2'],top:2200,c:'#0b5aa2',earn:12000,hi:'i carry war, donda and vultures 2. only the expensive ones|if you have to ask if it\'s worth it, it\'s not for you'},
 lukedajager:{pic:1,sell:[1700,12000],grail:1,tag:'HYJGRAILER',c:'#3f6fd1',earn:3000,hi:'luke. i only sell grails. peace and quiet, petch, that level|if it leaked already i don\'t want to hear about it'},
 Eddie:{pic:1,sell:[600,2800],c:'#3d6fb5',earn:2500,hi:'You move files fast. I have better stuff than what you\'re selling.'},
