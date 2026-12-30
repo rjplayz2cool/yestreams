@@ -293,7 +293,5 @@ chnew:['new account. yes it\'s me. no i\'m not explaining','it\'s charon. new pf
 Object.assign(LINES,{"miscz:Adam":["predator would agree with me on this", "ask predator. actually don't, it says do not interact", "i'm only here because predator is here"],
 "roomhi:Adam":["hey. have you seen predator", "hi. predator says hi too. predator did not say hi"],
 "hi:Adam":["hey, it's adam|before you ask, yes. me and predator"],
-"miscz:Jolly Furry Niz #3":["me and #5 were just talking about this", "which niz were you looking for. if it's #5 get in line", "i'm the one that's dating #5"],
-"roomhi:Jolly Furry Niz #3":["hi from both of us", "hey. #5 is asleep so keep it down"],
-"hi:Jolly Furry Niz #3":["hi, #3 here. not #5. #5 is taken|by me"]});
-LINES["miscz:PREDATOR (DNI)"].push("adam gets to interact. you don't","i'm telling adam you said that");LINES["miscz:Jolly Furry Niz #5"].push("me and #3 disagree on this one","#3 said that first");
+LINES["miscz:PREDATOR (DNI)"].push("adam gets to interact. you don't","i'm telling adam you said that");LINES["miscz:Jolly Furry Niz #5"].push("me and slafkart disagree on this one","slafkart said that first");
+(LINES["miscz:slafkart"]=LINES["miscz:slafkart"]||[]).push("ask #5. #5 agrees with me. legally #5 has to","me and #5 already argued about this. i lost");

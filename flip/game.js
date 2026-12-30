@@ -36,6 +36,8 @@ yload=()=>{F.df={id:'df',t:'Dead Fresh (Session Files)',w:'',e:'Lil Baby Session
 bust=id=>{if(!F[id]?.y||S.yb[id])return;S.yb[id]=1;yfix(id);for(const n in S.ppl)if(S.ppl[n].want===id)S.ppl[n].want=null;if(F[id].y.s&&S.ppl[OR]&&S.src[id]===OR)setTimeout(()=>talk(OR,'mashout',{t:noV(F[id].y.said)}),6000);save();ui()},
 real=id=>{if(!F[id]?.y)return true;const was=S.yb[id],by=yby(F[id]),m=F[id].y.s;bust(id);toast('Not a real file',was?`It's a ${m?'mashup':'yedit. It\'s already all over YouTube'}.`:m?`That was a mashup the whole time. UNCLE comes in halfway through. ${by} got you.`:`That was a yedit the whole time. ${by} got you.`,()=>openDM(by));return false};
 yload();
+/* #3 turned out to be slafkart, so anything #3 said is slafkart's */
+{const o='Jolly Furry Niz #3',j=JSON.stringify(S);if(j.includes(o)){for(const k of['ppl','stock'])if(S[k][o]&&S[k].slafkart)delete S[k][o];S.lp=[];S.lvv=0;S=JSON.parse(JSON.stringify(S).split(o).join('slafkart'))}}
 /* fabian changed his name, so old chats follow him */
 {const o='fabian #freee',j=JSON.stringify(S);if(j.includes(o))S=JSON.parse(j.split(o).join('fabian #goodboy'))}
 /* saves from the first demo used other spellings */
