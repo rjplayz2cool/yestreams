@@ -32,24 +32,26 @@ if(ok){
       if(c===1){put(GUEST+':old',use);put(K,G);F.data=G;put(M,{rev:row.rev,dirty:1})}else put(GUEST+':old',G);del(GUEST)}
   }else{if(!L?.ppl){if(played(G)){put(K,G);F.data=G;del(GUEST)}else del(K)}put(M,{rev:0,dirty:1})}
 }
-const ID=Math.random().toString(36).slice(2);let state=null,rev=(get(M)||{rev:0}).rev,busy=false,again=false,timer=0;
+const ID=Math.random().toString(36).slice(2);let state=null,rev=(get(M)||{rev:0}).rev,busy=false,again=false,timer=0,fails=0,last=0;
+/* wait longer after every failure, so a slow server gets room to recover */
+const wait=()=>fails?Math.min(600000,45000*2**(fails-1))*(1+Math.random()*.5):90000;
 /* only the newest messages go to the account; the whole history stays on this device */
 const slim=d=>{const p={};for(const n in d.ppl){const x=d.ppl[n];p[n]=x?.log?.length>8?{...x,log:x.log.slice(-8)}:x}return{...d,ppl:p}};
 async function flush(){
-  clearTimeout(timer);timer=0;if(!state||F.stop||!sb)return;if(busy){again=true;return}busy=true;const all=state(),sent={...slim(all),_d:ID};put(K,all);let bad=false;
+  clearTimeout(timer);timer=0;if(!state||F.stop||!sb)return;if(busy){again=true;return}busy=true;last=Date.now();const all=state(),sent={...slim(all),_d:ID};put(K,all);let bad=false;
   try{const r=await slow(sb.rpc('flip_save',{p_data:sent,p_rev:rev,p_v:2}),25000);if(r.error)throw r.error;
-    if(r.data.ok){rev=r.data.rev;put(M,{rev,dirty:again||timer?1:0});F.state='saved'}
+    if(r.data.ok){rev=r.data.rev;put(M,{rev,dirty:again||timer?1:0});F.state='saved';fails=0}
     else if(r.data.bad){F.stop=true;await show('That save doesn\'t add up','Your money or files went up faster than the game allows, so it wasn\'t saved. You\'re going back to your last good save.',['OK']);del(K);put(M,{rev:0,dirty:0});location.reload();return}
     else{
       /* our own last save can land without us hearing back; that isn't another device */
       const n=(await slow(sb.from('flip_saves').select('rev,d:data->>_d').eq('user_id',uid).maybeSingle(),12000)).data;
       if(!n||n.d===ID){rev=n?n.rev:0;busy=false;again=false;return flush()}
       F.stop=true;await show('This game is open somewhere else','Your newest save was made in another tab or on another device. Continue here to pick it up from there.',['Play here']);put(M,{rev:0,dirty:0});location.reload();return}}
-  catch{F.state='offline';bad=true}
-  busy=false;if(again||bad){again=false;timer=setTimeout(flush,bad?30000+Math.random()*20000:30000)}
+  catch{F.state='offline';bad=true;fails++}
+  busy=false;if(again||bad){again=false;timer=setTimeout(flush,wait())}
 }
-F.push=f=>{state=f;if(F.stop)return;if(!get(M)?.dirty)put(M,{rev,dirty:1});if(busy)again=true;else if(!timer)timer=setTimeout(flush,30000)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)flush()});addEventListener('pagehide',()=>{if(timer)flush()});addEventListener('online',()=>{if(state)flush()});
+F.push=f=>{state=f;if(F.stop)return;if(!get(M)?.dirty)put(M,{rev,dirty:1});if(busy)again=true;else if(!timer)timer=setTimeout(flush,wait())};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer&&!fails&&Date.now()-last>30000)flush()});addEventListener('pagehide',()=>{if(timer&&!fails)flush()});addEventListener('online',()=>{if(state)flush()});
 /* opening the game claims the save, so the device you just opened wins over one you left running */
 F.data=F.data||get(K);if(F.data?.ppl){state=()=>F.data;timer=setTimeout(flush,300)}
 /* what the characters say back. Null means the game uses its own lines instead. */
@@ -57,7 +59,7 @@ let quiet=0;F.ai=async b=>{if(!sb||Date.now()<quiet)return null;try{const t=(awa
   const r=await slow(fetch(CFG.url+'/functions/v1/flip-chat',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.anonKey,Authorization:'Bearer '+t},body:JSON.stringify(b)}),12500);
   if(r.status===429)quiet=Date.now()+20000;if(!r.ok)return null;const l=(await r.json()).reply;return Array.isArray(l)&&l.length?l:null}catch{return null}};
 /* for ScamHub: a direct line to the database, and "make sure my save is up there before we trade" */
-F.sync=async()=>{for(let i=0;i<40;i++){if(F.stop)return false;if(!busy){await flush();if(!busy&&!timer&&F.state==='saved')return true}await new Promise(r=>setTimeout(r,200))}return F.state==='saved'};
+F.sync=async()=>{for(let i=0;i<40;i++){if(F.stop)return false;if(!busy){await flush();if(!busy&&F.state==='offline')return false;if(!busy&&!timer&&F.state==='saved')return true}await new Promise(r=>setTimeout(r,200))}return F.state==='saved'};
 start();watch();
 /* playing without an account: once there's something to lose, say where the save lives and how to keep it. Closing it hides it for a day. */
 function nudge(){
