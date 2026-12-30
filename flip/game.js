@@ -55,7 +55,7 @@ const Q={...PEOPLE};for(const n in ZOO)Q[n]={zoo:1,c:ZOO[n].c};
 /* file name with its features: "Song [V1] (feat. A) (ref. B)", unless the title already says so */
 const ttl=f=>{if(!f.w)return f.t;const[a,b]=f.w.startsWith('ref. ')?['',f.w.slice(5)]:f.w.split('; ref. ');return f.t+(a&&!f.t.includes(a)?` (feat. ${a})`:'')+(b&&!f.t.includes(b)?` (ref. ${b})`:'')};
 /* songs worth $2,000 or more that a real player vaulted. Nobody else's sellers have them. LK: file id to {n: who, me}. */
-let LK=new Map,lkOn=0;const big=f=>f.p>=2000&&!f.y&&!/^solo_/.test(f.id),lkd=id=>{const l=LK.get(id);return l&&!l.me?l:null},lkN=l=>l.n||'Another player',lkMine=()=>[...LK.values()].filter(l=>l.me).length,LMAX=5;
+let LK=new Map,lkOn=0,lkOff=0;const big=f=>f.p>=2000&&!f.y&&!/^solo_/.test(f.id),lkd=id=>{const l=LK.get(id);return l&&!l.me?l:null},lkN=l=>l.n||'Another player',lkMine=()=>[...LK.values()].filter(l=>l.me).length,LMAX=5;
 const own=id=>S.files.includes(id)||S.xf.some(x=>x.id===id)||S.vault.some(v=>v.id===id),shut=id=>S.nv.some(v=>v.id===id)||!!lkd(id);
 /* on yestreams.com the game links back to the site */
 /* only a snippet of it exists, so a leak of it belongs in #ye-snippets */
@@ -315,7 +315,7 @@ const vcost=id=>nice(F[id].p*(F[id].k==='Grail'?9:F[id].k==='Wanted'?10:12)*Math
 function vaultIt(id){if(!real(id))return;if(!S.files.includes(id)||S.leaked.includes(id)||inGB(id))return;S.files=S.files.filter(i=>i!==id);S.vault.unshift({id,d:Date.now(),c:vcost(id)});for(const n in S.ppl)if(S.ppl[n].deal?.id===id)S.ppl[n].deal=null;save();ui();win_();app('vault');W.vault.tab='me';W.vault.just=id;draw.vault();lockAll(id)}
 function buyOut(id){const v=S.vault.find(x=>x.id===id),x=S.nv.find(x=>x.id===id),c=(v||x)?.c;if(!c||S.cash<c)return;S.cash-=c;S.spent+=c;S.vault=S.vault.filter(y=>y!==v);S.nv=S.nv.filter(y=>y!==x);if(S.vo?.id===id)S.vo=null;S.files.unshift(id);blip(1);toast('The Vault',`${F[id].t} is out of the vault and in File Explorer`,()=>app('files'));save();ui();win_()}
 function sellVault(){const o=S.vo;if(!o||!S.vault.some(v=>v.id===o.id))return;S.vo=null;S.vault=S.vault.filter(v=>v.id!==o.id);S.nv.unshift({id:o.id,c:nice(o.c*2),w:'Private collector'});S.cash+=o.c;S.earn+=o.c;S.sales++;blip(1);save();ui();meet()}
-async function locks(){if(!FLIP?.rpc)return;let l;try{const r=await FLIP.rpc('flip_lock_list',{});if(r.error)return;l=r.data||[]}catch{return}
+async function locks(){if(!FLIP?.rpc||lkOff)return;let l;try{const r=await FLIP.rpc('flip_lock_list',{});if(r.error){if(/find the function/i.test(r.error.message||''))lkOff=1;return}l=r.data||[]}catch{return}
   const old=LK,first=!lkOn;LK=new Map(l.filter(x=>F[x.f]).map(x=>[x.f,x]));lkOn=1;let ch=0;for(const n in S.stock){const k=S.stock[n].filter(x=>!lkd(x.id));if(k.length!==S.stock[n].length){ch=1;S.stock[n]=k}}
   const v=S.nv.filter(x=>!lkd(x.id));if(v.length!==S.nv.length){ch=1;S.nv=v}for(const n in S.ppl)if(S.ppl[n].last&&lkd(S.ppl[n].last))S.ppl[n].last=null;
   if(!first){const w=[...LK.values()].filter(x=>!x.me&&!old.has(x.f)).sort((a,b)=>F[b.f].p-F[a.f].p)[0];if(w){toast('The Vault',`${lkN(w)} vaulted ${ttl(F[w.f])}. Nobody else can buy it now.`,()=>w.n&&FLIP.user?seeV(w.n):app('vault'));drop('general','leakwatch',`${lkN(w)} just vaulted ${F[w.f].t}. it's off the market for everybody`)}}

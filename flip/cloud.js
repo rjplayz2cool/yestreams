@@ -44,9 +44,9 @@ async function flush(){
       if(!n||n.d===ID){rev=n?n.rev:0;busy=false;again=false;return flush()}
       F.stop=true;await show('This game is open somewhere else','Your newest save was made in another tab or on another device. Continue here to pick it up from there.',['Play here']);put(M,{rev:0,dirty:0});location.reload();return}}
   catch{F.state='offline';bad=true}
-  busy=false;if(again||bad){again=false;timer=setTimeout(flush,bad?15000:4000)}
+  busy=false;if(again||bad){again=false;timer=setTimeout(flush,bad?15000:12000)}
 }
-F.push=f=>{state=f;if(F.stop)return;if(!get(M)?.dirty)put(M,{rev,dirty:1});if(busy)again=true;else if(!timer)timer=setTimeout(flush,4000)};
+F.push=f=>{state=f;if(F.stop)return;if(!get(M)?.dirty)put(M,{rev,dirty:1});if(busy)again=true;else if(!timer)timer=setTimeout(flush,12000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)flush()});addEventListener('pagehide',()=>{if(timer)flush()});addEventListener('online',()=>{if(state)flush()});
 /* opening the game claims the save, so the device you just opened wins over one you left running */
 F.data=F.data||get(K);if(F.data?.ppl){state=()=>F.data;timer=setTimeout(flush,300)}
