@@ -295,3 +295,4 @@ Object.assign(LINES,{"miscz:Adam":["predator would agree with me on this", "ask 
 "hi:Adam":["hey, it's adam|before you ask, yes. me and predator"]});
 LINES["miscz:PREDATOR (DNI)"].push("adam gets to interact. you don't","i'm telling adam you said that");LINES["miscz:Jolly Furry Niz #5"].push("me and slafkart disagree on this one","slafkart said that first");
 (LINES["miscz:slafkart"]=LINES["miscz:slafkart"]||[]).push("ask #5. #5 agrees with me. legally #5 has to","me and #5 already argued about this. i lost");
+Object.assign(LINES,{'miscz:ModMod':['*sips*','i\'ve seen everything in this chat and i\'ve said nothing','i would mute somebody for that but i don\'t know how'],'roomhi:ModMod':['hey. modmod is watching. in a nice way','hi. drink?'],'hi:ModMod':['hey it\'s modmod|you\'re not in trouble']});

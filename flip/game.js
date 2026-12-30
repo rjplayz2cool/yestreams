@@ -646,8 +646,8 @@ function play(id){const f=F[id],au=AUD[id];P.stop();
     a.ontimeupdate=()=>{const r=a.duration?a.currentTime/a.duration:0;$('#pt',w.bd).textContent=mm(a.currentTime);wv.setAttribute('aria-valuenow',Math.round(r*100));[...wv.children].forEach((x,i)=>x.classList.toggle('on',i/48<r))};
     b.onclick=()=>a.paused?a.play().catch(dead):a.pause();const seek=r=>{if(isFinite(a.duration))a.currentTime=Math.max(0,Math.min(.999,r))*a.duration};wv.onclick=e=>{const q=wv.getBoundingClientRect();seek((e.clientX-q.left)/q.width)};wv.onkeydown=e=>{const d={ArrowLeft:-5,ArrowRight:5}[e.key];if(d){e.preventDefault();seek((a.currentTime+d)/a.duration)}};a.play().catch(()=>{b.disabled=false;up()})}).catch(dead);bar()}
 /* ---- the world keeps moving ---- */
-/* next line in #the-zoo. S.lvv: which couple chat is next. S.lp: what's left of the one playing. */
-const zooNext=()=>{if(!S.lp?.length&&Math.random()<((S.lvv||0)<2?.4:.05)){S.lp=LOVE[(S.lvv||0)%LOVE.length].slice();S.lvv=(S.lvv||0)+1}return S.lp?.length?S.lp.shift():CHAT[S.gi++%CHAT.length]};
+/* next line in #the-zoo. S.lvv: which short chat from LOVE is next. S.lp: what's left of the one playing. */
+const zooNext=()=>{if(!S.lp?.length&&Math.random()<((S.lvv||0)<3?.4:.05)){S.lp=LOVE[(S.lvv||0)%LOVE.length].slice();S.lvv=(S.lvv||0)+1}return S.lp?.length?S.lp.shift():CHAT[S.gi++%CHAT.length]};
 let nextE=14;setInterval(()=>{if(document.hidden)return;S.t++;cooloff();chTick();heatTick();gucTick();beg();jtick();if(S.t>=S.cn)yeInfo();if(S.t%20===0)bar();if(S.hype&&S.t>S.hype.u){S.hype=null;if(vis('chat')&&cur==='market')log()}if(--nextE>0)return;nextE=R(16,30)|0;if(S.sales>=8&&S.t-S.hl>1200&&Math.random()<.011)return hack();const bs=Object.keys(S.ppl).filter(n=>Q[n].buy&&!cold(n)&&!DM(n).busy&&!DM(n).deal&&!T[n]),ss=Object.keys(S.ppl).filter(n=>Q[n].sell&&!cold(n)),x=Math.random();
   if(!Object.keys(S.ppl).some(n=>Q[n].sell)&&S.sales)return meet();
   if(S.cash<90&&ss.length&&!bs.some(n=>sellable(n).some(i=>!S.leaked.includes(i)))){const id=rnd(IDS.filter(i=>!own(i)&&!shut(i)&&!S.leaked.includes(i)&&F[i].p<300));if(id&&!S.xf.length){talk(ss[0],'gift');send(ss[0],id);return}}
