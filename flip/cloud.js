@@ -27,15 +27,17 @@ const G=get(GUEST);
 if(ok){
   const L=get(K),m=get(M);
   if(row){
-    let use=L;if(!(L?.ppl&&m?.dirty&&m.rev===row.rev)){use=row.data;put(K,row.data);put(M,{rev:row.rev,dirty:0})}F.data=use;
+    let use=L;if(!(L?.ppl&&m&&m.rev===row.rev)){use=row.data;put(K,row.data);put(M,{rev:row.rev,dirty:0})}F.data=use;
     if(played(G)){const c=await show('You have two saves',`Your account has ${sum(use)}. This device has ${sum(G)}. Which one do you want to keep playing?`,['Use my account\'s save','Use this device\'s save']);
       if(c===1){put(GUEST+':old',use);put(K,G);F.data=G;put(M,{rev:row.rev,dirty:1})}else put(GUEST+':old',G);del(GUEST)}
   }else{if(!L?.ppl){if(played(G)){put(K,G);F.data=G;del(GUEST)}else del(K)}put(M,{rev:0,dirty:1})}
 }
 const ID=Math.random().toString(36).slice(2);let state=null,rev=(get(M)||{rev:0}).rev,busy=false,again=false,timer=0;
+/* only the newest messages go to the account; the whole history stays on this device */
+const slim=d=>{const p={};for(const n in d.ppl){const x=d.ppl[n];p[n]=x?.log?.length>8?{...x,log:x.log.slice(-8)}:x}return{...d,ppl:p}};
 async function flush(){
-  clearTimeout(timer);timer=0;if(!state||F.stop||!sb)return;if(busy){again=true;return}busy=true;const sent={...state(),_d:ID};let bad=false;
-  try{const r=await slow(sb.rpc('flip_save',{p_data:sent,p_rev:rev,p_v:2}),15000);if(r.error)throw r.error;
+  clearTimeout(timer);timer=0;if(!state||F.stop||!sb)return;if(busy){again=true;return}busy=true;const all=state(),sent={...slim(all),_d:ID};put(K,all);let bad=false;
+  try{const r=await slow(sb.rpc('flip_save',{p_data:sent,p_rev:rev,p_v:2}),25000);if(r.error)throw r.error;
     if(r.data.ok){rev=r.data.rev;put(M,{rev,dirty:again||timer?1:0});F.state='saved'}
     else if(r.data.bad){F.stop=true;await show('That save doesn\'t add up','Your money or files went up faster than the game allows, so it wasn\'t saved. You\'re going back to your last good save.',['OK']);del(K);put(M,{rev:0,dirty:0});location.reload();return}
     else{
@@ -44,7 +46,7 @@ async function flush(){
       if(!n||n.d===ID){rev=n?n.rev:0;busy=false;again=false;return flush()}
       F.stop=true;await show('This game is open somewhere else','Your newest save was made in another tab or on another device. Continue here to pick it up from there.',['Play here']);put(M,{rev:0,dirty:0});location.reload();return}}
   catch{F.state='offline';bad=true}
-  busy=false;if(again||bad){again=false;timer=setTimeout(flush,bad?15000:30000)}
+  busy=false;if(again||bad){again=false;timer=setTimeout(flush,bad?30000+Math.random()*20000:30000)}
 }
 F.push=f=>{state=f;if(F.stop)return;if(!get(M)?.dirty)put(M,{rev,dirty:1});if(busy)again=true;else if(!timer)timer=setTimeout(flush,30000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)flush()});addEventListener('pagehide',()=>{if(timer)flush()});addEventListener('online',()=>{if(state)flush()});
