@@ -254,3 +254,21 @@ gucmood:['i\'m in a good mood and i hate it. {t} for {c}|you have one minute','d
 Object.assign(LINES,{lockedby:['{n} vaulted {t}. nobody can get it now','can\'t help you. {n} has {t} locked in a vault','{t}? {n} bought it and locked it up. go bother them','that one\'s off the market. {n} vaulted it'],'lockedby:GucciTunes':['{n} vaulted {t}. they got there first because they\'re faster than you'],'lockedby:Orpheus':['{t} rests in the vault of {n}. Speak to them, not to me.']});
 /* garf buys files now */
 Object.assign(LINES,{'hi:garf':['hey. did you eat yet','hi. what\'s on the menu','one sec, chewing. ok what do you have'],'fav:garf':['graduation. it goes with everything','pablo. that\'s a dinner album'],'after:garf':['ok this one goes with breakfast','thanks. playing it while i eat','10/10. would have seconds'],'fkcaught:garf':['i\'ve had gas station sushi more real than this|it\'s a yedit'],'fklate:garf':['i put {t} on at dinner and my cousin said it\'s from youtube|you ruined dinner']});
+/* menace and the Dead Fresh session files */
+Object.assign(LINES,{
+dffirst:['I have files. Good ones.|First you buy Dead Fresh. Lil Baby. The whole session. {c}.','Before we talk about Ye. Dead Fresh. Session files. {c}.'],
+dfnag:['Dead Fresh. {c}.','Buy it.|Dead Fresh. {c}.','Come on. Please buy this. {c}.','You\'re still here. Dead Fresh isn\'t sold. Fix that. {c}.','It\'s every stem. Every take. {c}.','I don\'t say please. Please. {c}.','Nobody wants it. I don\'t understand it.|{c}.','Buy this. Buy this. Buy this.|{c}.','I lowered it. {c}. Don\'t tell anyone I did that.','The hi-hats alone are worth {c}.','Still waiting.|Dead Fresh.','I have grails sitting here. You know what\'s in the way? Dead Fresh.','4.8 gigabytes of Lil Baby. {c}. Take it off my drive.'],
+dfbeg:['Please.|{c}.','I am asking nicely. Dead Fresh. {c}.','I think about Dead Fresh when I\'m driving. Buy it. {c}.','Buy it. Buy it. Buy it. Buy it.','My drive is full. It\'s all Dead Fresh. Help me. {c}.','I told my mother you would buy it.|{c}.','I\'ll wait. I have waited this long.','What do I have to do. {c}.'],
+dfno:['No. Dead Fresh first. {c}.','I have it. You can\'t have it.|Buy Dead Fresh. {c}.','We can talk about that after Dead Fresh. {c}.','Not until Dead Fresh is gone. {c}.'],
+dftalk:['Yes. That one. {c}.','You said it, not me. {c}. Buy it.','Finally. {c}.'],
+dfsold:['It\'s gone. It\'s finally gone.|Ok. What Ye files do you want.','Done. You did a good thing today.|My real files are open to you now.'],
+dfhas:['We don\'t speak of it.','You own it now. No returns.'],
+/* Ye on X */
+yeleak:['THIS IS NOT REAL','{t} IS FAKE. I NEVER MADE THIS','THIS IS NOT REAL. WHOEVER PUT THIS OUT NEEDS TO TAKE IT DOWN','THAT IS NOT MY SONG','SOMEBODY LEAKED A FAKE {t}. NOT REAL. NOT ME'],
+yegb:['THIS IS NOT REAL. DO NOT DONATE','THE {t} GROUPBUY IS FAKE. DO NOT DONATE','DO NOT PUT MONEY IN THIS. THE SONG IS NOT REAL','THERE IS NO {t} FILE. DO NOT DONATE'],
+yeblind:['THIS BLIND GROUPBUY IS NOT REAL. DO NOT DONATE','WHATEVER THEY ARE SELLING YOU IS FAKE. DO NOT DONATE'],
+yegbz:['ye just said it\'s fake. i\'m out','not putting in another dollar','wait it\'s FAKE?','ye himself said don\'t donate lmao','can i get my 12 dollars back','closing my wallet'],
+yezoo:['YE posted about you','ye saw your file and said no','imagine getting called out by ye himself','so it was fake','he used all caps. it\'s serious','ye said {t} isn\'t real and i believe ye','that\'s the most famous person to ever hate a file'],
+yeno:['ye said your files are fake|i\'m good for now','not buying from you right now. ye literally posted about it','let that ye post cool off first','i saw what ye said. come back later'],
+'yeno:kan':['Ye posted about you.|No.'],'yeno:garf':['ye said it\'s fake. i lost my appetite'],
+'miscz:Karadjorde':['agreed, but quietly','i\'m like niz but less'],'roomhi:Karadjorde':['hey. lite hello']});
