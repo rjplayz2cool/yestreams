@@ -10,6 +10,7 @@ const played=s=>s&&s.ppl&&(s.sales||s.spent),sum=s=>`${(s.sales||0).toLocaleStri
 const F=window.FLIP={key:GUEST,user:null,state:'guest',push(){},stop:false};
 const slow=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('timeout')),ms))]);
 const sb=window.supabase&&CFG.url?window.supabase.createClient(CFG.url,CFG.anonKey):null;
+if(sb)F.rpc=(f,a)=>slow(sb.rpc(f,a),12000);
 let uid=null;const tm=setTimeout(()=>document.body.append(box),350);
 try{if(sb)uid=(await slow(sb.auth.getSession(),8000)).data.session?.user?.id||null;else throw 0}
 catch{try{uid=get(`sb-${new URL(CFG.url).hostname.split('.')[0]}-auth-token`)?.user?.id||null}catch{}}
@@ -54,7 +55,7 @@ let quiet=0;F.ai=async b=>{if(!sb||Date.now()<quiet)return null;try{const t=(awa
   const r=await slow(fetch(CFG.url+'/functions/v1/flip-chat',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.anonKey,Authorization:'Bearer '+t},body:JSON.stringify(b)}),12500);
   if(r.status===429)quiet=Date.now()+20000;if(!r.ok)return null;const l=(await r.json()).reply;return Array.isArray(l)&&l.length?l:null}catch{return null}};
 /* for ScamHub: a direct line to the database, and "make sure my save is up there before we trade" */
-F.rpc=(f,a)=>slow(sb.rpc(f,a),12000);F.sync=async()=>{for(let i=0;i<40;i++){if(F.stop)return false;if(!busy){await flush();if(!busy&&!timer&&F.state==='saved')return true}await new Promise(r=>setTimeout(r,200))}return F.state==='saved'};
+F.sync=async()=>{for(let i=0;i<40;i++){if(F.stop)return false;if(!busy){await flush();if(!busy&&!timer&&F.state==='saved')return true}await new Promise(r=>setTimeout(r,200))}return F.state==='saved'};
 start();watch();
 /* playing without an account: once there's something to lose, say where the save lives and how to keep it. Closing it hides it for a day. */
 function nudge(){
