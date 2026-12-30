@@ -64,7 +64,7 @@ kan:{pic:'kan2',buy:1,c:'#7a55c7',budget:5200,likes:['Yeezus','Yandhi','LOVE EVE
 'el gusto':{sell:[2200,8200],c:'#c08a2d',earn:7000,hi:'been watching you move files. i only keep the good ones, so bring real money'},
 'emerald-318':{pic:1,sell:[80,1500],c:'#1f8f63',sales:2,hi:'saw you in the zoo. i got og files for cheap, all real|check the prices, nobody else is this low'},
 stone:{pic:1,sell:[60,1500],eras:['CUCK','Yandhi','Yeezus'],c:'#5b3fc4',sales:3,hi:'saw you in doner. i do cuck, yandhi and yeezus, nothing else|everything i have is clean'},
-'fucking aura.':{pic:'aura',sell:[60,400],c:'#ed4245',sales:1,hi:'got cheap files. cheapest in here|i move up when you move up'},
+'fuckin aura.':{pic:'aura',sell:[60,400],c:'#ed4245',sales:1,hi:'got cheap files. cheapest in here|i move up when you move up'},
 fart10554:{pic:1,sell:[80,1400],c:'#5f8f3a',sales:1,hi:'got a few cheap ones if you want to stock up'},
 'Yebu #1 fan':{pic:'yebu1',buy:1,c:'#5c6b3a',budget:1300,likes:['YEBU','BULLY','DONDA 2'],sales:2,hi:'you have yebu files?|bully and donda 2 also work. but yebu'},
 astro:{pic:1,sell:[80,2000],eras:['DONDA 2','¥$','SWISH'],c:'#8a6a4a',sales:3,hi:'hiii i\'m astro. i got donda 2, bad bitch playbook and swish|most of it is in good condition'},

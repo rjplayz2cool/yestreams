@@ -9,15 +9,16 @@ for(const i of IDS)if(/young moose/i.test(F[i].t+' '+F[i].w)){F[i].ms=1;F[i].p=M
 const CR='crave';for(const i of['sing','t39e4d04','tda43e7e'])F[i].sg=1;
 /* GucciTunes only touches the top of WAR, Donda and VULTURES 2, so the best files from those are worth real money here. */
 for(const e of['WAR','Donda','VULTURES 2'])IDS.filter(i=>F[i].e===e&&!F[i].ms).sort((a,b)=>F[b].p-F[a].p).slice(0,e==='WAR'?5:9).forEach(i=>{F[i].p=Math.max(F[i].p,Math.round((1900+F[i].p*(e==='WAR'?2.4:1.4))/50)*50)})
-/* "fucking aura." sells cheap files early and grails once you've made real money. 4 out of 5 cheap ones are a scam. The big ones never are. */
-const AU='fucking aura.',AUC=1000,auT=()=>S.earn<4000?0:S.earn<12000?1:S.earn<30000?2:3;Object.defineProperty(PEOPLE[AU],'sell',{get:()=>[[60,400],[250,1800],[1500,6000],[4000,20000]][auT()]});
+/* "fuckin aura." sells cheap files early and grails once you've made real money. 4 out of 5 cheap ones are a scam. The big ones never are. */
+const AU='fuckin aura.',AUC=1000,auT=()=>S.earn<4000?0:S.earn<12000?1:S.earn<30000?2:3;Object.defineProperty(PEOPLE[AU],'sell',{get:()=>[[60,400],[250,1800],[1500,6000],[4000,20000]][auT()]});
 const JO='yzyjohnny',OR='Orpheus',LU='lukedajager',KEY=window.FLIP?.key||'grailflip1';let S;
 /* everyone starts with three different files: one sam likes, one fish likes and a surprise. Worth about $500 together. */
 const starter=()=>{const ok=IDS.filter(i=>{const f=F[i];return f.p>=95&&f.p<=290&&AUD[i]&&!/\?\?\?|\[(Film|Album)/.test(f.t)});for(let k=0;k<200;k++){const s=rnd(ok.filter(i=>PEOPLE.sam.likes.includes(F[i].e))),f=rnd(ok.filter(i=>PEOPLE.fish.likes.includes(F[i].e))),x=rnd(ok),l=[s,f,x],sum=l.reduce((a,i)=>a+F[i].p,0);if(new Set(l.map(i=>F[i].e)).size===3&&sum>=430&&sum<=570)return l}return['witl','again','atl']};
 const fresh=()=>({cash:1000,files:starter(),sold:{},leaked:[],ppl:{},stock:{},sales:0,earn:0,spent:0,hype:null,gen:CHAT.slice(0,4),gi:4,dg:DON.slice(0,4),di:4,dp:0,rv:2,news:[],wall:0,vol:.5,won:0,t:0,xf:[],cl:{},lt:{},pg:0,ps:0,vault:[],nv:[],vo:null,gb:null,gh:[],lb:{},sc:[],ls:0,dl:0,hk:null,hl:0,lost:0,yb:{},ym:{},src:{},cm:0,tz:{},sn:[],jp:[],jf:4210,jw:460,ci:[],cp:0,cn:90,jt:null,seed:Math.random()*2147483647|1});
 try{S=window.FLIP?.data||JSON.parse(localStorage.getItem(KEY))}catch{}if(!S||!S.ppl)S=fresh();
 if(!S.sales&&!S.spent&&S.files.join()==='witl,gskit,again')S.files=starter();
-S.xf=S.xf||[];S.cl=S.cl||{};S.lt=S.lt||{};S.pg=S.pg||0;S.ps=S.ps||0;S.vault=S.vault||[];S.nv=S.nv||[];S.gh=S.gh||[];S.lb=S.lb||{};S.vo=S.vo||null;S.gb=S.gb||null;S.sc=S.sc||[];S.ls=S.ls||0;S.hk=S.hk||null;S.hl=S.hl||0;S.yb=S.yb||{};S.ym=S.ym||{};S.src=S.src||{};S.cm=S.cm||0;S.tz=S.tz||{};S.sn=S.sn||[];S.jp=S.jp||[];S.jf=S.jf||4210;S.jt=S.jt||null;S.jw=S.jw||460;S.ci=S.ci||[];S.cp=S.cp||0;S.cn=S.cn||S.t+90;
+S.xf=S.xf||[];S.cl=S.cl||{};S.lt=S.lt||{};S.pg=S.pg||0;S.ps=S.ps||0;S.vault=S.vault||[];S.nv=S.nv||[];S.gh=S.gh||[];S.lb=S.lb||{};S.vo=S.vo||null;S.gb=S.gb||null;S.sc=S.sc||[];S.ls=S.ls||0;S.hk=S.hk||null;S.hl=S.hl||0;S.yb=S.yb||{};S.ym=S.ym||{};S.src=S.src||{};S.cm=S.cm||0;S.tz=S.tz||{};S.sn=S.sn||[];S.jp=S.jp||[];S.jf=S.jf||4210;S.jt=S.jt||null;{const o='fucking'+' aura.',n='fuckin aura.';if(S.ppl[o]){S.ppl[n]=S.ppl[n]||S.ppl[o];S.stock[n]=S.stock[n]||S.stock[o]||[];delete S.ppl[o];delete S.stock[o]}for(const x of S.xf)if(x.n===o)x.n=n;for(const i in S.src)if(S.src[i]===o)S.src[i]=n}
+S.jw=S.jw||460;S.ci=S.ci||[];S.cp=S.cp||0;S.cn=S.cn||S.t+90;
 /* every player gets their own market: the sellers in your game only carry about 45% of the files, and it's a different 45% for everybody.
    The rest mostly has to come from other players. */
 const newSeed=()=>Math.random()*2147483647|1;let remix=0;if(!S.seed){S.seed=newSeed();remix=1}
