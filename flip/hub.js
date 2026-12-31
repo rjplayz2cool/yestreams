@@ -12,7 +12,7 @@ const ava=n=>{const p=H.people.find(x=>x.n===n);let h=0;for(const c of n||'?')h=
 const need=()=>H.deals.filter(d=>d.st==='offer'&&!d.mine||d.st==='pick'&&d.my==null).length,pings=c=>[...H.msgs.values()].filter(m=>m.ping&&!m.x&&(!c||m.ch===c)&&m.id>(S0().hs[m.ch]||0)&&!S0().hh.includes(m.n)).length,badge=()=>H.joined?need()+pings():H.vo.length;
 const say=(n,t,go)=>{X.toast(n,t,go);const a=$('#nts .nt:last-child .av',scr);if(a)a.outerHTML=ava(n)};
 const ago=t=>{const s=(Date.now()-new Date(t))/1e3;return s<50?'now':s<3600?`${Math.max(1,Math.round(s/60))}m ago`:s<86400?`${Math.round(s/3600)}h ago`:`${Math.round(s/86400)}d ago`};
-const sell=()=>S().files.filter(i=>!S().leaked.includes(i)&&S().gb?.id!==i&&!S().gb?.bn?.includes(i));
+const sell=()=>S().files.filter(i=>!i.startsWith('mash_')&&!S().leaked.includes(i)&&S().gb?.id!==i&&!S().gb?.bn?.includes(i));
 /* ---- talking to the server ---- */
 const nicer=e=>{const m=String(e?.message||e||'');return m==='signin'?'You got signed out. Reload and sign in again.':m==='join'?'Join ScamHub first.':/fetch|timeout|network/i.test(m)?'No connection. Try again in a second.':m};
 async function act(f,a,sync){if(busy)return null;busy=true;err='';try{if(sync)X.save();if(sync&&!await FLIP.sync())throw Error('Your save hasn\'t reached your account yet. Try again in a second.');const r=await rpc(f,a);if(r.error)throw r.error;busy=false;await poll();return r.data??true}catch(e){busy=false;err=nicer(e);if(modal){const x=$('.her',modal);if(x)x.textContent=err;else X.toast('ScamHub',err)}else X.toast('ScamHub',err);return null}}
