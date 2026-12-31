@@ -112,7 +112,7 @@ async function coverJpeg(P,row,record,album){
   const load=src=>new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(src)&&new URL(src).origin!==location.origin)i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
   const cv=document.createElement('canvas');cv.width=cv.height=DIM;const x=cv.getContext('2d');
   const out=()=>new Promise((ok,no)=>cv.toBlob(b=>b?b.arrayBuffer().then(a=>ok(new Uint8Array(a)),no):no(Error('jpeg')),'image/jpeg',.9));
-  for(const get of [()=>P.eraArt(P.eraSlug(album)),()=>P.coverFor(row,record)]){try{const src=await get();if(!src)continue;const i=await load(src),s=Math.min(i.naturalWidth,i.naturalHeight);if(!s)continue;
+  for(const get of [()=>P.songArt&&P.songArt(row,record),()=>P.eraArt(P.eraSlug(album)),()=>P.coverFor(row,record)]){try{const src=await get();if(!src)continue;const i=await load(src),s=Math.min(i.naturalWidth,i.naturalHeight);if(!s)continue;
     x.fillStyle='#000';x.fillRect(0,0,DIM,DIM);x.drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,0,0,DIM,DIM);return await out()}catch(_){}}
   try{const td=row.cells?.[0],cs=td&&getComputedStyle(td);x.fillStyle=cs&&!/, 0\)$/.test(cs.backgroundColor)?cs.backgroundColor:'#1c1c22';x.fillRect(0,0,DIM,DIM);x.fillStyle=cs?cs.color:'#fff';x.textAlign='center';x.textBaseline='middle';let z=150;do x.font=`900 ${z-=6}px Impact,sans-serif`;while(z>30&&x.measureText(album).width>DIM*.86);x.fillText(album,DIM/2,DIM/2);return await out()}catch(_){return null}}
 
