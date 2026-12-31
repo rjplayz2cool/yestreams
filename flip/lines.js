@@ -309,3 +309,7 @@ Object.assign(LINES,{"miscz:Kenosopian":["i know ball","that's offside","good pa
 "roomhi:Kenosopian":["hey. you're on my team","you're late. it's already halftime"],
 "hi:Kenosopian":["hey it's kenosopian|don't touch the ball"],
 "justtalk:Kenosopian":["i don't sell files. i just know ball","no files. i have one ball and it's not for sale","wrong guy. i'm just here for the match"]});
+Object.assign(LINES,{"miscz:rjplayz2cool":["i'll put it on the list","that's going in the next update","did you refresh","works on my pc","i'm building something hold on","who told you that","that's crazy","i can add that. i won't but i can","ok that's actually a good idea","let me see it first","2027 is going to be big","one second i'm in a game"],
+"roomhi:rjplayz2cool":["yo","what's good","hey. did you refresh"],
+"hi:rjplayz2cool":["yo it's rj|if something's broken, refresh first"],
+"justtalk:rjplayz2cool":["i don't sell. i just run the place","no files off me. go see the sellers","can't sell you anything, i'd be cheating"]});
