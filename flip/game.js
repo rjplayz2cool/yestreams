@@ -42,6 +42,8 @@ yload();
 for(const n in ZOO)if(ZOO[n].talk&&S.stock?.[n])delete S.stock[n];
 /* fabian changed his name, so old chats follow him */
 {const o='fabian #freee',j=JSON.stringify(S);if(j.includes(o))S=JSON.parse(j.split(o).join('fabian #goodboy'))}
+/* his name was spelled wrong for a few hours */
+{const o='Kenosopian',j=JSON.stringify(S);if(/kenosopian/i.test(j))S=JSON.parse(j.split(o).join('Kenopsian').split('kenosopian').join('kenopsian'))}
 /* saves from the first demo used other spellings */
 {const N={Sams:'sam',Fish:'fish',emilyineed2top:'emilyineed2pee',Menace:'menace',Kon:'kan'};for(const o in N)for(const k of['ppl','stock'])if(S[k][o]){S[k][N[o]]=S[k][o];delete S[k][o]}for(const i in S.sold)S.sold[i]=S.sold[i].map(n=>N[n]||n);for(const n in S.ppl){if(!PEOPLE[n]&&!ZOO[n]&&n!=='Dizcord')delete S.ppl[n];else S.ppl[n].log.forEach(x=>{if(x.sys)for(const o in N)x.sys=x.sys.replace(o+' paid',N[o]+' paid')})}}
 /* #the-zoo and #doner-discussion are both live. Who talks where: ZOO entries with don, plus these sellers. */
