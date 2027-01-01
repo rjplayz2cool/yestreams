@@ -313,3 +313,6 @@ Object.assign(LINES,{"miscz:rjplayz2cool":["i'll put it on the list","that's goi
 "roomhi:rjplayz2cool":["yo","what's good","hey. did you refresh"],
 "hi:rjplayz2cool":["yo it's rj|if something's broken, refresh first"],
 "justtalk:rjplayz2cool":["i don't sell. i just run the place","no files off me. go see the sellers","can't sell you anything, i'd be cheating"]});
+Object.assign(LINES,{dualbusy:["one thing at a time. let's finish the last one first","hold on, i'm still on your file"],
+"hi:ankle":["hey. buying or selling","hi. i do both","yo. what side are you on today"],"fav:ankle":["yandhi. i've bought it and sold it and i'd do it again","donda 2 on a friday"],"miscz:ankle":["i'd buy that","i'd sell that","depends which side i'm on","that's fair","ok but how much","don't worry about the tube"],"newfiles:ankle":["new files. buy them before i buy them back","restocked. some of these used to be yours probably"],"legit:ankle":["i buy from the same place i sell to. i'd know"],
+"hi:m":["m","hey","yes?"],"fav:m":["pablo. i'd pay a lot for the right one","808s. nothing else sounds like it"],"newfiles:m":["new ones. cuck and so help me god","restocked. quiet about it"],"legit:m":["yes"],"misc:m":["mm","ok","noted","i see"],"miscs:m":["mm","ok","noted","i see"]});
