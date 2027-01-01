@@ -28,6 +28,7 @@ wave:'<path d="M3 12h2l2-6 3 12 3-9 2 6 2-3h4"/>',
 shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
 flag:'<path d="M5 21V4M5 4h13l-3 4 3 4H5"/>',
 trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>',
+year:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2"/><circle cx="12" cy="12" r="1.2"/>',
 note:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'};
 const T={bronze:['#f0b27a','#8a4f22','Bronze'],silver:['#e6ecf5','#6f7b8c','Silver'],gold:['#ffe27a','#b8800f','Gold'],diamond:['#9aeaff','#2c86b5','Diamond'],mythic:['#ff8de3','#7b2cff','Mythic']};
 const D=[]; const add=(id,g,name,desc,tier,icon,tag,prog)=>D.push({id,group:g,name,desc,tier,icon,tag,prog});
@@ -62,6 +63,8 @@ add('friend_5','Social','Squad','Have 5 friends.','silver','users','5',s=>[s.fri
 add('lastfm','Social','Scrobbler','Link your Last.fm account.','silver','wave','',0);
 add('og','Social','OG Member','Be on YE Streams for 90+ days.','gold','shield','',0);
 add('founder','Social','Founding Member','Joined during the first year of YE Streams.','mythic','flag','',0);
+/* given once to every account made before Jan 1, 2027 (ET). Nobody can earn it now, so only the people who have it see it. */
+add('y2026','Social','2026','Had a YE Streams account in 2026.','diamond','year','2026',0);
 add('bal_100k','Wealth','100K YZYMNY','Hold 100,000 YZYMNY.','silver','coin','100K',s=>[s.balance,1e5]);
 add('bal_1m','Wealth','Millionaire','Hold 1,000,000 YZYMNY.','mythic','coin','1M',s=>[s.balance,1e6]);
 const COV={'3WFTGIO6E3Xh4paEOBY9OU':'808s.jpg','5poA9SAx0Xiz1cf17fWBLS':'bully.jpg','3hwveWhYFxGDLy6K6xlwFh':'bully-deluxe.jpg','cruel-summer':'cruel-summer.jpg','5CnpZV3q5BcESefcB3WJmz':'donda.jpg','2Wiyo7LzdeBCsVZiRA6vVZ':'donda-deluxe.jpg','1ZkGNUz1un0b3Z7EsJl3ci':'donda-2.jpg','4SZko61aMnmgvNhfhgTuD3':'graduation.jpg','0FgZKfoU2Br5sHOfvZKTI9':'jesus-is-king.jpg','0Ds6i3h0F9RcYIKAD5Olum':'late-registration.jpg','20r762YmB5HeofjMCiPMLv':'mbdtf.jpg','4Uv86qWpGTxf7fU7lG5X6F':'college-dropout.jpg','7gsWAHLeT0w7es6FofOXk1':'tlop.jpg','special-unreleased-ebk':'unreleased-yeezus-2.jpg','30zwjSQEodaUXCn11nmiVF':'vultures-1.png','2LaSVrn1EJc9ouFyp69g4e':'vultures-2.jpg','0OcMap99vLEeGkBCfCwRwS':'watch-the-throne.jpg','1YwzJz7CrV9fd9Qeb6oo1d':'watch-the-throne.jpg','2Ek1q2haOnxVqhvVKqMvJe':'ye.jpg','7D2NdGvBHIavgLhmcwhluK':'yeezus.jpg'};
@@ -71,7 +74,7 @@ function build(st){
   st=st||{};const earned=st.earned||{},stats=st.stats||{},out=[];
   (st.albums||[]).forEach(a=>{const id='alb:'+a.key,at=earned[id];
     out.push({id,group:'Collections',name:a.title+' Collection Completed',short:a.title,desc:'Own every track on '+a.title+(at?'.':'. Then claim it in Daily Roll > Collections.'),tier:'gold',album:true,cover:COV[a.key]?'covers/'+COV[a.key]:(a.cover||''),earned:!!at,at,prog:[Number(a.have)||0,Number(a.total)||0]})});
-  D.forEach(d=>{const at=earned[d.id];if(d.id.startsWith('adv_')&&!at)return;/* Advent 2026 is over: only people who earned these still see them */out.push({...d,earned:!!at,at,prog:typeof d.prog==='function'?d.prog(stats).map(Number):null})});
+  D.forEach(d=>{const at=earned[d.id];if((d.id.startsWith('adv_')||d.id==='y2026')&&!at)return;/* Advent 2026 is over: only people who earned these still see them */out.push({...d,earned:!!at,at,prog:typeof d.prog==='function'?d.prog(stats).map(Number):null})});
   return out}
 const fmtN=n=>Number(n).toLocaleString();
 const dstr=t=>{try{return new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}catch(e){return''}};

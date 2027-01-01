@@ -2521,7 +2521,7 @@ window.yeArcadeRewards={begin(g){const id='demo-'+Math.random().toString(36).sli
  progress(id,sc,b,c,end){const g=runs.get(id);if(!g)return;note(g,'This run: '+est(g,Math.floor(sc||0),b||0,!!c)+' YZYMNY (demo, not paid)');if(end)runs.delete(id)}};
 for(const g of Object.keys(RULES)){const h=document.getElementById(g+'Game');if(!h)continue;const t=document.createElement('p');t.className='snakeNote';t.textContent=RULES[g];h.append(t);const p=document.createElement('p');p.id='rewardStatus-'+g;p.className='snakeNote';p.setAttribute('role','status');p.textContent='Play to see what you would earn. Demo rewards are not paid.';h.append(p)}
 })();
-</script><script src="badges.js?v=2"></script><script>if(window.__YE_LIVE)document.write('<script src="xp.js?v=1"><\/script><script src="arcade/rewards.js?v=2"><\/script>')</script><script>if(window.__YE_LIVE){(() => {
+</script><script src="badges.js?v=3"></script><script>if(window.__YE_LIVE)document.write('<script src="xp.js?v=1"><\/script><script src="arcade/rewards.js?v=2"><\/script>')</script><script>if(window.__YE_LIVE){(() => {
 const games=['snake','clicker','runner','pacman'],labels={snake:'Ye Snake',clicker:'Ye Clicker · Beats',runner:'Ye Runner',pacman:'Ye Pac-Man'};
 let uid=null,epoch=0,ready=false,rows={},pending={},busy=false,loading=false;
 const adapters={},$=id=>document.getElementById(id);
